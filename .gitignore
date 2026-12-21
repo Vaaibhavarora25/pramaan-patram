@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.env
+data/synthetic/images/
+results/crops/
+results/uploads/
+results/eval_report_ci_preview.json

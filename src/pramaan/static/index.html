@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pramaan v2 — Zero Silent Errors for Patram 1.5</title>
+  <style>
+    :root {
+      --paper: #FAF8F4; --card: #FFFFFF; --surface: #F2EEE5; --ink: #171717;
+      --muted: #5C5850; --rule: #DDD6C7;
+      --ok: #14532D; --ok-bg: #E8F3EC;
+      --warn: #92400E; --warn-bg: #FEF3C7;
+      --bad: #991B1B; --bad-bg: #FEE2E2;
+      --human: #1E3A8A; --human-bg: #DBEAFE;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.45; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    header { border-bottom: 2px solid var(--ink); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    header .sub { color: var(--muted); font-size: 13px; font-family: system-ui, sans-serif; }
+    .upload-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-family: system-ui, sans-serif; font-size: 12px; }
+    .banner { padding: 7px 24px; font-family: system-ui, sans-serif; font-size: 12px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .banner.preview { background: #FEF3C7; color: #78350F; }
+    .banner.real { background: #E8F3EC; color: #14532D; }
+    .ablation-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--rule); }
+    .abl-card { background: var(--card); border: 1px solid var(--rule); padding: 10px 12px; border-radius: 3px; font-family: system-ui, sans-serif; }
+    .abl-card.winner { border: 2px solid var(--ok); }
+    .abl-card .title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+    .abl-card .big { font-size: 21px; font-weight: 700; margin-top: 2px; }
+    .abl-card .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .bar-bg { height: 6px; background: #EAE4D7; margin-top: 6px; border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--bad); }
+    .bar-fill.ok { background: var(--ok); }
+    .workspace { display: grid; grid-template-columns: 270px 1fr 440px; min-height: calc(100vh - 205px); }
+    @media (max-width: 1100px) { .workspace { grid-template-columns: 1fr; } }
+    .sidebar { border-right: 1px solid var(--rule); padding: 12px; max-height: calc(100vh - 205px); overflow-y: auto; }
+    .filters { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    select, input[type="text"], button, a.btn { font-family: system-ui, sans-serif; font-size: 12px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); padding: 6px 8px; border-radius: 3px; text-decoration: none; display: inline-block; }
+    button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); cursor: pointer; }
+    button.primary:hover { opacity: 0.9; }
+    .doc-item { padding: 8px 10px; border: 1px solid var(--rule); background: var(--card); margin-bottom: 6px; cursor: pointer; border-radius: 3px; }
+    .doc-item.active { border: 2px solid var(--ink); }
+    .doc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .doc-meta { font-family: system-ui, sans-serif; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pill { font-family: system-ui, sans-serif; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 2px; letter-spacing: 0.04em; }
+    .pill.VERIFIED { background: var(--ok-bg); color: var(--ok); }
+    .pill.AUTO-REPAIRED { background: var(--warn-bg); color: var(--warn); }
+    .pill.QUARANTINED { background: var(--bad-bg); color: var(--bad); }
+    .pill.HUMAN-VERIFIED { background: var(--human-bg); color: var(--human); }
+    .pill.SRC { background: #4C1D95; color: #F5F3FF; }
+    .viewer { padding: 16px; display: flex; flex-direction: column; align-items: center; background: #ECE7DC; border-right: 1px solid var(--rule); }
+    .canvas-wrap { position: relative; max-width: 660px; width: 100%; box-shadow: 0 2px 14px rgba(0,0,0,0.12); background: #FFF; }
+    .canvas-wrap img { width: 100%; display: block; }
+    .overlay-box { position: absolute; border: 2px dashed var(--warn); background: rgba(146,64,14,0.10); pointer-events: none; }
+    .ledger { padding: 16px; overflow-y: auto; max-height: calc(100vh - 205px); }
+    .exposure-card { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--bad); padding: 10px 12px; margin: 10px 0; border-radius: 3px; font-family: system-ui, sans-serif; font-size: 12px; }
+    .exposure-card.ok { border-left-color: var(--warn); }
+    .section { border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 10px; }
+    .section h3 { margin: 0 0 8px 0; font-family: system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .inv-row { border: 1px solid var(--rule); background: var(--card); padding: 7px 10px; margin-bottom: 6px; border-radius: 3px; font-family: system-ui, sans-serif; font-size: 12px; }
+    .inv-row.pass { border-left: 3px solid var(--ok); }
+    .inv-row.fail { border-left: 3px solid var(--bad); }
+    .crop-card { border: 1px solid var(--rule); background: var(--card); padding: 8px; margin-bottom: 8px; border-radius: 3px; font-family: system-ui, sans-serif; font-size: 12px; }
+    .crop-card img { max-width: 100%; border: 1px solid var(--rule); margin: 5px 0; display: block; }
+    .fix-form { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .fix-form input { flex: 1; min-width: 140px; }
+    .hint { color: var(--muted); font-family: system-ui, sans-serif; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Pramaan v2</h1>
+      <div class="sub">Zero-Silent-Error Ledger for <strong>BharatGen Patram 1.5</strong> · Manifest-Free Regional Zoom</div>
+    </div>
+    <form class="upload-bar" id="upload-form">
+      <select id="upload-profile">
+        <option value="auto">Auto Profile</option>
+        <option value="indian_gst">Indian GST</option>
+        <option value="generic_receipt">Receipt</option>
+      </select>
+      <input type="file" id="upload-file" accept="image/png,image/jpeg,image/webp" required />
+      <button type="submit" class="primary">Verify Unseen Doc</button>
+    </form>
+  </header>
+
+  <div id="data-banner" class="banner preview">Loading evaluation state…</div>
+  <section class="ablation-strip" id="ablation-strip"></section>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="filters">
+        <select id="tier-filter">
+          <option value="">All Tiers</option>
+          <option value="clean">clean</option>
+          <option value="skewed">skewed</option>
+          <option value="blurred_low_dpi">blurred_low_dpi</option>
+          <option value="smudged_total">smudged_total</option>
+          <option value="dense_table">dense_table</option>
+          <option value="corrupted_source">corrupted_source</option>
+          <option value="unseen">unseen uploads</option>
+        </select>
+        <select id="verdict-filter">
+          <option value="">All Verdicts</option>
+          <option value="VERIFIED">VERIFIED</option>
+          <option value="AUTO-REPAIRED">AUTO-REPAIRED</option>
+          <option value="QUARANTINED">QUARANTINED</option>
+          <option value="HUMAN-VERIFIED">HUMAN-VERIFIED</option>
+        </select>
+      </div>
+      <div id="doc-list"></div>
+    </aside>
+
+    <section class="viewer">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <img id="doc-img" alt="Invoice preview" />
+      </div>
+    </section>
+
+    <section class="ledger" id="ledger">
+      <p class="hint">Select a document or upload an unseen invoice/receipt to verify.</p>
+    </section>
+  </main>
+
+  <script>
+    let currentDocId = null;
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    async function loadSummary() {
+      const res = await fetch("/api/summary");
+      const data = await res.json();
+      const banner = document.getElementById("data-banner");
+      if (data.benchmark_authentic) {
+        banner.className = "banner real";
+        banner.innerHTML = `<span><strong>REAL MODEL RUN:</strong> ${esc(data.data_label)}</span><span>Manifest-free regional zoom · Zero real PII</span>`;
+      } else {
+        banner.className = "banner preview";
+        banner.innerHTML = `<span><strong>PREVIEW (${esc(data.data_label)}):</strong> Run notebooks/patram15_kaggle_eval.ipynb on Kaggle 2xT4 for real Patram 1.5 numbers.</span><span>48 Multi-Layout Synthetic GST Docs</span>`;
+      }
+      const abl = data.metrics.ablations;
+      const labels = [
+        ["B0_naive_patram", "B0 · Naive Patram 1.5"],
+        ["B1_prompt_only_abstain", "B1 · Prompt-Only Abstain"],
+        ["B2_pramaan_pass1_gate", "B2 · Pass-1 Gate Only"],
+        ["B3_pramaan_full", "B3 · Pramaan Full (+Zoom)"],
+      ];
+      document.getElementById("ablation-strip").innerHTML = labels.map(([key, label]) => {
+        const m = abl[key];
+        const isWin = key === "B3_pramaan_full";
+        const err = m.critical_silent_error_rate_pct;
+        return `
+          <div class="abl-card ${isWin ? "winner" : ""}">
+            <div class="title">${esc(label)}</div>
+            <div class="big" style="color:${err === 0 ? "var(--ok)" : "var(--bad)"}">${err}% <span style="font-size:12px;font-weight:400;color:var(--muted)">silent err</span></div>
+            <div class="meta">Coverage ${m.coverage_pct}% · Prec ${m.selective_precision_pct}% · SrcErr ${m.corrupted_source_detection_pct}%</div>
+            <div class="bar-bg"><div class="bar-fill ${err === 0 ? "ok" : ""}" style="width:${err === 0 ? 100 : Math.min(100, err)}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadList(selectFirst = false) {
+      const qs = new URLSearchParams();
+      const tier = document.getElementById("tier-filter").value;
+      const verdict = document.getElementById("verdict-filter").value;
+      if (tier) qs.set("tier", tier);
+      if (verdict) qs.set("verdict", verdict);
+      const res = await fetch("/api/documents?" + qs.toString());
+      const data = await res.json();
+      const el = document.getElementById("doc-list");
+      el.innerHTML = "";
+      if (!data.documents.length) { el.innerHTML = `<p class="hint">No matching documents.</p>`; return; }
+      data.documents.forEach((doc) => {
+        const d = document.createElement("div");
+        d.className = "doc-item" + (doc.doc_id === currentDocId ? " active" : "");
+        d.innerHTML = `
+          <div class="doc-top">
+            <strong class="mono">${esc(doc.doc_id)}</strong>
+            <span class="pill ${esc(doc.verdict)}">${esc(doc.verdict)}</span>
+          </div>
+          <div class="doc-meta">${esc(doc.tier)} · ${esc(doc.layout)}${doc.possible_source_error ? " · ⚠ Source?" : ""}</div>
+        `;
+        d.onclick = () => selectDoc(doc.doc_id);
+        el.appendChild(d);
+      });
+      if (selectFirst || !currentDocId) await selectDoc(data.documents[0].doc_id);
+    }
+
+    function drawRegionBoxes(width, height, repairSteps) {
+      document.querySelectorAll(".overlay-box").forEach((b) => b.remove());
+      const wrap = document.getElementById("canvas-wrap");
+      const seen = new Set();
+      repairSteps.forEach((s) => {
+        if (!s.crop_bbox || seen.has(s.region)) return;
+        seen.add(s.region);
+        const bb = s.crop_bbox;
+        const box = document.createElement("div");
+        box.className = "overlay-box";
+        box.style.left = (bb[0] / width * 100) + "%";
+        box.style.top = (bb[1] / height * 100) + "%";
+        box.style.width = ((bb[2] - bb[0]) / width * 100) + "%";
+        box.style.height = ((bb[3] - bb[1]) / height * 100) + "%";
+        wrap.appendChild(box);
+      });
+    }
+
+    async function selectDoc(docId) {
+      currentDocId = docId;
+      document.querySelectorAll(".doc-item").forEach((el) => {
+        el.classList.toggle("active", el.querySelector("strong").textContent === docId);
+      });
+      const res = await fetch(`/api/documents/${encodeURIComponent(docId)}`);
+      const payload = await res.json();
+      const { record, image_url, width, height } = payload;
+      document.getElementById("doc-img").src = image_url;
+      drawRegionBoxes(width, height, record.repair_steps || []);
+
+      const srcBadge = record.possible_source_error ? `<span class="pill SRC">SOURCE ERROR</span>` : "";
+      const expHtml = (record.verdict === "AUTO-REPAIRED" || record.verdict === "QUARANTINED") && record.exposure_blocked_inr > 0
+        ? `<div class="exposure-card ${record.verdict === "AUTO-REPAIRED" ? "ok" : ""}">
+             <strong>₹${Number(record.exposure_blocked_inr).toLocaleString("en-IN", {minimumFractionDigits:2})} Silent Exposure Blocked</strong><br/>
+             ${record.possible_source_error ? "Pass-1 & zoomed Pass-2 agree on inconsistent math — vendor bill itself may be misprinted." : "Raw Pass-1 would have emitted an unverified figure silently."}
+           </div>`
+        : "";
+
+      const seenReg = new Set();
+      const cropHtml = (record.repair_steps || []).map((s) => {
+        const showImg = s.region && !seenReg.has(s.region);
+        if (s.region) seenReg.add(s.region);
+        return `
+          <div class="crop-card">
+            <div><strong class="mono">${esc(s.field)}</strong> · region=<span class="mono">${esc(s.region)}</span></div>
+            <div class="mono" style="font-size:11px;margin-top:3px">Pass 1: ${esc(s.pass1_value)} → Pass 2: ${esc(s.pass2_value)}</div>
+            ${showImg ? `<img src="/api/regions/${encodeURIComponent(docId)}/${encodeURIComponent(s.region)}" alt="region zoom" />` : ""}
+            <div style="color:var(--muted)">${esc(s.reason)}</div>
+          </div>
+        `;
+      }).join("") || `<p class="hint">Passed all invariants on Pass 1 — zero regional zoom needed.</p>`;
+
+      const invHtml = (record.final_invariants || []).map((i) => `
+        <div class="inv-row ${i.passed ? "pass" : "fail"}">
+          <strong>${i.passed ? (i.severity === "INFO" ? "INFO" : "PASS") : "FAIL"}</strong> · <span class="mono">${esc(i.name)}</span>
+          <div style="color:var(--muted);margin-top:2px">${esc(i.message)}</div>
+        </div>
+      `).join("") || `<p class="hint">Parse status: ${esc(record.pass1_parse_status)}</p>`;
+
+      let fixHtml = "";
+      if (record.verdict === "QUARANTINED" && record.quarantined_fields.length) {
+        const inputs = record.quarantined_fields.map((f) => `
+          <div class="fix-form"><label class="mono" style="width:100%;font-size:11px">Override ${esc(f)}:</label>
+          <input type="text" data-field="${esc(f)}" placeholder="Enter verified value" /></div>
+        `).join("");
+        fixHtml = `<div class="section"><h3>Human Review Resolution</h3>${inputs}<div class="fix-form" style="margin-top:8px"><button class="primary" onclick="submitFix('${esc(docId)}')">Re-Verify & Approve</button></div><div id="fix-msg" class="hint"></div></div>`;
+      }
+
+      document.getElementById("ledger").innerHTML = `
+        <div class="doc-top">
+          <h2 class="mono" style="margin:0">${esc(docId)}</h2>
+          <div style="display:flex;gap:5px;align-items:center">${srcBadge}<span class="pill ${esc(record.verdict)}">${esc(record.verdict)}</span></div>
+        </div>
+        <div class="hint" style="margin-top:3px">${esc(record.tier)} · ${esc(record.layout)} · profile=${esc(record.resolved_profile)} · <a class="mono" href="/api/documents/${encodeURIComponent(docId)}/audit.json" download>audit.json</a></div>
+        ${expHtml}
+        <div class="section"><h3>Manifest-Free Regional Crop Proofs</h3>${cropHtml}</div>
+        ${fixHtml}
+        <div class="section"><h3>Deterministic Invariant Ledger</h3>${invHtml}</div>
+      `;
+    }
+
+    async function submitFix(docId) {
+      const updates = {};
+      document.querySelectorAll(".fix-form input[data-field]").forEach((inp) => {
+        if (inp.value.trim()) updates[inp.dataset.field] = inp.value.trim();
+      });
+      if (!Object.keys(updates).length) return;
+      const res = await fetch(`/api/documents/${encodeURIComponent(docId)}/resolve`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ updates, notes: "Manual review override" }),
+      });
+      const data = await res.json();
+      await loadList(false);
+      await selectDoc(docId);
+      const msg = document.getElementById("fix-msg");
+      if (msg) msg.textContent = data.record.verdict === "HUMAN-VERIFIED" ? "Upgraded to HUMAN-VERIFIED." : "Still failing invariants.";
+    }
+
+    document.getElementById("upload-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById("upload-file");
+      if (!fileInput.files.length) return;
+      const fd = new FormData();
+      fd.append("file", fileInput.files[0]);
+      fd.append("profile", document.getElementById("upload-profile").value);
+      const res = await fetch("/api/verify/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      await loadList(false);
+      await selectDoc(data.doc_id);
+    });
+
+    document.getElementById("tier-filter").addEventListener("change", () => loadList(true));
+    document.getElementById("verdict-filter").addEventListener("change", () => loadList(true));
+    loadSummary();
+    loadList(true);
+  </script>
+</body>
+</html>

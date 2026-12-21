@@ -1,0 +1,5671 @@
+{
+  "seed": 42,
+  "count": 48,
+  "per_tier": 8,
+  "layouts": [
+    "classic_tally",
+    "modern_two_col",
+    "compact_pos"
+  ],
+  "synthetic_only": true,
+  "documents": [
+    {
+      "doc_id": "INV-001",
+      "tier": "clean",
+      "layout": "classic_tally",
+      "image_path": "images/INV-001.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-001",
+        "invoice_date": "2026-04-08",
+        "vendor_name": "SATLUJ FICTIONAL COMPONENTS",
+        "vendor_gstin": "03SWAPZ9928N1ZB",
+        "buyer_gstin": "03HQVFA3615W1ZW",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 12.0,
+            "rate": 376.76,
+            "amount": 4521.12
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 12.0,
+            "rate": 2200.93,
+            "amount": 26411.16
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 2.0,
+            "rate": 1504.04,
+            "amount": 3008.08
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 1.0,
+            "rate": 208.83,
+            "amount": 208.83
+          }
+        ],
+        "subtotal": 34149.19,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2048.95,
+        "sgst": 2048.95,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 38247.09
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          226
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          272
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1057,
+          430
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1069,
+          498
+        ],
+        "line_item_2_amount": [
+          945,
+          541,
+          1057,
+          566
+        ],
+        "line_item_3_amount": [
+          945,
+          609,
+          1033,
+          630
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-002",
+      "tier": "clean",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-002.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-002",
+        "invoice_date": "2026-06-20",
+        "vendor_name": "DECCAN TEST LOGISTICS PVT LTD",
+        "vendor_gstin": "27JBQCN2291R1ZY",
+        "buyer_gstin": "27KXWFV4150W1ZG",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 2.0,
+            "rate": 354.24,
+            "amount": 708.48
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 2.0,
+            "rate": 969.24,
+            "amount": 1938.48
+          }
+        ],
+        "subtotal": 2646.96,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 238.23,
+        "sgst": 238.23,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 3123.42
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          294
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          290
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1033,
+          444
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "subtotal": [
+          868,
+          941,
+          1032,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1008,
+          1012
+        ],
+        "sgst": [
+          868,
+          1031,
+          1008,
+          1056
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1068,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-003",
+      "tier": "clean",
+      "layout": "compact_pos",
+      "image_path": "images/INV-003.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-003",
+        "invoice_date": "2026-04-22",
+        "vendor_name": "BHARAT SYNTHETIC TRADERS PVT LTD",
+        "vendor_gstin": "07JZYCW3803R1Z8",
+        "buyer_gstin": "07HFQAJ4598V1ZN",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 7.0,
+            "rate": 782.12,
+            "amount": 5474.84
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 11.0,
+            "rate": 2066.8,
+            "amount": 22734.8
+          },
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 3.0,
+            "rate": 995.12,
+            "amount": 2985.36
+          }
+        ],
+        "subtotal": 31195.0,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2807.55,
+        "sgst": 2807.55,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 36810.1
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          250
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          290
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          971,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          983,
+          504
+        ],
+        "line_item_2_amount": [
+          859,
+          547,
+          971,
+          572
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          936,
+          1016
+        ],
+        "sgst": [
+          772,
+          1031,
+          936,
+          1060
+        ],
+        "igst": [
+          772,
+          1075,
+          888,
+          1100
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-004",
+      "tier": "clean",
+      "layout": "classic_tally",
+      "image_path": "images/INV-004.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-004",
+        "invoice_date": "2026-06-07",
+        "vendor_name": "ARAVALI MOCK HARDWARE CO.",
+        "vendor_gstin": "08XRNAE5339E1ZI",
+        "buyer_gstin": "08HTTFV8019S1ZO",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 5.0,
+            "rate": 292.9,
+            "amount": 1464.5
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 10.0,
+            "rate": 2164.41,
+            "amount": 21644.1
+          }
+        ],
+        "subtotal": 23108.6,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2079.77,
+        "sgst": 2079.77,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 27268.14
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          226
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          268
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1057,
+          430
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1069,
+          498
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-005",
+      "tier": "clean",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-005.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-005",
+        "invoice_date": "2026-11-06",
+        "vendor_name": "DECCAN TEST LOGISTICS PVT LTD",
+        "vendor_gstin": "27YPWCN7252T1Z9",
+        "buyer_gstin": "27QSJCY2876V1Z7",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 2.0,
+            "rate": 1885.86,
+            "amount": 3771.72
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 14.0,
+            "rate": 393.29,
+            "amount": 5506.06
+          }
+        ],
+        "subtotal": 9277.78,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 835.0,
+        "sgst": 835.0,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 10947.78
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          290
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          294
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1057,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "subtotal": [
+          868,
+          941,
+          1032,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1008,
+          1012
+        ],
+        "sgst": [
+          868,
+          1031,
+          1008,
+          1056
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-006",
+      "tier": "clean",
+      "layout": "compact_pos",
+      "image_path": "images/INV-006.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-006",
+        "invoice_date": "2026-05-17",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29FSDFX9317T1ZD",
+        "buyer_gstin": "29GEMPT9689A1Z6",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 3.0,
+            "rate": 1188.1,
+            "amount": 3564.3
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 12.0,
+            "rate": 2163.22,
+            "amount": 25958.64
+          }
+        ],
+        "subtotal": 29522.94,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2657.06,
+        "sgst": 2657.06,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 34837.06
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          250
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          286
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          971,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          983,
+          504
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          936,
+          1016
+        ],
+        "sgst": [
+          772,
+          1031,
+          936,
+          1060
+        ],
+        "igst": [
+          772,
+          1075,
+          888,
+          1100
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-007",
+      "tier": "clean",
+      "layout": "classic_tally",
+      "image_path": "images/INV-007.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-007",
+        "invoice_date": "2026-10-03",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29CRCPE8787R1Z3",
+        "buyer_gstin": "29FJSAG9835Y1ZI",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 14.0,
+            "rate": 2003.65,
+            "amount": 28051.1
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 4.0,
+            "rate": 273.81,
+            "amount": 1095.24
+          }
+        ],
+        "subtotal": 29146.34,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 4080.49,
+        "sgst": 4080.49,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 37307.32
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          226
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          268
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1069,
+          430
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1057,
+          498
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-008",
+      "tier": "clean",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-008.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-008",
+        "invoice_date": "2026-10-08",
+        "vendor_name": "SATLUJ FICTIONAL COMPONENTS",
+        "vendor_gstin": "03ACZCH2104B1Z4",
+        "buyer_gstin": "14LCSPJ8953G1ZG",
+        "supply_type": "INTER",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 2.0,
+            "rate": 712.66,
+            "amount": 1425.32
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 2.0,
+            "rate": 920.98,
+            "amount": 1841.96
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 10.0,
+            "rate": 1419.56,
+            "amount": 14195.6
+          }
+        ],
+        "subtotal": 17462.88,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 3143.32,
+        "round_off": 0.0,
+        "grand_total": 20606.2
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          290
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          290
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1057,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "line_item_2_amount": [
+          945,
+          559,
+          1069,
+          584
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          984,
+          1012
+        ],
+        "sgst": [
+          868,
+          1031,
+          984,
+          1056
+        ],
+        "igst": [
+          868,
+          1075,
+          1032,
+          1104
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-009",
+      "tier": "skewed",
+      "layout": "compact_pos",
+      "image_path": "images/INV-009.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-009",
+        "invoice_date": "2026-07-14",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29QBYCB7596X1Z0",
+        "buyer_gstin": "29LDHPG9786O1ZO",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 4.0,
+            "rate": 357.89,
+            "amount": 1431.56
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 11.0,
+            "rate": 1135.73,
+            "amount": 12493.03
+          }
+        ],
+        "subtotal": 13924.59,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 1949.44,
+        "sgst": 1949.44,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 17823.47
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          391,
+          209,
+          589,
+          252
+        ],
+        "buyer_gstin": [
+          389,
+          245,
+          586,
+          284
+        ],
+        "line_item_0_amount": [
+          884,
+          430,
+          998,
+          463
+        ],
+        "line_item_1_amount": [
+          879,
+          498,
+          1005,
+          532
+        ],
+        "subtotal": [
+          760,
+          953,
+          937,
+          994
+        ],
+        "cgst": [
+          756,
+          999,
+          922,
+          1039
+        ],
+        "sgst": [
+          753,
+          1043,
+          919,
+          1083
+        ],
+        "igst": [
+          750,
+          1086,
+          868,
+          1120
+        ],
+        "grand_total": [
+          746,
+          1146,
+          962,
+          1195
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-010",
+      "tier": "skewed",
+      "layout": "classic_tally",
+      "image_path": "images/INV-010.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-010",
+        "invoice_date": "2026-02-25",
+        "vendor_name": "ARAVALI MOCK HARDWARE CO.",
+        "vendor_gstin": "08HFPAR4502M1Z2",
+        "buyer_gstin": "08BFNCN5345Z1Z4",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 2.0,
+            "rate": 256.86,
+            "amount": 513.72
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 9.0,
+            "rate": 2071.22,
+            "amount": 18640.98
+          }
+        ],
+        "subtotal": 19154.7,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 1723.92,
+        "sgst": 1723.92,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 22602.54
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          223,
+          212,
+          421,
+          249
+        ],
+        "buyer_gstin": [
+          226,
+          254,
+          423,
+          291
+        ],
+        "line_item_0_amount": [
+          918,
+          377,
+          1007,
+          404
+        ],
+        "line_item_1_amount": [
+          923,
+          443,
+          1048,
+          476
+        ],
+        "subtotal": [
+          877,
+          911,
+          1054,
+          952
+        ],
+        "cgst": [
+          880,
+          958,
+          1045,
+          998
+        ],
+        "sgst": [
+          883,
+          1002,
+          1048,
+          1042
+        ],
+        "igst": [
+          886,
+          1049,
+          1003,
+          1082
+        ],
+        "grand_total": [
+          889,
+          1103,
+          1106,
+          1151
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-011",
+      "tier": "skewed",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-011.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-011",
+        "invoice_date": "2026-06-02",
+        "vendor_name": "SATLUJ FICTIONAL COMPONENTS",
+        "vendor_gstin": "03BVRPB9320C1ZS",
+        "buyer_gstin": "35FCWCY4853M1ZZ",
+        "supply_type": "INTER",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 1.0,
+            "rate": 1477.91,
+            "amount": 1477.91
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 9.0,
+            "rate": 280.81,
+            "amount": 2527.29
+          }
+        ],
+        "subtotal": 4005.2,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 720.94,
+        "round_off": 0.0,
+        "grand_total": 4726.14
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          131,
+          221,
+          329,
+          264
+        ],
+        "buyer_gstin": [
+          677,
+          270,
+          875,
+          312
+        ],
+        "line_item_0_amount": [
+          975,
+          455,
+          1089,
+          490
+        ],
+        "line_item_1_amount": [
+          969,
+          523,
+          1083,
+          558
+        ],
+        "subtotal": [
+          852,
+          964,
+          1018,
+          1008
+        ],
+        "cgst": [
+          848,
+          1010,
+          966,
+          1045
+        ],
+        "sgst": [
+          844,
+          1054,
+          962,
+          1089
+        ],
+        "igst": [
+          840,
+          1098,
+          982,
+          1135
+        ],
+        "grand_total": [
+          834,
+          1157,
+          1036,
+          1209
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-012",
+      "tier": "skewed",
+      "layout": "compact_pos",
+      "image_path": "images/INV-012.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-012",
+        "invoice_date": "2026-06-25",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29CAQCC9808G1ZM",
+        "buyer_gstin": "29SJEFC5002L1ZT",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 4.0,
+            "rate": 1687.07,
+            "amount": 6748.28
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 6.0,
+            "rate": 691.36,
+            "amount": 4148.16
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 7.0,
+            "rate": 442.33,
+            "amount": 3096.31
+          },
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 11.0,
+            "rate": 832.99,
+            "amount": 9162.89
+          }
+        ],
+        "subtotal": 23155.64,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 1389.34,
+        "sgst": 1389.34,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 25934.32
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          317,
+          229,
+          515,
+          270
+        ],
+        "buyer_gstin": [
+          319,
+          265,
+          517,
+          302
+        ],
+        "line_item_0_amount": [
+          835,
+          389,
+          948,
+          421
+        ],
+        "line_item_1_amount": [
+          839,
+          457,
+          952,
+          489
+        ],
+        "line_item_2_amount": [
+          843,
+          525,
+          956,
+          557
+        ],
+        "line_item_3_amount": [
+          847,
+          593,
+          960,
+          624
+        ],
+        "subtotal": [
+          780,
+          919,
+          958,
+          959
+        ],
+        "cgst": [
+          783,
+          966,
+          949,
+          1005
+        ],
+        "sgst": [
+          786,
+          1010,
+          951,
+          1049
+        ],
+        "igst": [
+          789,
+          1057,
+          906,
+          1089
+        ],
+        "grand_total": [
+          792,
+          1111,
+          1009,
+          1158
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-013",
+      "tier": "skewed",
+      "layout": "classic_tally",
+      "image_path": "images/INV-013.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-013",
+        "invoice_date": "2026-06-07",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29YXJAJ1832C1ZC",
+        "buyer_gstin": "20XPJCA6464Y1ZM",
+        "supply_type": "INTER",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 5.0,
+            "rate": 406.64,
+            "amount": 2033.2
+          },
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 2.0,
+            "rate": 1854.98,
+            "amount": 3709.96
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 3.0,
+            "rate": 769.12,
+            "amount": 2307.36
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 10.0,
+            "rate": 626.55,
+            "amount": 6265.5
+          }
+        ],
+        "subtotal": 14316.02,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1717.92,
+        "round_off": 0.0,
+        "grand_total": 16033.94
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          308,
+          176,
+          505,
+          217
+        ],
+        "buyer_gstin": [
+          305,
+          218,
+          502,
+          259
+        ],
+        "line_item_0_amount": [
+          973,
+          433,
+          1086,
+          467
+        ],
+        "line_item_1_amount": [
+          968,
+          501,
+          1081,
+          535
+        ],
+        "line_item_2_amount": [
+          962,
+          569,
+          1076,
+          602
+        ],
+        "line_item_3_amount": [
+          957,
+          636,
+          1071,
+          670
+        ],
+        "subtotal": [
+          854,
+          961,
+          1032,
+          1004
+        ],
+        "cgst": [
+          851,
+          1007,
+          968,
+          1041
+        ],
+        "sgst": [
+          847,
+          1051,
+          965,
+          1085
+        ],
+        "igst": [
+          843,
+          1095,
+          1009,
+          1137
+        ],
+        "grand_total": [
+          838,
+          1155,
+          1055,
+          1206
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-014",
+      "tier": "skewed",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-014.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-014",
+        "invoice_date": "2026-03-14",
+        "vendor_name": "ARAVALI MOCK HARDWARE CO.",
+        "vendor_gstin": "08EBKFB6862G1Z6",
+        "buyer_gstin": "08YHYCM7658T1ZY",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 2.0,
+            "rate": 2323.07,
+            "amount": 4646.14
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 12.0,
+            "rate": 2228.08,
+            "amount": 26736.96
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 9.0,
+            "rate": 223.22,
+            "amount": 2008.98
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 6.0,
+            "rate": 1485.6,
+            "amount": 8913.6
+          }
+        ],
+        "subtotal": 42305.68,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 5922.8,
+        "sgst": 5922.8,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 54151.28
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          131,
+          222,
+          328,
+          264
+        ],
+        "buyer_gstin": [
+          677,
+          270,
+          874,
+          312
+        ],
+        "line_item_0_amount": [
+          975,
+          455,
+          1088,
+          490
+        ],
+        "line_item_1_amount": [
+          969,
+          523,
+          1094,
+          558
+        ],
+        "line_item_2_amount": [
+          963,
+          590,
+          1076,
+          625
+        ],
+        "line_item_3_amount": [
+          957,
+          658,
+          1070,
+          693
+        ],
+        "subtotal": [
+          852,
+          964,
+          1030,
+          1008
+        ],
+        "cgst": [
+          848,
+          1010,
+          1014,
+          1053
+        ],
+        "sgst": [
+          844,
+          1054,
+          1010,
+          1097
+        ],
+        "igst": [
+          841,
+          1098,
+          958,
+          1133
+        ],
+        "grand_total": [
+          834,
+          1157,
+          1052,
+          1210
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-015",
+      "tier": "skewed",
+      "layout": "compact_pos",
+      "image_path": "images/INV-015.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-015",
+        "invoice_date": "2026-05-06",
+        "vendor_name": "YAMUNA DEMO ELECTRICALS LLP",
+        "vendor_gstin": "09ZDNCR4644G1Z0",
+        "buyer_gstin": "09QMKPH1387V1Z7",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 13.0,
+            "rate": 2290.18,
+            "amount": 29772.34
+          },
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 13.0,
+            "rate": 1687.49,
+            "amount": 21937.37
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 12.0,
+            "rate": 2012.83,
+            "amount": 24153.96
+          }
+        ],
+        "subtotal": 75863.67,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 6827.73,
+        "sgst": 6827.73,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 89519.13
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          391,
+          209,
+          588,
+          248
+        ],
+        "buyer_gstin": [
+          388,
+          245,
+          586,
+          288
+        ],
+        "line_item_0_amount": [
+          884,
+          430,
+          1009,
+          464
+        ],
+        "line_item_1_amount": [
+          879,
+          498,
+          1004,
+          531
+        ],
+        "line_item_2_amount": [
+          874,
+          566,
+          1000,
+          599
+        ],
+        "subtotal": [
+          760,
+          953,
+          937,
+          994
+        ],
+        "cgst": [
+          757,
+          999,
+          922,
+          1039
+        ],
+        "sgst": [
+          753,
+          1042,
+          919,
+          1083
+        ],
+        "igst": [
+          751,
+          1086,
+          868,
+          1119
+        ],
+        "grand_total": [
+          746,
+          1146,
+          963,
+          1195
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-016",
+      "tier": "skewed",
+      "layout": "classic_tally",
+      "image_path": "images/INV-016.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-016",
+        "invoice_date": "2026-10-14",
+        "vendor_name": "ARAVALI MOCK HARDWARE CO.",
+        "vendor_gstin": "08MLPCN4114I1ZY",
+        "buyer_gstin": "08BZPCS9821V1Z6",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 1.0,
+            "rate": 406.44,
+            "amount": 406.44
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 5.0,
+            "rate": 552.49,
+            "amount": 2762.45
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 5.0,
+            "rate": 228.37,
+            "amount": 1141.85
+          }
+        ],
+        "subtotal": 4310.74,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 387.97,
+        "sgst": 387.97,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 5086.68
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          302,
+          179,
+          499,
+          218
+        ],
+        "buyer_gstin": [
+          299,
+          221,
+          496,
+          260
+        ],
+        "line_item_0_amount": [
+          970,
+          430,
+          1059,
+          457
+        ],
+        "line_item_1_amount": [
+          965,
+          497,
+          1078,
+          530
+        ],
+        "line_item_2_amount": [
+          960,
+          565,
+          1074,
+          598
+        ],
+        "subtotal": [
+          856,
+          959,
+          1021,
+          999
+        ],
+        "cgst": [
+          853,
+          1005,
+          994,
+          1039
+        ],
+        "sgst": [
+          850,
+          1049,
+          991,
+          1083
+        ],
+        "igst": [
+          847,
+          1093,
+          964,
+          1126
+        ],
+        "grand_total": [
+          842,
+          1153,
+          1044,
+          1200
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-017",
+      "tier": "blurred_low_dpi",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-017.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-017",
+        "invoice_date": "2026-11-24",
+        "vendor_name": "BHARAT SYNTHETIC TRADERS PVT LTD",
+        "vendor_gstin": "07FWVFN9977A1ZZ",
+        "buyer_gstin": "23KKGAV6279O1ZJ",
+        "supply_type": "INTER",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 7.0,
+            "rate": 893.48,
+            "amount": 6254.36
+          },
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 12.0,
+            "rate": 822.96,
+            "amount": 9875.52
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 3.0,
+            "rate": 583.15,
+            "amount": 1749.45
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 11.0,
+            "rate": 2312.24,
+            "amount": 25434.64
+          }
+        ],
+        "subtotal": 43313.97,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 7796.51,
+        "round_off": 0.0,
+        "grand_total": 51110.48
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          290
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          290
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1057,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "line_item_2_amount": [
+          945,
+          559,
+          1057,
+          584
+        ],
+        "line_item_3_amount": [
+          945,
+          627,
+          1069,
+          652
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          984,
+          1012
+        ],
+        "sgst": [
+          868,
+          1031,
+          984,
+          1056
+        ],
+        "igst": [
+          868,
+          1075,
+          1032,
+          1104
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-018",
+      "tier": "blurred_low_dpi",
+      "layout": "compact_pos",
+      "image_path": "images/INV-018.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-018",
+        "invoice_date": "2026-04-26",
+        "vendor_name": "DECCAN TEST LOGISTICS PVT LTD",
+        "vendor_gstin": "27GEACH8784T1ZP",
+        "buyer_gstin": "27CQPPZ7291P1ZW",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 9.0,
+            "rate": 1673.5,
+            "amount": 15061.5
+          },
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 10.0,
+            "rate": 914.28,
+            "amount": 9142.8
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 14.0,
+            "rate": 2339.12,
+            "amount": 32747.68
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 4.0,
+            "rate": 1694.16,
+            "amount": 6776.64
+          }
+        ],
+        "subtotal": 63728.62,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 5735.58,
+        "sgst": 5735.58,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 75199.78
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          250
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          290
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          983,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          971,
+          504
+        ],
+        "line_item_2_amount": [
+          859,
+          547,
+          983,
+          572
+        ],
+        "line_item_3_amount": [
+          859,
+          615,
+          971,
+          640
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          936,
+          1016
+        ],
+        "sgst": [
+          772,
+          1031,
+          936,
+          1060
+        ],
+        "igst": [
+          772,
+          1075,
+          888,
+          1100
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-019",
+      "tier": "blurred_low_dpi",
+      "layout": "classic_tally",
+      "image_path": "images/INV-019.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-019",
+        "invoice_date": "2026-03-26",
+        "vendor_name": "DECCAN TEST LOGISTICS PVT LTD",
+        "vendor_gstin": "27QYSFQ9270N1ZL",
+        "buyer_gstin": "27TQFAQ5246Y1Z3",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 3.0,
+            "rate": 1997.49,
+            "amount": 5992.47
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 12.0,
+            "rate": 1336.48,
+            "amount": 16037.76
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 1.0,
+            "rate": 1427.61,
+            "amount": 1427.61
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 14.0,
+            "rate": 420.34,
+            "amount": 5884.76
+          }
+        ],
+        "subtotal": 29342.6,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2640.83,
+        "sgst": 2640.83,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 34624.26
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          230
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          272
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1057,
+          430
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1069,
+          498
+        ],
+        "line_item_2_amount": [
+          945,
+          541,
+          1057,
+          566
+        ],
+        "line_item_3_amount": [
+          945,
+          609,
+          1057,
+          634
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-020",
+      "tier": "blurred_low_dpi",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-020.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-020",
+        "invoice_date": "2026-12-05",
+        "vendor_name": "YAMUNA DEMO ELECTRICALS LLP",
+        "vendor_gstin": "09ZGCAP6421R1ZP",
+        "buyer_gstin": "19QPBPP7381Y1Z7",
+        "supply_type": "INTER",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 12.0,
+            "rate": 800.03,
+            "amount": 9600.36
+          },
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 5.0,
+            "rate": 915.81,
+            "amount": 4579.05
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 9.0,
+            "rate": 326.13,
+            "amount": 2935.17
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 3.0,
+            "rate": 674.21,
+            "amount": 2022.63
+          }
+        ],
+        "subtotal": 19137.21,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 5358.42,
+        "round_off": 0.0,
+        "grand_total": 24495.63
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          290
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          294
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1057,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "line_item_2_amount": [
+          945,
+          559,
+          1057,
+          584
+        ],
+        "line_item_3_amount": [
+          945,
+          627,
+          1057,
+          652
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          984,
+          1012
+        ],
+        "sgst": [
+          868,
+          1031,
+          984,
+          1056
+        ],
+        "igst": [
+          868,
+          1075,
+          1032,
+          1104
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-021",
+      "tier": "blurred_low_dpi",
+      "layout": "compact_pos",
+      "image_path": "images/INV-021.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-021",
+        "invoice_date": "2026-10-08",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29RHJAR1475M1ZE",
+        "buyer_gstin": "02LYYAF8657E1ZA",
+        "supply_type": "INTER",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 13.0,
+            "rate": 1040.87,
+            "amount": 13531.31
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 14.0,
+            "rate": 1107.94,
+            "amount": 15511.16
+          },
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 12.0,
+            "rate": 1837.0,
+            "amount": 22044.0
+          }
+        ],
+        "subtotal": 51086.47,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 14304.21,
+        "round_off": 0.0,
+        "grand_total": 65390.68
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          250
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          286
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          983,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          983,
+          504
+        ],
+        "line_item_2_amount": [
+          859,
+          547,
+          983,
+          572
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          888,
+          1012
+        ],
+        "sgst": [
+          772,
+          1031,
+          888,
+          1056
+        ],
+        "igst": [
+          772,
+          1075,
+          948,
+          1104
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-022",
+      "tier": "blurred_low_dpi",
+      "layout": "classic_tally",
+      "image_path": "images/INV-022.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-022",
+        "invoice_date": "2026-06-25",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29NJPFC8705A1Z4",
+        "buyer_gstin": "02TBMPX2124Y1ZU",
+        "supply_type": "INTER",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 7.0,
+            "rate": 453.47,
+            "amount": 3174.29
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 8.0,
+            "rate": 559.79,
+            "amount": 4478.32
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 5.0,
+            "rate": 1015.73,
+            "amount": 5078.65
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 4.0,
+            "rate": 1190.36,
+            "amount": 4761.44
+          }
+        ],
+        "subtotal": 17492.7,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 4897.96,
+        "round_off": 0.0,
+        "grand_total": 22390.66
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          226
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          268
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1057,
+          430
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1057,
+          498
+        ],
+        "line_item_2_amount": [
+          945,
+          541,
+          1057,
+          566
+        ],
+        "line_item_3_amount": [
+          945,
+          609,
+          1057,
+          634
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          984,
+          1012
+        ],
+        "sgst": [
+          868,
+          1031,
+          984,
+          1056
+        ],
+        "igst": [
+          868,
+          1075,
+          1032,
+          1104
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-023",
+      "tier": "blurred_low_dpi",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-023.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-023",
+        "invoice_date": "2026-02-19",
+        "vendor_name": "SATLUJ FICTIONAL COMPONENTS",
+        "vendor_gstin": "03GQZFM3749T1ZR",
+        "buyer_gstin": "03WZDPK2771S1Z3",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 10.0,
+            "rate": 492.0,
+            "amount": 4920.0
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 3.0,
+            "rate": 1233.93,
+            "amount": 3701.79
+          }
+        ],
+        "subtotal": 8621.79,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 517.31,
+        "sgst": 517.31,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 9656.41
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          294
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          290
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1057,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "subtotal": [
+          868,
+          941,
+          1032,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1008,
+          1012
+        ],
+        "sgst": [
+          868,
+          1031,
+          1008,
+          1056
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1068,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-024",
+      "tier": "blurred_low_dpi",
+      "layout": "compact_pos",
+      "image_path": "images/INV-024.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-024",
+        "invoice_date": "2026-10-26",
+        "vendor_name": "BHARAT SYNTHETIC TRADERS PVT LTD",
+        "vendor_gstin": "07BMTAY7071C1ZY",
+        "buyer_gstin": "07SXLCP9031D1ZL",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 2.0,
+            "rate": 1750.52,
+            "amount": 3501.04
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 5.0,
+            "rate": 2104.18,
+            "amount": 10520.9
+          },
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 10.0,
+            "rate": 2000.77,
+            "amount": 20007.7
+          }
+        ],
+        "subtotal": 34029.64,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 4764.15,
+        "sgst": 4764.15,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 43557.94
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          250
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          286
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          971,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          983,
+          504
+        ],
+        "line_item_2_amount": [
+          859,
+          547,
+          983,
+          572
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          936,
+          1016
+        ],
+        "sgst": [
+          772,
+          1031,
+          936,
+          1060
+        ],
+        "igst": [
+          772,
+          1075,
+          888,
+          1100
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-025",
+      "tier": "smudged_total",
+      "layout": "classic_tally",
+      "image_path": "images/INV-025.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": "grand_total",
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-025",
+        "invoice_date": "2026-12-19",
+        "vendor_name": "DECCAN TEST LOGISTICS PVT LTD",
+        "vendor_gstin": "27JLHCJ8385H1ZA",
+        "buyer_gstin": "27QVWAL1470P1ZX",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 9.0,
+            "rate": 2370.24,
+            "amount": 21332.16
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 5.0,
+            "rate": 1562.76,
+            "amount": 7813.8
+          },
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 9.0,
+            "rate": 1929.42,
+            "amount": 17364.78
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 8.0,
+            "rate": 1146.18,
+            "amount": 9169.44
+          }
+        ],
+        "subtotal": 55680.18,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 7795.23,
+        "sgst": 7795.23,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 71270.64
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          226
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          272
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1069,
+          430
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1057,
+          498
+        ],
+        "line_item_2_amount": [
+          945,
+          541,
+          1069,
+          566
+        ],
+        "line_item_3_amount": [
+          945,
+          609,
+          1057,
+          634
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-026",
+      "tier": "smudged_total",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-026.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": "vendor_gstin",
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-026",
+        "invoice_date": "2026-12-18",
+        "vendor_name": "DECCAN TEST LOGISTICS PVT LTD",
+        "vendor_gstin": "27LMZAJ6023I1ZN",
+        "buyer_gstin": "27HDGFD9779Y1Z2",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 5.0,
+            "rate": 1673.75,
+            "amount": 8368.75
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 6.0,
+            "rate": 1233.23,
+            "amount": 7399.38
+          },
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 9.0,
+            "rate": 934.08,
+            "amount": 8406.72
+          }
+        ],
+        "subtotal": 24174.85,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 1450.49,
+        "sgst": 1450.49,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 27075.83
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          290
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          290
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1057,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "line_item_2_amount": [
+          945,
+          559,
+          1057,
+          584
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-027",
+      "tier": "smudged_total",
+      "layout": "compact_pos",
+      "image_path": "images/INV-027.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": "grand_total",
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-027",
+        "invoice_date": "2026-08-04",
+        "vendor_name": "ARAVALI MOCK HARDWARE CO.",
+        "vendor_gstin": "08CNRCV1878E1ZC",
+        "buyer_gstin": "08EVKCH2940R1ZA",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 14.0,
+            "rate": 168.33,
+            "amount": 2356.62
+          },
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 5.0,
+            "rate": 1224.31,
+            "amount": 6121.55
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 8.0,
+            "rate": 927.03,
+            "amount": 7416.24
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 1.0,
+            "rate": 723.23,
+            "amount": 723.23
+          }
+        ],
+        "subtotal": 16617.64,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 997.06,
+        "sgst": 997.06,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 18611.76
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          250
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          286
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          971,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          971,
+          504
+        ],
+        "line_item_2_amount": [
+          859,
+          547,
+          971,
+          572
+        ],
+        "line_item_3_amount": [
+          859,
+          615,
+          947,
+          636
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          912,
+          1012
+        ],
+        "sgst": [
+          772,
+          1031,
+          912,
+          1056
+        ],
+        "igst": [
+          772,
+          1075,
+          888,
+          1100
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-028",
+      "tier": "smudged_total",
+      "layout": "classic_tally",
+      "image_path": "images/INV-028.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": "vendor_gstin",
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-028",
+        "invoice_date": "2026-11-08",
+        "vendor_name": "BHARAT SYNTHETIC TRADERS PVT LTD",
+        "vendor_gstin": "07JXVPP2880R1ZG",
+        "buyer_gstin": "07HXEFE2169B1ZV",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 1.0,
+            "rate": 674.71,
+            "amount": 674.71
+          },
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 12.0,
+            "rate": 793.08,
+            "amount": 9516.96
+          },
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 14.0,
+            "rate": 1188.81,
+            "amount": 16643.34
+          }
+        ],
+        "subtotal": 26835.01,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 1610.1,
+        "sgst": 1610.1,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 30055.21
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          226
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          268
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1033,
+          426
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1057,
+          498
+        ],
+        "line_item_2_amount": [
+          945,
+          541,
+          1069,
+          566
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-029",
+      "tier": "smudged_total",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-029.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": "grand_total",
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-029",
+        "invoice_date": "2026-01-25",
+        "vendor_name": "SATLUJ FICTIONAL COMPONENTS",
+        "vendor_gstin": "03YJVCF8708Q1ZR",
+        "buyer_gstin": "03XQJPV8141U1ZI",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 11.0,
+            "rate": 2071.06,
+            "amount": 22781.66
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 10.0,
+            "rate": 1496.25,
+            "amount": 14962.5
+          }
+        ],
+        "subtotal": 37744.16,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 3396.97,
+        "sgst": 3396.97,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 44538.1
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          294
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          294
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1069,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1069,
+          516
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-030",
+      "tier": "smudged_total",
+      "layout": "compact_pos",
+      "image_path": "images/INV-030.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": "vendor_gstin",
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-030",
+        "invoice_date": "2026-09-05",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29KQZAD1472U1ZE",
+        "buyer_gstin": "29WHZPK1224R1ZD",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 10.0,
+            "rate": 1887.38,
+            "amount": 18873.8
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 11.0,
+            "rate": 1161.11,
+            "amount": 12772.21
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 1.0,
+            "rate": 610.22,
+            "amount": 610.22
+          }
+        ],
+        "subtotal": 32256.23,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 4515.87,
+        "sgst": 4515.87,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 41287.97
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          254
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          286
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          983,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          983,
+          504
+        ],
+        "line_item_2_amount": [
+          859,
+          547,
+          947,
+          568
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          936,
+          1016
+        ],
+        "sgst": [
+          772,
+          1031,
+          936,
+          1060
+        ],
+        "igst": [
+          772,
+          1075,
+          888,
+          1100
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-031",
+      "tier": "smudged_total",
+      "layout": "classic_tally",
+      "image_path": "images/INV-031.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": "grand_total",
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-031",
+        "invoice_date": "2026-07-11",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29SJAFK9022E1ZL",
+        "buyer_gstin": "29QTRFL9903M1ZO",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 12.0,
+            "rate": 2171.24,
+            "amount": 26054.88
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 14.0,
+            "rate": 301.26,
+            "amount": 4217.64
+          }
+        ],
+        "subtotal": 30272.52,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 4238.15,
+        "sgst": 4238.15,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 38748.82
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          226
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          272
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1069,
+          430
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1057,
+          498
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-032",
+      "tier": "smudged_total",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-032.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": "vendor_gstin",
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-032",
+        "invoice_date": "2026-11-28",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29TNLAT1588T1ZG",
+        "buyer_gstin": "29CHXFH2480N1Z4",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 8.0,
+            "rate": 1945.32,
+            "amount": 15562.56
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 5.0,
+            "rate": 922.08,
+            "amount": 4610.4
+          },
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 12.0,
+            "rate": 1058.19,
+            "amount": 12698.28
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 2.0,
+            "rate": 2107.58,
+            "amount": 4215.16
+          }
+        ],
+        "subtotal": 37086.4,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2225.18,
+        "sgst": 2225.18,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 41536.76
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          290
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          290
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1069,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "line_item_2_amount": [
+          945,
+          559,
+          1069,
+          584
+        ],
+        "line_item_3_amount": [
+          945,
+          627,
+          1057,
+          652
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-033",
+      "tier": "dense_table",
+      "layout": "compact_pos",
+      "image_path": "images/INV-033.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-033",
+        "invoice_date": "2026-03-03",
+        "vendor_name": "SATLUJ FICTIONAL COMPONENTS",
+        "vendor_gstin": "03QMVFX7951W1Z0",
+        "buyer_gstin": "03JQKPN8916D1ZI",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 3.0,
+            "rate": 676.36,
+            "amount": 2029.08
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 11.0,
+            "rate": 726.69,
+            "amount": 7993.59
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 5.0,
+            "rate": 1680.4,
+            "amount": 8402.0
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 13.0,
+            "rate": 1214.74,
+            "amount": 15791.62
+          },
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 5.0,
+            "rate": 1705.28,
+            "amount": 8526.4
+          }
+        ],
+        "subtotal": 42742.69,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 3846.84,
+        "sgst": 3846.84,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 50436.37
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          224,
+          503,
+          249
+        ],
+        "buyer_gstin": [
+          352,
+          260,
+          503,
+          285
+        ],
+        "line_item_0_amount": [
+          859,
+          402,
+          947,
+          423
+        ],
+        "line_item_1_amount": [
+          859,
+          448,
+          947,
+          469
+        ],
+        "line_item_2_amount": [
+          859,
+          494,
+          947,
+          515
+        ],
+        "line_item_3_amount": [
+          859,
+          540,
+          956,
+          561
+        ],
+        "line_item_4_amount": [
+          859,
+          586,
+          947,
+          607
+        ],
+        "subtotal": [
+          772,
+          940,
+          909,
+          965
+        ],
+        "cgst": [
+          772,
+          986,
+          900,
+          1011
+        ],
+        "sgst": [
+          772,
+          1030,
+          900,
+          1055
+        ],
+        "igst": [
+          772,
+          1074,
+          864,
+          1096
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-034",
+      "tier": "dense_table",
+      "layout": "classic_tally",
+      "image_path": "images/INV-034.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-034",
+        "invoice_date": "2026-06-08",
+        "vendor_name": "YAMUNA DEMO ELECTRICALS LLP",
+        "vendor_gstin": "09XGWFY3240U1Z5",
+        "buyer_gstin": "09DXXCK8222B1ZY",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 14.0,
+            "rate": 1724.2,
+            "amount": 24138.8
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 12.0,
+            "rate": 2389.02,
+            "amount": 28668.24
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 10.0,
+            "rate": 1861.35,
+            "amount": 18613.5
+          },
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 14.0,
+            "rate": 2228.6,
+            "amount": 31200.4
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 5.0,
+            "rate": 1931.96,
+            "amount": 9659.8
+          },
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 4.0,
+            "rate": 1542.32,
+            "amount": 6169.28
+          }
+        ],
+        "subtotal": 118450.02,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 10660.5,
+        "sgst": 10660.5,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 139771.02
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          200,
+          413,
+          222
+        ],
+        "buyer_gstin": [
+          262,
+          242,
+          413,
+          264
+        ],
+        "line_item_0_amount": [
+          945,
+          396,
+          1042,
+          417
+        ],
+        "line_item_1_amount": [
+          945,
+          442,
+          1042,
+          463
+        ],
+        "line_item_2_amount": [
+          945,
+          488,
+          1042,
+          509
+        ],
+        "line_item_3_amount": [
+          945,
+          534,
+          1042,
+          555
+        ],
+        "line_item_4_amount": [
+          945,
+          580,
+          1033,
+          601
+        ],
+        "line_item_5_amount": [
+          945,
+          626,
+          1033,
+          647
+        ],
+        "subtotal": [
+          868,
+          940,
+          1014,
+          965
+        ],
+        "cgst": [
+          868,
+          986,
+          1005,
+          1011
+        ],
+        "sgst": [
+          868,
+          1030,
+          1005,
+          1055
+        ],
+        "igst": [
+          868,
+          1074,
+          960,
+          1096
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1098,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-035",
+      "tier": "dense_table",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-035.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-035",
+        "invoice_date": "2026-05-24",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29LDQCE4696V1ZL",
+        "buyer_gstin": "29YNTFC7464A1Z9",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 3.0,
+            "rate": 1956.84,
+            "amount": 5870.52
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 6.0,
+            "rate": 1366.27,
+            "amount": 8197.62
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 5.0,
+            "rate": 2058.39,
+            "amount": 10291.95
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 5.0,
+            "rate": 2251.45,
+            "amount": 11257.25
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 8.0,
+            "rate": 2374.66,
+            "amount": 18997.28
+          }
+        ],
+        "subtotal": 54614.62,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 4915.32,
+        "sgst": 4915.32,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 64445.26
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          264,
+          235,
+          289
+        ],
+        "buyer_gstin": [
+          632,
+          264,
+          783,
+          286
+        ],
+        "line_item_0_amount": [
+          945,
+          414,
+          1033,
+          435
+        ],
+        "line_item_1_amount": [
+          945,
+          460,
+          1033,
+          481
+        ],
+        "line_item_2_amount": [
+          945,
+          506,
+          1042,
+          527
+        ],
+        "line_item_3_amount": [
+          945,
+          552,
+          1042,
+          573
+        ],
+        "line_item_4_amount": [
+          945,
+          598,
+          1042,
+          619
+        ],
+        "subtotal": [
+          868,
+          940,
+          1005,
+          965
+        ],
+        "cgst": [
+          868,
+          986,
+          996,
+          1011
+        ],
+        "sgst": [
+          868,
+          1030,
+          996,
+          1055
+        ],
+        "igst": [
+          868,
+          1074,
+          960,
+          1096
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-036",
+      "tier": "dense_table",
+      "layout": "compact_pos",
+      "image_path": "images/INV-036.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-036",
+        "invoice_date": "2026-02-05",
+        "vendor_name": "ARAVALI MOCK HARDWARE CO.",
+        "vendor_gstin": "08BBKAD2592H1ZJ",
+        "buyer_gstin": "09TENAM9850N1ZE",
+        "supply_type": "INTER",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 8.0,
+            "rate": 197.81,
+            "amount": 1582.48
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 9.0,
+            "rate": 897.69,
+            "amount": 8079.21
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 10.0,
+            "rate": 651.36,
+            "amount": 6513.6
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 2.0,
+            "rate": 1607.78,
+            "amount": 3215.56
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 8.0,
+            "rate": 2240.69,
+            "amount": 17925.52
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 5.0,
+            "rate": 1639.74,
+            "amount": 8198.7
+          }
+        ],
+        "subtotal": 45515.07,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 12744.22,
+        "round_off": 0.0,
+        "grand_total": 58259.29
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          224,
+          503,
+          246
+        ],
+        "buyer_gstin": [
+          352,
+          260,
+          503,
+          282
+        ],
+        "line_item_0_amount": [
+          859,
+          402,
+          947,
+          423
+        ],
+        "line_item_1_amount": [
+          859,
+          448,
+          947,
+          469
+        ],
+        "line_item_2_amount": [
+          859,
+          494,
+          947,
+          515
+        ],
+        "line_item_3_amount": [
+          859,
+          540,
+          947,
+          561
+        ],
+        "line_item_4_amount": [
+          859,
+          586,
+          956,
+          607
+        ],
+        "line_item_5_amount": [
+          859,
+          632,
+          947,
+          653
+        ],
+        "subtotal": [
+          772,
+          940,
+          909,
+          965
+        ],
+        "cgst": [
+          772,
+          986,
+          864,
+          1008
+        ],
+        "sgst": [
+          772,
+          1030,
+          864,
+          1052
+        ],
+        "igst": [
+          772,
+          1074,
+          909,
+          1099
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-037",
+      "tier": "dense_table",
+      "layout": "classic_tally",
+      "image_path": "images/INV-037.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-037",
+        "invoice_date": "2026-07-09",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29GDQCY4475U1Z0",
+        "buyer_gstin": "10XWACL4990E1ZU",
+        "supply_type": "INTER",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 6.0,
+            "rate": 641.89,
+            "amount": 3851.34
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 8.0,
+            "rate": 2335.78,
+            "amount": 18686.24
+          },
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 14.0,
+            "rate": 977.8,
+            "amount": 13689.2
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 11.0,
+            "rate": 988.54,
+            "amount": 10873.94
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 11.0,
+            "rate": 968.54,
+            "amount": 10653.94
+          }
+        ],
+        "subtotal": 57754.66,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 16171.3,
+        "round_off": 0.0,
+        "grand_total": 73925.96
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          200,
+          413,
+          225
+        ],
+        "buyer_gstin": [
+          262,
+          242,
+          413,
+          264
+        ],
+        "line_item_0_amount": [
+          945,
+          396,
+          1033,
+          417
+        ],
+        "line_item_1_amount": [
+          945,
+          442,
+          1042,
+          463
+        ],
+        "line_item_2_amount": [
+          945,
+          488,
+          1042,
+          509
+        ],
+        "line_item_3_amount": [
+          945,
+          534,
+          1042,
+          555
+        ],
+        "line_item_4_amount": [
+          945,
+          580,
+          1042,
+          601
+        ],
+        "subtotal": [
+          868,
+          940,
+          1005,
+          965
+        ],
+        "cgst": [
+          868,
+          986,
+          960,
+          1008
+        ],
+        "sgst": [
+          868,
+          1030,
+          960,
+          1052
+        ],
+        "igst": [
+          868,
+          1074,
+          1005,
+          1099
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-038",
+      "tier": "dense_table",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-038.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-038",
+        "invoice_date": "2026-01-05",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29AMHFA3854I1Z5",
+        "buyer_gstin": "29BEPCC8802O1ZR",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 13.0,
+            "rate": 2220.23,
+            "amount": 28862.99
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 1.0,
+            "rate": 780.5,
+            "amount": 780.5
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 3.0,
+            "rate": 2421.19,
+            "amount": 7263.57
+          },
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 9.0,
+            "rate": 719.01,
+            "amount": 6471.09
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 3.0,
+            "rate": 393.93,
+            "amount": 1181.79
+          }
+        ],
+        "subtotal": 44559.94,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2673.6,
+        "sgst": 2673.6,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 49907.14
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          264,
+          235,
+          286
+        ],
+        "buyer_gstin": [
+          632,
+          264,
+          783,
+          286
+        ],
+        "line_item_0_amount": [
+          945,
+          414,
+          1042,
+          435
+        ],
+        "line_item_1_amount": [
+          945,
+          460,
+          1015,
+          478
+        ],
+        "line_item_2_amount": [
+          945,
+          506,
+          1033,
+          527
+        ],
+        "line_item_3_amount": [
+          945,
+          552,
+          1033,
+          573
+        ],
+        "line_item_4_amount": [
+          945,
+          598,
+          1033,
+          619
+        ],
+        "subtotal": [
+          868,
+          940,
+          1005,
+          965
+        ],
+        "cgst": [
+          868,
+          986,
+          996,
+          1011
+        ],
+        "sgst": [
+          868,
+          1030,
+          996,
+          1055
+        ],
+        "igst": [
+          868,
+          1074,
+          960,
+          1096
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-039",
+      "tier": "dense_table",
+      "layout": "compact_pos",
+      "image_path": "images/INV-039.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-039",
+        "invoice_date": "2026-02-11",
+        "vendor_name": "ARAVALI MOCK HARDWARE CO.",
+        "vendor_gstin": "08WECPJ9984W1Z1",
+        "buyer_gstin": "07LNWFQ9282T1ZR",
+        "supply_type": "INTER",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 1.0,
+            "rate": 280.51,
+            "amount": 280.51
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 8.0,
+            "rate": 2097.26,
+            "amount": 16778.08
+          },
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 7.0,
+            "rate": 1724.89,
+            "amount": 12074.23
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 8.0,
+            "rate": 1785.65,
+            "amount": 14285.2
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 8.0,
+            "rate": 309.76,
+            "amount": 2478.08
+          }
+        ],
+        "subtotal": 45896.1,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 12850.91,
+        "round_off": 0.0,
+        "grand_total": 58747.01
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          224,
+          503,
+          246
+        ],
+        "buyer_gstin": [
+          352,
+          260,
+          503,
+          285
+        ],
+        "line_item_0_amount": [
+          859,
+          402,
+          929,
+          420
+        ],
+        "line_item_1_amount": [
+          859,
+          448,
+          956,
+          469
+        ],
+        "line_item_2_amount": [
+          859,
+          494,
+          956,
+          515
+        ],
+        "line_item_3_amount": [
+          859,
+          540,
+          956,
+          561
+        ],
+        "line_item_4_amount": [
+          859,
+          586,
+          947,
+          607
+        ],
+        "subtotal": [
+          772,
+          940,
+          909,
+          965
+        ],
+        "cgst": [
+          772,
+          986,
+          864,
+          1008
+        ],
+        "sgst": [
+          772,
+          1030,
+          864,
+          1052
+        ],
+        "igst": [
+          772,
+          1074,
+          909,
+          1099
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-040",
+      "tier": "dense_table",
+      "layout": "classic_tally",
+      "image_path": "images/INV-040.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": false,
+      "ground_truth": {
+        "invoice_no": "SYN-26-040",
+        "invoice_date": "2026-08-03",
+        "vendor_name": "DECCAN TEST LOGISTICS PVT LTD",
+        "vendor_gstin": "27CCCAD7105Z1ZI",
+        "buyer_gstin": "27ETBFY3002N1ZB",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 14.0,
+            "rate": 1187.58,
+            "amount": 16626.12
+          },
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 7.0,
+            "rate": 1825.4,
+            "amount": 12777.8
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 6.0,
+            "rate": 1125.82,
+            "amount": 6754.92
+          },
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 11.0,
+            "rate": 728.8,
+            "amount": 8016.8
+          },
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 3.0,
+            "rate": 1726.56,
+            "amount": 5179.68
+          }
+        ],
+        "subtotal": 49355.32,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2961.32,
+        "sgst": 2961.32,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 55277.96
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          200,
+          413,
+          222
+        ],
+        "buyer_gstin": [
+          262,
+          242,
+          413,
+          264
+        ],
+        "line_item_0_amount": [
+          945,
+          396,
+          1042,
+          417
+        ],
+        "line_item_1_amount": [
+          945,
+          442,
+          1042,
+          463
+        ],
+        "line_item_2_amount": [
+          945,
+          488,
+          1033,
+          509
+        ],
+        "line_item_3_amount": [
+          945,
+          534,
+          1033,
+          555
+        ],
+        "line_item_4_amount": [
+          945,
+          580,
+          1033,
+          601
+        ],
+        "subtotal": [
+          868,
+          940,
+          1005,
+          965
+        ],
+        "cgst": [
+          868,
+          986,
+          996,
+          1011
+        ],
+        "sgst": [
+          868,
+          1030,
+          996,
+          1055
+        ],
+        "igst": [
+          868,
+          1074,
+          960,
+          1096
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-041",
+      "tier": "corrupted_source",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-041.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": true,
+      "ground_truth": {
+        "invoice_no": "SYN-26-041",
+        "invoice_date": "2026-02-12",
+        "vendor_name": "ARAVALI MOCK HARDWARE CO.",
+        "vendor_gstin": "08TMDFV4705Z1ZV",
+        "buyer_gstin": "31PTWCW5381A1ZR",
+        "supply_type": "INTER",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 2.0,
+            "rate": 1474.99,
+            "amount": 2949.98
+          },
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 4.0,
+            "rate": 497.43,
+            "amount": 1989.72
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 8.0,
+            "rate": 658.01,
+            "amount": 5264.08
+          }
+        ],
+        "subtotal": 10203.78,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 1224.45,
+        "round_off": 0.0,
+        "grand_total": 11428.23
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          290
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          290
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1057,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "line_item_2_amount": [
+          945,
+          559,
+          1057,
+          584
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          984,
+          1012
+        ],
+        "sgst": [
+          868,
+          1031,
+          984,
+          1056
+        ],
+        "igst": [
+          868,
+          1075,
+          1032,
+          1104
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-042",
+      "tier": "corrupted_source",
+      "layout": "compact_pos",
+      "image_path": "images/INV-042.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": true,
+      "ground_truth": {
+        "invoice_no": "SYN-26-042",
+        "invoice_date": "2026-01-03",
+        "vendor_name": "YAMUNA DEMO ELECTRICALS LLP",
+        "vendor_gstin": "09SGNAQ6585F1ZA",
+        "buyer_gstin": "09MKLCB3549F1ZE",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 14.0,
+            "rate": 470.91,
+            "amount": 6592.74
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 11.0,
+            "rate": 1065.81,
+            "amount": 11723.91
+          },
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 3.0,
+            "rate": 1851.64,
+            "amount": 5554.92
+          }
+        ],
+        "subtotal": 23871.57,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2148.44,
+        "sgst": 2148.44,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 28168.45
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          254
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          286
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          971,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          983,
+          504
+        ],
+        "line_item_2_amount": [
+          859,
+          547,
+          971,
+          572
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          936,
+          1016
+        ],
+        "sgst": [
+          772,
+          1031,
+          936,
+          1060
+        ],
+        "igst": [
+          772,
+          1075,
+          888,
+          1100
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-043",
+      "tier": "corrupted_source",
+      "layout": "classic_tally",
+      "image_path": "images/INV-043.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": true,
+      "ground_truth": {
+        "invoice_no": "SYN-26-043",
+        "invoice_date": "2026-07-04",
+        "vendor_name": "KAVERI SAMPLE STATIONERS",
+        "vendor_gstin": "29KYYAS6053B1ZZ",
+        "buyer_gstin": "29HNWCA4349J1ZX",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Surge Protector 6-Socket",
+            "hsn": "8536",
+            "qty": 10.0,
+            "rate": 1161.12,
+            "amount": 11611.2
+          },
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 5.0,
+            "rate": 637.96,
+            "amount": 3189.8
+          },
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 9.0,
+            "rate": 402.92,
+            "amount": 3626.28
+          }
+        ],
+        "subtotal": 18427.28,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 1105.64,
+        "sgst": 1105.64,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 20638.56
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          226
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          268
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1069,
+          430
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1057,
+          498
+        ],
+        "line_item_2_amount": [
+          945,
+          541,
+          1057,
+          566
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-044",
+      "tier": "corrupted_source",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-044.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": true,
+      "ground_truth": {
+        "invoice_no": "SYN-26-044",
+        "invoice_date": "2026-09-18",
+        "vendor_name": "YAMUNA DEMO ELECTRICALS LLP",
+        "vendor_gstin": "09YMCAB8147A1ZL",
+        "buyer_gstin": "09QCLAV7626W1ZW",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 8.0,
+            "rate": 1865.6,
+            "amount": 14924.8
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 3.0,
+            "rate": 438.42,
+            "amount": 1315.26
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 9.0,
+            "rate": 1765.48,
+            "amount": 15889.32
+          }
+        ],
+        "subtotal": 32129.38,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2891.64,
+        "sgst": 2891.64,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 37912.66
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          290
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          294
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1069,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "line_item_2_amount": [
+          945,
+          559,
+          1069,
+          584
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-045",
+      "tier": "corrupted_source",
+      "layout": "compact_pos",
+      "image_path": "images/INV-045.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": true,
+      "ground_truth": {
+        "invoice_no": "SYN-26-045",
+        "invoice_date": "2026-12-12",
+        "vendor_name": "SATLUJ FICTIONAL COMPONENTS",
+        "vendor_gstin": "03CPDPP7560Q1ZC",
+        "buyer_gstin": "03CNKFH6456Y1ZA",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 18.0,
+        "line_items": [
+          {
+            "description": "Label Sticker Roll 50x25mm",
+            "hsn": "4821",
+            "qty": 6.0,
+            "rate": 537.03,
+            "amount": 3222.18
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 10.0,
+            "rate": 1202.82,
+            "amount": 12028.2
+          }
+        ],
+        "subtotal": 15250.38,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 1372.53,
+        "sgst": 1372.53,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 17995.44
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          254
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          286
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          971,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          983,
+          504
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          936,
+          1016
+        ],
+        "sgst": [
+          772,
+          1031,
+          936,
+          1060
+        ],
+        "igst": [
+          772,
+          1075,
+          888,
+          1100
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-046",
+      "tier": "corrupted_source",
+      "layout": "classic_tally",
+      "image_path": "images/INV-046.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": true,
+      "ground_truth": {
+        "invoice_no": "SYN-26-046",
+        "invoice_date": "2026-10-05",
+        "vendor_name": "YAMUNA DEMO ELECTRICALS LLP",
+        "vendor_gstin": "09XCFAQ8354V1ZC",
+        "buyer_gstin": "09VXXFX6179E1ZM",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 12.0,
+        "line_items": [
+          {
+            "description": "Corrugated Shipping Box M",
+            "hsn": "4819",
+            "qty": 12.0,
+            "rate": 2353.5,
+            "amount": 28242.0
+          },
+          {
+            "description": "LED Panel Light 18W",
+            "hsn": "9405",
+            "qty": 11.0,
+            "rate": 2022.74,
+            "amount": 22250.14
+          },
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 4.0,
+            "rate": 377.48,
+            "amount": 1509.92
+          },
+          {
+            "description": "Barcode Scanner Handheld",
+            "hsn": "8471",
+            "qty": 5.0,
+            "rate": 595.7,
+            "amount": 2978.5
+          }
+        ],
+        "subtotal": 54980.56,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 3298.83,
+        "sgst": 3298.83,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 61578.22
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          262,
+          201,
+          458,
+          230
+        ],
+        "buyer_gstin": [
+          262,
+          243,
+          458,
+          268
+        ],
+        "line_item_0_amount": [
+          945,
+          405,
+          1069,
+          430
+        ],
+        "line_item_1_amount": [
+          945,
+          473,
+          1069,
+          498
+        ],
+        "line_item_2_amount": [
+          945,
+          541,
+          1057,
+          566
+        ],
+        "line_item_3_amount": [
+          945,
+          609,
+          1057,
+          634
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-047",
+      "tier": "corrupted_source",
+      "layout": "modern_two_col",
+      "image_path": "images/INV-047.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": true,
+      "ground_truth": {
+        "invoice_no": "SYN-26-047",
+        "invoice_date": "2026-05-03",
+        "vendor_name": "DECCAN TEST LOGISTICS PVT LTD",
+        "vendor_gstin": "27XCWAQ1672O1ZL",
+        "buyer_gstin": "27VXGFW8792Q1Z7",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "Cat6 Ethernet Cable 10m",
+            "hsn": "8544",
+            "qty": 6.0,
+            "rate": 1311.95,
+            "amount": 7871.7
+          },
+          {
+            "description": "Smart Weighing Scale 30kg",
+            "hsn": "8423",
+            "qty": 5.0,
+            "rate": 1206.63,
+            "amount": 6033.15
+          },
+          {
+            "description": "Thermal Printer Roll 80mm",
+            "hsn": "4811",
+            "qty": 1.0,
+            "rate": 271.42,
+            "amount": 271.42
+          }
+        ],
+        "subtotal": 14176.27,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 1984.68,
+        "sgst": 1984.68,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 18145.63
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          84,
+          265,
+          280,
+          294
+        ],
+        "buyer_gstin": [
+          632,
+          265,
+          828,
+          294
+        ],
+        "line_item_0_amount": [
+          945,
+          423,
+          1057,
+          448
+        ],
+        "line_item_1_amount": [
+          945,
+          491,
+          1057,
+          516
+        ],
+        "line_item_2_amount": [
+          945,
+          559,
+          1033,
+          580
+        ],
+        "subtotal": [
+          868,
+          941,
+          1044,
+          970
+        ],
+        "cgst": [
+          868,
+          987,
+          1032,
+          1016
+        ],
+        "sgst": [
+          868,
+          1031,
+          1032,
+          1060
+        ],
+        "igst": [
+          868,
+          1075,
+          984,
+          1100
+        ],
+        "grand_total": [
+          868,
+          1135,
+          1083,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    },
+    {
+      "doc_id": "INV-048",
+      "tier": "corrupted_source",
+      "layout": "compact_pos",
+      "image_path": "images/INV-048.png",
+      "width": 1200,
+      "height": 1600,
+      "occluded_field": null,
+      "source_corrupted": true,
+      "ground_truth": {
+        "invoice_no": "SYN-26-048",
+        "invoice_date": "2026-08-15",
+        "vendor_name": "YAMUNA DEMO ELECTRICALS LLP",
+        "vendor_gstin": "09SSWPM7108J1ZE",
+        "buyer_gstin": "09NPLCX6482C1ZA",
+        "supply_type": "INTRA",
+        "tax_rate_pct": 28.0,
+        "line_items": [
+          {
+            "description": "A4 Copier Paper Ream 75GSM",
+            "hsn": "4802",
+            "qty": 9.0,
+            "rate": 1632.55,
+            "amount": 14692.95
+          },
+          {
+            "description": "USB-C Docking Hub 7-Port",
+            "hsn": "8471",
+            "qty": 1.0,
+            "rate": 712.29,
+            "amount": 712.29
+          }
+        ],
+        "subtotal": 15405.24,
+        "discount": 0.0,
+        "service_charge": 0.0,
+        "cgst": 2156.73,
+        "sgst": 2156.73,
+        "igst": 0.0,
+        "round_off": 0.0,
+        "grand_total": 19718.7
+      },
+      "field_bboxes": {
+        "vendor_gstin": [
+          352,
+          225,
+          548,
+          250
+        ],
+        "buyer_gstin": [
+          352,
+          261,
+          548,
+          286
+        ],
+        "line_item_0_amount": [
+          859,
+          411,
+          983,
+          436
+        ],
+        "line_item_1_amount": [
+          859,
+          479,
+          947,
+          500
+        ],
+        "subtotal": [
+          772,
+          941,
+          948,
+          970
+        ],
+        "cgst": [
+          772,
+          987,
+          936,
+          1016
+        ],
+        "sgst": [
+          772,
+          1031,
+          936,
+          1060
+        ],
+        "igst": [
+          772,
+          1075,
+          888,
+          1100
+        ],
+        "grand_total": [
+          772,
+          1135,
+          987,
+          1169
+        ]
+      },
+      "synthetic_only": true
+    }
+  ]
+}
