@@ -203,3 +203,18 @@ def test_human_resolution_flow(tmp_path: Path) -> None:
     assert apply_human_resolution(rec, {field: "9999999"}).verdict == "QUARANTINED"
     fixed = apply_human_resolution(rec, {field: getattr(smudged.ground_truth, field)}, notes="checked")
     assert fixed.verdict == "HUMAN-VERIFIED"
+
+
+def test_build_report_honesty_guard_rejects_ci_fixture(tmp_path: Path) -> None:
+    import json
+    from scripts.build_report import main as build_report_main
+
+    fake_report = tmp_path / "ci_report.json"
+    fake_report.write_text(
+        json.dumps({"benchmark_authentic": False, "data_label": "CI_FIXTURE_NOT_FOR_BENCHMARK", "metrics": {}}),
+        encoding="utf-8",
+    )
+    out_pdf = tmp_path / "should_not_exist.pdf"
+    rc = build_report_main(["--report", str(fake_report), "--out", str(out_pdf)])
+    assert rc == 2
+    assert not out_pdf.exists()

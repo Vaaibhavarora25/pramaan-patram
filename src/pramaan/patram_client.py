@@ -160,23 +160,29 @@ class TransformersPatramClient:
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
 
+        compute_dtype = (
+            torch.bfloat16
+            if (torch.cuda.is_available() and torch.cuda.is_bf16_supported())
+            else torch.float16
+        )
         kwargs: dict[str, Any] = {"device_map": "auto", "trust_remote_code": True}
         if load_in_4bit:
             from transformers import BitsAndBytesConfig
 
             kwargs["quantization_config"] = BitsAndBytesConfig(
                 load_in_4bit=True,
-                bnb_4bit_compute_dtype=torch.bfloat16,
+                bnb_4bit_compute_dtype=compute_dtype,
                 bnb_4bit_use_double_quant=True,
                 bnb_4bit_quant_type="nf4",
             )
         else:
-            kwargs["torch_dtype"] = torch.bfloat16
+            kwargs["torch_dtype"] = compute_dtype
 
         self.processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
         self.model = AutoModelForImageTextToText.from_pretrained(model_id, **kwargs)
         self.model.eval()
         self._torch = torch
+        self.last_raw_text: str = ""
 
     def _generate(self, image: Image.Image, prompt: str, max_new_tokens: int = 900) -> str:
         messages = [
@@ -191,15 +197,18 @@ class TransformersPatramClient:
         text = self.processor.apply_chat_template(
             messages, tokenize=False, add_generation_prompt=True
         )
+        target_device = next(self.model.parameters()).device
         inputs = self.processor(
             text=[text], images=[image], return_tensors="pt", padding=True
-        ).to(self.model.device)
+        ).to(target_device)
         with self._torch.inference_mode():
             out_ids = self.model.generate(
                 **inputs, max_new_tokens=max_new_tokens, do_sample=False
             )
         trimmed = out_ids[0][inputs["input_ids"].shape[1] :]
-        return self.processor.decode(trimmed, skip_special_tokens=True).strip()
+        decoded = self.processor.decode(trimmed, skip_special_tokens=True).strip()
+        self.last_raw_text = decoded
+        return decoded
 
     def extract_full_page(
         self,
@@ -242,6 +251,7 @@ class VllmPatramClient:
         self.model = model or os.getenv("PATRAM_MODEL", MODEL_ID)
         self.api_key = api_key or os.getenv("PATRAM_API_KEY", "EMPTY")
         self.timeout = timeout
+        self.last_raw_text: str = ""
 
     def _chat(self, image: Image.Image, prompt: str, max_tokens: int) -> str:
         import httpx
@@ -264,7 +274,9 @@ class VllmPatramClient:
         with httpx.Client(timeout=self.timeout) as http:
             resp = http.post(f"{self.base_url}/chat/completions", json=payload, headers=headers)
             resp.raise_for_status()
-            return resp.json()["choices"][0]["message"]["content"].strip()
+            content = resp.json()["choices"][0]["message"]["content"].strip()
+            self.last_raw_text = content
+            return content
 
     def extract_full_page(
         self,
