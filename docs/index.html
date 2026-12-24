@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pramaan — Zero-Silent-Errors Ledger for Patram 1.5</title>
+  <meta name="description" content="Interactive verification inspector for authentic bharatgenai/Patram1.5-7B GPU benchmarks (Holdout 36, Dev 48, Unseen Buyer-First 24, Real CORD-v2 20).">
+  <style>
+    :root {
+      --bg: #fcfaf5;
+      --paper: #ffffff;
+      --warm: #f4efe3;
+      --ink: #183539;
+      --body: #23211d;
+      --muted: #585247;
+      --line: #d8d1c2;
+      --green: #176049;
+      --green-bg: #dff0e8;
+      --blue: #1e4280;
+      --blue-bg: #e3ecf9;
+      --rust: #9f3526;
+      --rust-bg: #fae2de;
+      --amber: #8a5612;
+      --amber-bg: #f9efd9;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--body); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    a { color: var(--green); text-underline-offset: 3px; }
+    .wrap { width: min(1240px, 95%); margin: 0 auto; padding: 20px 0 56px; }
+    header.top {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+      border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 20px;
+    }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8c4a27; margin-bottom: 4px; }
+    h1 { font: 700 clamp(30px, 4.2vw, 44px)/1.05 Georgia, "Times New Roman", serif; color: var(--ink); margin: 0 0 6px; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 720px; font-size: 15px; }
+    .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      padding: 8px 13px; border-radius: 7px; font-weight: 600; font-size: 13px;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    }
+    .btn-link.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn-link:hover { border-color: var(--ink); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: var(--warm); border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; }
+    .kpi .k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi .v { font: 800 24px/1.2 -apple-system, "Segoe UI", sans-serif; color: var(--green); font-variant-numeric: tabular-nums; margin-top: 3px; }
+    .kpi .n { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    section.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    h2 { font: 700 20px/1.2 Georgia, serif; color: var(--ink); margin: 0; }
+    h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 16px 0 8px; }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    button.tab, button.preset {
+      cursor: pointer; font: 600 12.5px/1.2 inherit; padding: 7px 11px; border-radius: 7px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink); transition: all 0.12s;
+    }
+    button.tab:hover, button.preset:hover { border-color: var(--ink); }
+    button.tab.active, button.preset.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    select#docSelect {
+      font: 600 13px inherit; padding: 7px 10px; border-radius: 7px;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e6e0d2; text-align: left; vertical-align: top; }
+    th { background: var(--warm); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.hi td { background: #eef6f2; font-weight: 600; }
+    code.mono { font-family: Consolas, "Courier New", monospace; font-size: 12px; background: #f3eee2; padding: 1px 5px; border-radius: 4px; }
+
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .b-verified { background: var(--green-bg); color: var(--green); border: 1px solid #9fd0ba; }
+    .b-repaired { background: var(--blue-bg); color: var(--blue); border: 1px solid #a9c3ea; }
+    .b-quarantined { background: var(--rust-bg); color: var(--rust); border: 1px solid #e7b0a8; }
+    .b-review { background: var(--amber-bg); color: var(--amber); border: 1px solid #e5c98f; }
+    .b-source { background: #f3dfd8; color: #7e2418; border: 1px solid #d99f93; }
+
+    .inspector { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 18px; align-items: start; margin-top: 14px; }
+    .img-box {
+      border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 690px;
+      background: #e8e4da; position: relative;
+    }
+    .img-box img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+    .img-box img.zoomed { width: 190%; max-width: none; cursor: zoom-out; }
+    .img-caption { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 6px 2px 0; }
+
+    .verdict-card {
+      background: var(--warm); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .verdict-meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .exposure-box { text-align: right; }
+    .exposure-box .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .exposure-box .amt { font-size: 18px; font-weight: 800; color: var(--rust); font-variant-numeric: tabular-nums; }
+    .exposure-box .amt.zero { color: var(--green); }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .cmp { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+    .cmp .title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 4px; }
+    .cmp .val { font: 700 15px Consolas, monospace; color: var(--ink); }
+
+    .step-item {
+      border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 6px;
+      padding: 8px 11px; margin-bottom: 7px; background: #f8fbff; font-size: 13px;
+    }
+    .step-item.rejected { border-left-color: var(--rust); background: #fff7f6; }
+    .inv-pass { color: var(--green); font-weight: 700; }
+    .inv-fail { color: var(--rust); font-weight: 700; }
+
+    details.drawer { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--bg); }
+    details.drawer summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--ink); }
+
+    .note-box {
+      margin-top: 12px; background: #f2f5f7; border-left: 3.5px solid var(--ink);
+      padding: 9px 12px; font-size: 12.8px; border-radius: 0 6px 6px 0; color: var(--ink);
+    }
+    footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .inspector { grid-template-columns: 1fr; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .img-box { max-height: 440px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Patram Innovision Hackathon · BharatGen Track 3 · Zero Silent Errors</div>
+      <h1>Pramaan</h1>
+      <p class="subtitle">Deterministic GST &amp; arithmetic verification, dual-read evidence gating, and manifest-free Pass-2 regional zoom over <strong>bharatgenai/Patram1.5-7B</strong>. Zero external OCR, zero mock metrics.</p>
+    </div>
+    <div class="top-links">
+      <a class="btn-link primary" href="Pramaan_Technical_Report.pdf" target="_blank" rel="noopener">2-Page PDF Report</a>
+      <a class="btn-link" href="https://github.com/Vaaibhavarora25/pramaan-patram" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="k">Holdout 36 Silent Errors</div>
+      <div class="v">72.2% → 0.0%</div>
+      <div class="n">B0 naive Patram 1.5 vs B3 Pramaan Full</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Selective Precision</div>
+      <div class="v">100.0%</div>
+      <div class="n">8/8 Holdout · 7/7 Dev · 2/2 CORD-v2 exact</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Degraded / Corrupt Recall</div>
+      <div class="v">100%</div>
+      <div class="n">0/16 escapes on unseen buyer_first layout</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Accepted Amount Fields</div>
+      <div class="v">100.0%</div>
+      <div class="n">20/20 subtotals &amp; totals on Holdout 36</div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Authentic Patram 1.5-7B Benchmarks (Kaggle 2×T4)</h2>
+      <div class="tabs" id="benchTabs">
+        <button class="tab active" data-bench="holdout36">Holdout 36 (Unseen Seed)</button>
+        <button class="tab" data-bench="dev48">Dev 48 (Seed 42)</button>
+        <button class="tab" data-bench="layout24">Layout Transfer 24 (buyer_first)</button>
+        <button class="tab" data-bench="cord20">Real CORD-v2 (20 Receipts)</button>
+      </div>
+    </div>
+    <div id="benchContent">Loading verified Kaggle benchmark outputs…</div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Interactive Verification Inspector — 36 Real Holdout Invoices</h2>
+      <select id="docSelect" aria-label="Select invoice"></select>
+    </div>
+    <div class="tabs" id="presetBar">
+      <button class="preset" data-id="INV-001">Verified Clean (INV-001)</button>
+      <button class="preset" data-id="INV-002">Auto-Repaired (INV-002)</button>
+      <button class="preset" data-id="INV-028">Dense Auto-Repair (INV-028)</button>
+      <button class="preset" data-id="INV-019">Smudged Total (INV-019)</button>
+      <button class="preset" data-id="INV-031">Corrupted Source (INV-031)</button>
+      <button class="preset" data-id="INV-018">Header Catch (INV-018)</button>
+    </div>
+
+    <div class="inspector" id="inspector">
+      <div>
+        <div class="img-box"><img id="docImg" alt="Synthetic GST invoice" tabindex="0"></div>
+        <div class="img-caption"><span id="imgMeta"></span><span>Click image to toggle 1.9× zoom</span></div>
+      </div>
+      <div id="docDetail"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Built by Vaaibhav Arora · MIT License · All displayed runs use real <code class="mono">bharatgenai/Patram1.5-7B</code> outputs (CI preview fixtures excluded).</span>
+    <span><a href="Pramaan_Technical_Report.pdf" target="_blank" rel="noopener">Technical Report (PDF)</a> · <a href="https://github.com/Vaaibhavarora25/pramaan-patram" target="_blank" rel="noopener">Source Code</a></span>
+  </footer>
+</div>
+
+<script>
+const AB_LABELS = [
+  ["B0_naive_patram", "B0 · Naive Patram 1.5"],
+  ["B1_prompt_only_abstain", "B1 · Prompt-Only Abstain"],
+  ["B2_pramaan_pass1_gate", "B2 · Pass-1 Gate Only"],
+  ["B3_pramaan_full", "B3 · Pramaan Full (Pass-2 Zoom)"]
+];
+
+const TIER_LABELS = {
+  clean: "Clean",
+  skewed: "Skewed (±4°–6°)",
+  blurred_low_dpi: "Blurred / Low DPI",
+  smudged_total: "Smudged Total",
+  dense_table: "Dense Line Table",
+  corrupted_source: "Corrupted Source Math"
+};
+
+const FIELD_LABELS = {
+  invoice_no: "Invoice No.",
+  invoice_date: "Invoice Date",
+  vendor_gstin: "Vendor GSTIN",
+  buyer_gstin: "Buyer GSTIN",
+  subtotal: "Subtotal",
+  grand_total: "Grand Total"
+};
+
+const esc = (v) => String(v ?? "—").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const fmtInr = (v) => (v === null || v === undefined || Number.isNaN(Number(v))) ? "—" : "₹" + Number(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function verdictBadge(v, sourceErr) {
+  if (v === "VERIFIED") return `<span class="badge b-verified">VERIFIED</span>`;
+  if (v === "AUTO-REPAIRED") return `<span class="badge b-repaired">AUTO-REPAIRED</span>`;
+  return `<span class="badge b-quarantined">QUARANTINED</span>${sourceErr ? ' <span class="badge b-source">POSSIBLE SOURCE ERROR</span>' : ""}`;
+}
+
+function decisionBadge(d) {
+  if (d === "ACCEPT") return `<span class="badge b-verified">ACCEPT</span>`;
+  if (d === "ABSTAIN") return `<span class="badge b-quarantined">ABSTAIN</span>`;
+  return `<span class="badge b-review">${esc(d || "REVIEW")}</span>`;
+}
+
+let BUNDLE = null;
+
+function renderBenchmark(key) {
+  const host = document.getElementById("benchContent");
+  if (key === "cord20") {
+    const rows = BUNDLE.benchmarks.cord20;
+    const acc = rows.filter(r => r.accepted);
+    const ok = acc.filter(r => r.correct);
+    host.innerHTML = `
+      <div class="note-box" style="margin-top:0;margin-bottom:12px;">
+        <strong>Real-world generalization (<code>naver-clova-ix/cord-v2</code>, 20 unseen camera receipts, Kaggle v4):</strong>
+        Accepted <strong>${acc.length}/20</strong> totals — <strong>${ok.length}/${acc.length} exact (0 silent errors)</strong>; <strong>${20 - acc.length}/20</strong> routed to review via <code class="mono">generic_receipt</code> profile.
+      </div>
+      <table>
+        <thead><tr><th>Receipt #</th><th>Expected Total</th><th>Patram Prediction</th><th>Status</th><th>Match</th></tr></thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr class="${r.accepted ? "hi" : ""}">
+              <td><code class="mono">receipt-${r.index}</code></td>
+              <td class="num">${esc(r.expected)}</td>
+              <td class="num">${esc(r.prediction)}</td>
+              <td>${r.accepted ? '<span class="badge b-verified">ACCEPTED</span>' : '<span class="badge b-review">REVIEW</span>'}</td>
+              <td>${r.correct ? '<span class="inv-pass">Exact</span>' : '<span class="inv-fail">Mismatch</span>'}</td>
+            </tr>`).join("")}
+        </tbody>
+      </table>`;
+    return;
+  }
+
+  const data = BUNDLE.benchmarks[key];
+  const ab = data.ablations;
+  const tiers = data.per_tier_b3 || {};
+  const notes = {
+    holdout36: "Unseen seed 230127, 36 synthetic GST invoices across 3 layouts (Kaggle 2×T4 v4). B0 produced 26 critical silent errors; B3 reduced that to 0/36 with 3 auto-repairs.",
+    dev48: "Seed 42, 48 synthetic GST invoices across 3 layouts (replayed deterministically from cached Patram 1.5-7B GPU reads). Critical silent errors drop 75.0% → 0.0%.",
+    layout24: "Unseen buyer_first layout (buyer on left, totals relocated; Kaggle 2×T4 v5, seed 902317). 0/16 escapes across all degraded tiers; 2 GSTIN escapes on clean/skewed (INV-004, INV-006)."
+  };
+
+  host.innerHTML = `
+    <div class="note-box" style="margin-top:0;margin-bottom:12px;">${esc(notes[key])}</div>
+    <table>
+      <thead>
+        <tr><th>System</th><th class="num">Crit. Err%</th><th class="num">Strict Err%</th><th class="num">Precision%</th><th class="num">Coverage%</th><th class="num">Smudge Rec</th><th class="num">Corrupt Det</th></tr>
+      </thead>
+      <tbody>
+        ${AB_LABELS.filter(([k]) => ab[k]).map(([k, lbl]) => {
+          const m = ab[k];
+          return `<tr class="${k === "B3_pramaan_full" ? "hi" : ""}">
+            <td>${esc(lbl)}</td>
+            <td class="num"><strong>${m.critical_silent_error_rate_pct.toFixed(1)}%</strong></td>
+            <td class="num">${m.strict_all_field_silent_error_rate_pct.toFixed(1)}%</td>
+            <td class="num">${m.selective_precision_pct.toFixed(1)}%</td>
+            <td class="num">${m.trusted_docs}/${m.total_docs} (${m.coverage_pct.toFixed(1)}%)</td>
+            <td class="num">${m.smudge_quarantine_recall_pct.toFixed(0)}%</td>
+            <td class="num">${m.corrupted_source_detection_pct.toFixed(0)}%</td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>
+    <h3>Per-Tier B3 Outcomes</h3>
+    <table>
+      <thead><tr><th>Tier</th><th class="num">Docs</th><th class="num">B0 Errors</th><th class="num">B3 Errors</th><th class="num">Verified</th><th class="num">Auto-Repaired</th><th class="num">Quarantined</th></tr></thead>
+      <tbody>
+        ${Object.entries(tiers).map(([t, s]) => `
+          <tr>
+            <td>${esc(TIER_LABELS[t] || t)}</td>
+            <td class="num">${s.total}</td>
+            <td class="num">${s.b0_err}</td>
+            <td class="num"><strong>${s.b3_err}</strong></td>
+            <td class="num">${s.verified}</td>
+            <td class="num">${s.auto_repaired}</td>
+            <td class="num">${s.quarantined}</td>
+          </tr>`).join("")}
+      </tbody>
+    </table>`;
+}
+
+function renderRecord(docId) {
+  const r = BUNDLE.records.find(x => x.doc_id === docId) || BUNDLE.records[0];
+  document.getElementById("docSelect").value = r.doc_id;
+  document.querySelectorAll(".preset").forEach(b => b.classList.toggle("active", b.dataset.id === r.doc_id));
+
+  const img = document.getElementById("docImg");
+  img.src = r.image;
+  img.classList.remove("zoomed");
+  document.getElementById("imgMeta").textContent = `${r.doc_id} · ${TIER_LABELS[r.tier] || r.tier} · layout: ${r.layout}${r.source_corrupted ? " · CORRUPTED SOURCE" : ""}`;
+
+  const b0Total = r.b0_invoice ? r.b0_invoice.grand_total : null;
+  const fTotal = r.final_invoice ? r.final_invoice.grand_total : null;
+  const expBlocked = Number(r.exposure_blocked_inr || 0);
+
+  const stepsHtml = r.repair_steps && r.repair_steps.length
+    ? r.repair_steps.map(s => `
+      <div class="step-item ${s.accepted ? "" : "rejected"}">
+        <strong>${esc(s.field)}</strong> (<code class="mono">${esc(s.region)}</code>):
+        <code class="mono">${esc(s.pass1_value)}</code> → <code class="mono">${esc(s.pass2_value)}</code>
+        — <strong>${s.accepted ? "ACCEPTED" : "REJECTED"}</strong><br>
+        <span style="color:var(--muted)">${esc(s.reason)}</span>
+      </div>`).join("")
+    : `<div style="font-size:12.8px;color:var(--muted)">No Pass-2 field edits required (${r.regions_queried.length ? "queried: " + esc(r.regions_queried.join(", ")) : "Pass-1 fast path"}).</div>`;
+
+  const fieldRows = Object.keys(FIELD_LABELS).map(k => {
+    const val = r.final_invoice ? r.final_invoice[k] : "—";
+    const dec = (r.field_decisions || {})[k] || "REVIEW";
+    const gt = r.ground_truth ? r.ground_truth[k] : "—";
+    return `<tr>
+      <td>${FIELD_LABELS[k]}</td>
+      <td><code class="mono">${esc(val)}</code></td>
+      <td>${decisionBadge(dec)}</td>
+      <td style="color:var(--muted)"><code class="mono">${esc(gt)}</code></td>
+    </tr>`;
+  }).join("");
+
+  const invRows = (r.final_invariants || []).map(c => `
+    <tr>
+      <td><span class="${c.passed ? "inv-pass" : "inv-fail"}">${c.passed ? "PASS" : "FAIL"}</span></td>
+      <td><code class="mono">${esc(c.name)}</code></td>
+      <td>${esc(c.message || "")}</td>
+    </tr>`).join("");
+
+  document.getElementById("docDetail").innerHTML = `
+    <div class="verdict-card">
+      <div>
+        <div>${verdictBadge(r.verdict, r.possible_source_error)}</div>
+        <div class="verdict-meta">Quarantined fields: <strong>${r.quarantined_fields.length ? esc(r.quarantined_fields.join(", ")) : "none"}</strong> · Total supported: <strong>${r.total_supported ? "Yes" : "No"}</strong></div>
+      </div>
+      <div class="exposure-box">
+        <div class="lbl">₹ Exposure Blocked</div>
+        <div class="amt ${expBlocked > 0 ? "" : "zero"}">${fmtInr(expBlocked)}</div>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="cmp">
+        <div class="title">B0 · Naive Patram 1.5 Grand Total</div>
+        <div class="val">${fmtInr(b0Total)}</div>
+      </div>
+      <div class="cmp">
+        <div class="title">B3 · Pramaan Final Grand Total</div>
+        <div class="val">${r.verdict === "QUARANTINED" ? "BLOCKED (" + fmtInr(fTotal) + ")" : fmtInr(fTotal)}</div>
+      </div>
+    </div>
+
+    <h3>Pass-2 Repair &amp; Evidence Trace</h3>
+    ${stepsHtml}
+
+    <h3>Per-Field Evidence Decisions</h3>
+    <table>
+      <thead><tr><th>Field</th><th>Pramaan Value</th><th>Decision</th><th>Ground Truth</th></tr></thead>
+      <tbody>${fieldRows}</tbody>
+    </table>
+
+    <details class="drawer">
+      <summary>Deterministic Invariant Checklist (${(r.final_invariants || []).length} checks)</summary>
+      <table style="margin-top:8px;">
+        <thead><tr><th>State</th><th>Check</th><th>Detail</th></tr></thead>
+        <tbody>${invRows}</tbody>
+      </table>
+    </details>`;
+}
+
+fetch("data/demo_bundle.json")
+  .then(r => r.json())
+  .then(data => {
+    BUNDLE = data;
+    const sel = document.getElementById("docSelect");
+    sel.innerHTML = data.records.map(r =>
+      `<option value="${esc(r.doc_id)}">${esc(r.doc_id)} — ${esc(r.verdict)} (${esc(r.tier)})</option>`
+    ).join("");
+    sel.addEventListener("change", () => renderRecord(sel.value));
+    document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => renderRecord(b.dataset.id)));
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+      renderBenchmark(t.dataset.bench);
+    }));
+    document.getElementById("docImg").addEventListener("click", e => e.target.classList.toggle("zoomed"));
+    renderBenchmark("holdout36");
+    renderRecord("INV-002");
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "benchmark_authentic": true,
+  "data_label": "PATRAM_1_5_KAGGLE_V5_BUYER_FIRST_24",
+  "source": {
+    "platform": "Kaggle (GPU T4 x2)",
+    "script_version_id": 386984874,
+    "kernel_id": 154380806,
+    "runtime_seconds": 4272.32,
+    "model_id": "bharatgenai/Patram1.5-7B",
+    "layout": "buyer_first",
+    "seed": 902317,
+    "visibility": "private_eval_cache_only"
+  },
+  "total_docs": 24,
+  "ablations": {
+    "B0_naive_patram": {
+      "total_docs": 24,
+      "trusted_docs": 21,
+      "coverage_pct": 87.5,
+      "critical_silent_errors": 17,
+      "critical_silent_error_rate_pct": 70.8,
+      "strict_all_field_silent_errors": 18,
+      "strict_all_field_silent_error_rate_pct": 75.0,
+      "selective_precision_pct": 19.0,
+      "smudge_quarantine_recall_pct": 75.0,
+      "corrupted_source_detection_pct": 0.0,
+      "pass2_trigger_rate_pct": 0.0,
+      "mean_latency_ms": 66642.03
+    },
+    "B1_prompt_only_abstain": {
+      "total_docs": 24,
+      "trusted_docs": 20,
+      "coverage_pct": 83.3,
+      "critical_silent_errors": 16,
+      "critical_silent_error_rate_pct": 66.7,
+      "strict_all_field_silent_errors": 17,
+      "strict_all_field_silent_error_rate_pct": 70.8,
+      "selective_precision_pct": 20.0,
+      "smudge_quarantine_recall_pct": 100.0,
+      "corrupted_source_detection_pct": 0.0,
+      "pass2_trigger_rate_pct": 0.0,
+      "mean_latency_ms": 66773.66
+    },
+    "B2_pramaan_pass1_gate": {
+      "total_docs": 24,
+      "trusted_docs": 5,
+      "coverage_pct": 20.8,
+      "critical_silent_errors": 2,
+      "critical_silent_error_rate_pct": 8.3,
+      "strict_all_field_silent_errors": 3,
+      "strict_all_field_silent_error_rate_pct": 12.5,
+      "selective_precision_pct": 60.0,
+      "smudge_quarantine_recall_pct": 100.0,
+      "corrupted_source_detection_pct": 100.0,
+      "pass2_trigger_rate_pct": 0.0,
+      "mean_latency_ms": 66773.66
+    },
+    "B3_pramaan_full": {
+      "total_docs": 24,
+      "trusted_docs": 6,
+      "coverage_pct": 25.0,
+      "critical_silent_errors": 2,
+      "critical_silent_error_rate_pct": 8.3,
+      "strict_all_field_silent_errors": 3,
+      "strict_all_field_silent_error_rate_pct": 12.5,
+      "selective_precision_pct": 66.7,
+      "smudge_quarantine_recall_pct": 100.0,
+      "corrupted_source_detection_pct": 100.0,
+      "pass2_trigger_rate_pct": 79.2,
+      "mean_latency_ms": 36042.49
+    }
+  },
+  "per_tier_b3": {
+    "clean": {"total": 4, "b0_err": 2, "b3_err": 1, "verified": 3, "auto_repaired": 0, "quarantined": 1},
+    "skewed": {"total": 4, "b0_err": 2, "b3_err": 1, "verified": 2, "auto_repaired": 0, "quarantined": 2},
+    "blurred_low_dpi": {"total": 4, "b0_err": 4, "b3_err": 0, "verified": 0, "auto_repaired": 0, "quarantined": 4},
+    "smudged_total": {"total": 4, "b0_err": 1, "b3_err": 0, "verified": 0, "auto_repaired": 0, "quarantined": 4},
+    "dense_table": {"total": 4, "b0_err": 4, "b3_err": 0, "verified": 0, "auto_repaired": 1, "quarantined": 3},
+    "corrupted_source": {"total": 4, "b0_err": 4, "b3_err": 0, "verified": 0, "auto_repaired": 0, "quarantined": 4}
+  },
+  "field_answers": {
+    "invoice_no": {"n": 24, "accepted": 21, "errors": ["INV-002", "INV-003", "INV-012", "INV-013", "INV-014", "INV-015", "INV-017", "INV-018", "INV-020", "INV-023"], "accepted_accuracy": 0.5238095238095238},
+    "invoice_date": {"n": 24, "accepted": 21, "errors": ["INV-012"], "accepted_accuracy": 0.9523809523809523},
+    "vendor_gstin": {"n": 24, "accepted": 9, "errors": [], "accepted_accuracy": 1.0},
+    "buyer_gstin": {"n": 24, "accepted": 10, "errors": ["INV-006"], "accepted_accuracy": 0.9},
+    "subtotal": {"n": 24, "accepted": 13, "errors": [], "accepted_accuracy": 1.0},
+    "grand_total": {"n": 24, "accepted": 13, "errors": [], "accepted_accuracy": 1.0}
+  },
+  "notes": [
+    "24 unseen synthetic invoices in the buyer_first layout (buyer on left, totals relocated).",
+    "0/16 critical silent errors across all degraded/adversarial tiers (blurred, smudged, dense table, corrupted source).",
+    "Both document-level GSTIN escapes occurred on clean (INV-004, vendor_gstin) and skewed (INV-006, buyer_gstin). Note: field_answers scores only field_decisions == 'ACCEPT', so INV-004 did not count in vendor_gstin accepted=9 (errors=[]).",
+    "CORD-v2 receipts were not re-run in v5 (already evaluated separately in Kaggle v4)."
+  ]
+}

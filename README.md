@@ -1,89 +1,73 @@
-# Pramaan v2 — Zero Silent Errors for BharatGen Patram 1.5
+# Pramaan — Zero-Silent-Errors Ledger for Patram 1.5
 
-**Track 3 Submission (`Zero silent errors`) — Patram Innovision Hackathon by BharatGen (Dec 18–28, 2026)**
+**Patram Innovision Hackathon · BharatGen Track 3: Zero Silent Errors**  
+**Live Zero-Login Demo:** https://vaaibhavarora25.github.io/pramaan-patram/  
+**2-Page Technical Report (PDF):** [`docs/Pramaan_Technical_Report.pdf`](docs/Pramaan_Technical_Report.pdf)
 
-`Pramaan` wraps `bharatgenai/Patram1.5-7B` in a **manifest-free adaptive regional-zoom + deterministic dual-profile invariant verifier + tri-state abstain state machine** so document extraction pipelines **never silently emit wrong numbers** on Indian GST invoices or unseen receipts.
+> **Core Idea:** Document VLMs turn smudges, skew, and OCR misreads into *silent wrong numbers* — invoices that look confident enough to post broken GSTINs or rupee totals straight into accounting ledgers. **Pramaan** wraps **`bharatgenai/Patram1.5-7B`** with deterministic Indian GST and arithmetic invariants, a dual-read consistency gate (`evidence.py`), and manifest-free Pass-2 regional zoom crops. Anything that cannot be verified is `QUARANTINED` with evidence instead of emitted silently.
 
-> **Zero Oracle Leakage & Zero External OCR:** Pass-2 zooming uses deterministic normalized layout bands (`header` / `table` / `totals_tight`) with mild autocontrast — **no ground-truth bounding boxes, no external OCR engine**, and full support for **any unseen document** uploaded live via `POST /api/verify/upload`.
->
-> **Safe Data Guarantee:** All 48 synthetic specimens in `data/synthetic/` are 100% fictional (zero real Aadhaar, PAN, bank, or medical records). Real-world evaluation optionally pulls public `naver-clova-ix/cord-v2` receipts via `scripts/prepare_cord_slice.py`.
+---
 
-## Architecture
+## Verified `bharatgenai/Patram1.5-7B` Results (Kaggle 2×T4)
 
-```
-Any Invoice / Receipt Image (Unseen Upload, CORD-v2, or Multi-Layout Indian GST)
-        │
-        ▼
-[Pass 1] Patram 1.5 (7B VLM) — OCR 3.0 prompt-controlled JSON + explicit UNCLEAR abstention
-         (Crash-proof parser handles native text refusals like "I don't know" without crashing)
-        │
-        ▼
-[Dual-Profile Deterministic Verifier] (pure Python, zero LLM calls)
-   ├── indian_gst: Mod-36 GSTIN · State-code ↔ INTRA/INTER · Line math · HSN check
-   │               Subtotal sum · Discount/Round-off/CGST/SGST/IGST slab · Date sanity
-   └── generic_receipt: Total present · Line-item sum · Subtotal + tax - discount == total
-        │
-        ├── All hard invariants pass ──────────────────────► VERIFIED
-        │
-        └── ≥1 failure / UNCLEAR / unparseable
-                 │
-                 ▼
-        [Pass 2] Manifest-Free Adaptive Regional Zoom (2.0–2.5× Bicubic + autocontrast)
-                 Patram 1.5 OCR 3.0 targeted region re-read (header / table / totals_tight)
-                 │
-                 ├── Re-verified invariants pass ──────────► AUTO-REPAIRED (diff + ₹ exposure blocked)
-                 ├── Pass-1 & zoomed Pass-2 agree bad ─────► QUARANTINED (POSSIBLE SOURCE ERROR)
-                 └── Still failing / UNCLEAR ──────────────► QUARANTINED (never guessed silently)
-```
+All benchmarks below use **authentic `Patram1.5-7B` GPU inference** (simulated/CI preview fixtures are strictly excluded). Each suite is kept separate:
 
-## 4-Step Ablation Ladder (`eval/run_eval.py`)
+| Evaluation Suite | B0 Naive Err% | B3 Pramaan Err% | B3 Accepted (Cov) | Precision | Smudge / Corrupt Recall |
+|---|---:|---:|---:|---:|---:|
+| **Dev 48 · Synthetic GST** *(3 layouts, seed 42)* | 75.0% | **0.0%** | 7/48 (14.6%) | **100.0%** | **100% / 100%** |
+| **Holdout 36 · Unseen Seed** *(3 layouts, Kaggle v4)* | 72.2% | **0.0%** | 8/36 (22.2%) | **100.0%** | **100% / 100%** |
+| **Layout Transfer 24 · Unseen `buyer_first`** *(Kaggle v5)* | 70.8% | **8.3%\*** | 6/24 (25.0%) | 66.7% | **100% / 100%** |
+| **Real `CORD-v2` · 20 Unseen Receipts** *(totals only, v4)* | — | **0/20 (0.0%)** | 2/20 (10.0%) | **100.0%** | `generic_receipt` |
 
-| System | Description |
-|---|---|
-| `B0_naive_patram` | Single-pass Patram 1.5, naive JSON prompt (no abstention) |
-| `B1_prompt_only_abstain` | Single-pass Patram 1.5 OCR 3.0 prompt with `"UNCLEAR"` abstention |
-| `B2_pramaan_pass1_gate` | B1 + deterministic verifier gate (no Pass-2 regional zoom) |
-| `B3_pramaan_full` | **B1 + verifier + manifest-free Pass-2 regional zoom + source-error detection** |
+*\*On the unseen `buyer_first` layout (Kaggle v5), **0/16** degraded/adversarial invoices escaped; the 2 document-level escapes were GSTIN reads on `clean` (`INV-004`, `vendor_gstin`) and `skewed` (`INV-006`, `buyer_gstin`). Across Holdout 36 and Buyer-First 24, `subtotal` and `grand_total` achieved **100% accepted accuracy**.*
 
-Reports both **Critical Financial Silent Error Rate** and **All-Field Strict Silent Error Rate**, **Selective Precision**, **Automation Coverage (%)**, **Smudge Quarantine Recall**, and **Corrupted-Source Detection (%)**.
+---
 
-## Quick Start (Local Preview / Tests)
+## How It Works
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -e ".[dev]"
+1. **Pass 1 (`bharatgenai/Patram1.5-7B`):** Reads the full page with OCR 3.0 prompt semantics (zero external OCR).
+2. **Deterministic Invariant Verifier (`src/pramaan/verifier.py`):**
+   - `indian_gst`: Mod-36 GSTIN checksum, state-code ↔ INTRA/INTER tax rule, HSN format, line-item math (`qty × rate == amount`), discount, round-off, grand-total balance.
+   - `generic_receipt`: profile auto-selected for non-GST receipts like `CORD-v2`.
+3. **Dual-Read Evidence Gate (`src/pramaan/evidence.py`):** Cross-checks party GSTINs and amounts against an independent full-page prompt read, blocks duplicate vendor/buyer swaps, rejects masked/all-zero placeholders (`XXXX`, `0000`), and exposes per-field decisions (`ACCEPT` / `REVIEW` / `ABSTAIN`).
+4. **Manifest-Free Pass-2 Zoom (`src/pramaan/regions.py`):** Failing fields trigger 2.0–2.5× autocontrast crops of normalized vertical bands (`header`, `table`, `totals`) — zero oracle bounding-box leakage.
+5. **Tri-State Audit Gate:** `VERIFIED` · `AUTO-REPAIRED` (logged diff) · `QUARANTINED` (or `POSSIBLE_SOURCE_ERROR` when both reads agree on mathematically contradictory printed math).
 
-# 1. Generate 48 multi-layout synthetic bilingual GST invoices (3 layouts, 6 tiers, seed=42)
-.venv\Scripts\python.exe scripts/generate_dataset.py --out data/synthetic --per-tier 8 --seed 42
+---
 
-# 2. Run test suite
-.venv\Scripts\python.exe -m pytest -v
-
-# 3. Run 4-step ablation preview (stamped CI_FIXTURE_NOT_FOR_BENCHMARK until real Kaggle run)
-.venv\Scripts\python.exe eval/run_eval.py --backend ci_fixture --out results/eval_report_ci_preview.json
-
-# 4. Launch editorial paper-and-ink verification workbench (with live unseen upload & audit.json export)
-.venv\Scripts\python.exe -m uvicorn pramaan.app:app --reload --port 8010
-```
-
-## Reproducing Real `bharatgenai/Patram1.5-7B` Benchmarks (Free Kaggle 2×T4)
-
-1. Accept the gated model terms at `https://huggingface.co/bharatgenai/Patram1.5-7B`.
-2. Upload [`notebooks/patram15_kaggle_eval.ipynb`](notebooks/patram15_kaggle_eval.ipynb) to Kaggle with Secret **`HF_TOKEN`**, **Accelerator: GPU T4 ×2**, **Internet: ON**, and run all cells.
-3. Re-verify offline anywhere:
+## One-Command Local Reproduction (Zero GPU Needed for Replay)
 
 ```bash
-python eval/run_eval.py --backend replay --cache results/patram15_real_cache.json --out results/eval_report.json
+git clone https://github.com/Vaaibhavarora25/pramaan-patram.git && cd pramaan-patram
+python -m pip install -e ".[dev]"
+python -m pytest -q
+
+# Reproduce Dev 48 exact metrics (75.0% -> 0.0% critical silent errors)
+python eval/run_eval.py --backend replay --cache results/patram15_dev48_cache.json --out results/eval_report.json
+
+# Rebuild the 2-page A4 technical PDF report
+python scripts/build_report.py \
+  --report results/eval_report.json \
+  --holdout results/eval_report_holdout36.json \
+  --cord-holdout results/cord_holdout20.json \
+  --layout-transfer results/eval_report_layout_transfer24_v5.json \
+  --out docs/Pramaan_Technical_Report.pdf
+
+# Launch the local FastAPI operator workbench
+uvicorn pramaan.app:app --reload --port 8080
 ```
 
-Optional real public receipt slice (`naver-clova-ix/cord-v2`):
+---
 
-```bash
-pip install datasets
-python scripts/prepare_cord_slice.py --out data/cord_v2 --count 30 --smudged 10 --seed 42
-```
+## Honest Limitations
 
-## License & Disclosure
+- **Coverage vs. safety trade-off:** Aggressive gating routes 28/36 Holdout invoices and 18/20 real `CORD-v2` receipts to review — optimal when a silent wrong ₹ total costs more than a review click, not yet high-STP automation.
+- **Unseen layout GSTIN/header drift:** `invoice_no` dropped to 52.4% accepted accuracy on the unseen `buyer_first` layout, and 2 GSTIN escapes occurred (`INV-004`, `INV-006`).
+- **Orientation:** Rotated 90°/180° camera photos require orientation normalization before vertical band cropping.
 
+---
+
+## Safe Data & License
+
+- **Zero PII:** Evaluation uses strictly synthetic bilingual GST invoices and public `naver-clova-ix/cord-v2` test receipts. No Aadhaar, PAN, bank, or personal documents anywhere.
 - **License:** MIT (`LICENSE`).
-- **AI Tools Disclosure:** Built with assistance from Antigravity for scaffolding, synthetic generator layout code, and UI wiring; verification invariants, manifest-free regional cropping, source-error detection, and ablation methodology authored and audited by Vaaibhav Arora.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import math
 import time
 from datetime import datetime
 from typing import Any
@@ -52,19 +53,18 @@ def compute_gstin_check_digit(first14: str) -> str:
 def is_unclear(value: Any) -> bool:
     if value is None:
         return True
-    if isinstance(value, str) and value.strip().upper() in UNCLEAR_TOKENS:
+    if isinstance(value, str) and (value.strip().upper() in UNCLEAR_TOKENS or "<illegible" in value.lower()):
         return True
     return False
 
 
 def _to_float(value: Any) -> float | None:
-    if is_unclear(value):
+    if is_unclear(value) or isinstance(value, bool):
         return None
-    if isinstance(value, (int, float)):
-        return float(value)
     cleaned = str(value).replace(",", "").replace("INR", "").replace("₹", "").replace("$", "").strip()
     try:
-        return float(cleaned)
+        number = float(cleaned)
+        return number if math.isfinite(number) else None
     except ValueError:
         return None
 
@@ -159,8 +159,13 @@ def check_invariants(
         )
     )
 
+    if v_ok and b_ok and "".join(str(inv.vendor_gstin).upper().split()) == "".join(str(inv.buyer_gstin).upper().split()):
+        results.append(InvariantResult(name="same_party_review", passed=False,
+                       failing_fields=["vendor_gstin", "buyer_gstin"],
+                       message="Same GSTIN for both parties. Confirm each printed role."))
+
     # 3. State-Code <-> Supply-Type cross-check (NEW)
-    supply = str(inv.supply_type or "").upper()
+    supply = str(inv.supply_type or "").upper().strip().replace("-STATE", "").replace("_STATE", "")
     if v_ok and b_ok and supply in ("INTRA", "INTER"):
         same_state = str(inv.vendor_gstin).strip()[:2] == str(inv.buyer_gstin).strip()[:2]
         expected_supply = "INTRA" if same_state else "INTER"
@@ -293,7 +298,7 @@ def check_invariants(
     gt = _to_float(inv.grand_total)
     roff = _to_float(inv.round_off) or 0.0
     svc = _to_float(inv.service_charge) or 0.0
-    tol = 1.00 if abs(roff) > 0 else 0.05
+    tol = 0.05
     if sub is None or cgst is None or sgst is None or igst is None or gt is None:
         gt_ok = False
         exp_gt_str = "numeric grand_total"
@@ -434,6 +439,32 @@ def verify_image(
     prompt_key: str = "b1",
     enable_pass2: bool = True,
 ) -> VerificationRecord:
+    """Keep the single-read baselines separate from the full evidence policy."""
+    from .evidence import apply_evidence
+
+    started = time.perf_counter()
+    record = _read_image(image, client, doc_id, tier, layout, profile, prompt, prompt_key, enable_pass2)
+    if enable_pass2:
+        # Early passes may share model objects with their audit snapshot.
+        record = record.model_copy(deep=True)
+        if record.final_invoice is not None:
+            record.final_invoice = record.final_invoice.model_copy(deep=True)
+        record = apply_evidence(record, image, client)
+        record.latency_ms = round((time.perf_counter() - started) * 1000, 2)
+    return record
+
+
+def _read_image(
+    image: Image.Image,
+    client: PatramClient,
+    doc_id: str,
+    tier: Tier = "unseen",
+    layout: str = "unseen",
+    profile: Profile = "auto",
+    prompt: str = PASS1_OCR3_ABSTAIN_PROMPT,
+    prompt_key: str = "b1",
+    enable_pass2: bool = True,
+) -> VerificationRecord:
     """Manifest-free verification pipeline that works on ANY unseen image/receipt/invoice."""
     t0 = time.perf_counter()
     pass1_inv, parse_status = client.extract_full_page(
@@ -524,7 +555,7 @@ def verify_image(
         )
         for field in fields:
             old_val = _get_field_value(pass1_inv, field)
-            new_val = updates.get(field, "UNCLEAR" if reg_status != "OK" else old_val)
+            new_val = updates.get(field, "UNCLEAR") if reg_status == "OK" else "UNCLEAR"
             if is_unclear(new_val):
                 repair_steps.append(
                     RepairStep(
@@ -648,6 +679,11 @@ def apply_human_resolution(
     for field, val in updates.items():
         updated = _apply_field_value(updated, field, val)
     new_invs = check_invariants(updated, profile=record.resolved_profile)
+    for check in record.final_invariants:
+        if check.name in {"party_role_conflict", "receipt_total_evidence", "missing_cross_check",
+                          "duplicate_party", "insufficient_total_evidence"} and not check.passed:
+            if any(f not in updates for f in check.failing_fields):
+                new_invs.append(check)
     all_ok = _hard_all_passed(new_invs)
     quarantined = (
         []
@@ -661,5 +697,7 @@ def apply_human_resolution(
             "verdict": "HUMAN-VERIFIED" if all_ok else "QUARANTINED",
             "quarantined_fields": quarantined,
             "human_notes": notes,
+            "total_supported": False,
+            "field_decisions": {},
         }
     )

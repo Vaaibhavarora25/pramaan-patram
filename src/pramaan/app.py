@@ -72,7 +72,7 @@ class PramaanStore:
 
 
 store = PramaanStore()
-app = FastAPI(title="Pramaan v2 — Zero Silent Errors for Patram 1.5", version="0.2.0")
+app = FastAPI(title="Pramaan — document review for Patram 1.5", version="0.2.0")
 
 
 @app.get("/")
@@ -112,7 +112,8 @@ def list_documents(tier: str | None = None, verdict: str | None = None) -> dict[
                 "exposure_blocked_inr": rec.exposure_blocked_inr,
                 "regions_queried": rec.regions_queried,
                 "quarantined_fields": rec.quarantined_fields,
-                "vendor_name": entry.ground_truth.vendor_name if entry else "Uploaded Document",
+                "vendor_name": rec.final_invoice.vendor_name if rec.final_invoice and rec.final_invoice.vendor_name else "Unknown vendor",
+                "total_supported": rec.total_supported,
             }
         )
     return {
@@ -163,6 +164,8 @@ def export_audit_json(doc_id: str) -> JSONResponse:
             "repair_steps": [s.model_dump() for s in rec.repair_steps],
             "final_invariants": [i.model_dump() for i in rec.final_invariants],
             "quarantined_fields": rec.quarantined_fields,
+            "total_supported": rec.total_supported,
+            "field_decisions": rec.field_decisions,
             "final_invoice": rec.final_invoice.model_dump() if rec.final_invoice else None,
         },
         headers={"Content-Disposition": f'attachment; filename="{doc_id}_audit.json"'},

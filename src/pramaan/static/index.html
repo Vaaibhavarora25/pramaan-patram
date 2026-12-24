@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pramaan v2 — Zero Silent Errors for Patram 1.5</title>
+  <title>Pramaan — Document review with Patram 1.5</title>
   <style>
     :root {
       --paper: #FAF8F4; --card: #FFFFFF; --surface: #F2EEE5; --ink: #171717;
@@ -71,8 +71,8 @@
 <body>
   <header>
     <div>
-      <h1>Pramaan v2</h1>
-      <div class="sub">Zero-Silent-Error Ledger for <strong>BharatGen Patram 1.5</strong> · Manifest-Free Regional Zoom</div>
+      <h1>Pramaan</h1>
+      <div class="sub">Invoice review for <strong>BharatGen Patram 1.5</strong> · Manifest-Free Regional Zoom</div>
     </div>
     <form class="upload-bar" id="upload-form">
       <select id="upload-profile">
@@ -135,7 +135,7 @@
       const banner = document.getElementById("data-banner");
       if (data.benchmark_authentic) {
         banner.className = "banner real";
-        banner.innerHTML = `<span><strong>REAL MODEL RUN:</strong> ${esc(data.data_label)}</span><span>Manifest-free regional zoom · Zero real PII</span>`;
+        banner.innerHTML = `<span><strong>PATRAM EVIDENCE:</strong> ${esc(data.data_label)}</span><span>Manifest-free regional zoom · Check each field</span>`;
       } else {
         banner.className = "banner preview";
         banner.innerHTML = `<span><strong>PREVIEW (${esc(data.data_label)}):</strong> Run notebooks/patram15_kaggle_eval.ipynb on Kaggle 2xT4 for real Patram 1.5 numbers.</span><span>48 Multi-Layout Synthetic GST Docs</span>`;
@@ -221,14 +221,14 @@
       const srcBadge = record.possible_source_error ? `<span class="pill SRC">SOURCE ERROR</span>` : "";
       const expHtml = (record.verdict === "AUTO-REPAIRED" || record.verdict === "QUARANTINED") && record.exposure_blocked_inr > 0
         ? `<div class="exposure-card ${record.verdict === "AUTO-REPAIRED" ? "ok" : ""}">
-             <strong>₹${Number(record.exposure_blocked_inr).toLocaleString("en-IN", {minimumFractionDigits:2})} Silent Exposure Blocked</strong><br/>
+             <strong>₹${Number(record.exposure_blocked_inr).toLocaleString("en-IN", {minimumFractionDigits:2})} Amount flagged</strong><br/>
              ${record.possible_source_error ? "Pass-1 & zoomed Pass-2 agree on inconsistent math — vendor bill itself may be misprinted." : "Raw Pass-1 would have emitted an unverified figure silently."}
            </div>`
         : "";
 
       const seenReg = new Set();
       const cropHtml = (record.repair_steps || []).map((s) => {
-        const showImg = s.region && !seenReg.has(s.region);
+        const showImg = s.region && s.region !== "full_page" && !seenReg.has(s.region);
         if (s.region) seenReg.add(s.region);
         return `
           <div class="crop-card">
@@ -262,8 +262,12 @@
           <div style="display:flex;gap:5px;align-items:center">${srcBadge}<span class="pill ${esc(record.verdict)}">${esc(record.verdict)}</span></div>
         </div>
         <div class="hint" style="margin-top:3px">${esc(record.tier)} · ${esc(record.layout)} · profile=${esc(record.resolved_profile)} · <a class="mono" href="/api/documents/${encodeURIComponent(docId)}/audit.json" download>audit.json</a></div>
+        <div class="section"><h3>Which values can I use?</h3>
+        <p class="hint">Each answer has its own evidence. Never release a quarantined invoice for payment.</p>
+        ${Object.entries(record.field_decisions || {}).map(([field, state]) =>
+        `<div style="display:flex;justify-content:space-between;gap:8px;margin:6px 0"><span>${esc(field)}</span><strong>${esc(record.final_invoice?.[field] ?? "—")}</strong><span style="color:${state==="ACCEPT"?"var(--ok)":"var(--bad)"}">${esc(state)}</span></div>`).join("")}</div>
         ${expHtml}
-        <div class="section"><h3>Manifest-Free Regional Crop Proofs</h3>${cropHtml}</div>
+        <div class="section"><h3>Evidence from each read</h3>${cropHtml}</div>
         ${fixHtml}
         <div class="section"><h3>Deterministic Invariant Ledger</h3>${invHtml}</div>
       `;

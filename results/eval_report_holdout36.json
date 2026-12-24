@@ -1,0 +1,465 @@
+{
+  "total_docs": 36,
+  "ablations": {
+    "B0_naive_patram": {
+      "total_docs": 36,
+      "trusted_docs": 32,
+      "coverage_pct": 88.9,
+      "critical_silent_errors": 26,
+      "critical_silent_error_rate_pct": 72.2,
+      "strict_all_field_silent_errors": 28,
+      "strict_all_field_silent_error_rate_pct": 77.8,
+      "selective_precision_pct": 18.8,
+      "smudge_quarantine_recall_pct": 33.3,
+      "corrupted_source_detection_pct": 0.0,
+      "pass2_trigger_rate_pct": 0.0,
+      "mean_latency_ms": 64097.15
+    },
+    "B1_prompt_only_abstain": {
+      "total_docs": 36,
+      "trusted_docs": 32,
+      "coverage_pct": 88.9,
+      "critical_silent_errors": 26,
+      "critical_silent_error_rate_pct": 72.2,
+      "strict_all_field_silent_errors": 28,
+      "strict_all_field_silent_error_rate_pct": 77.8,
+      "selective_precision_pct": 18.8,
+      "smudge_quarantine_recall_pct": 66.7,
+      "corrupted_source_detection_pct": 0.0,
+      "pass2_trigger_rate_pct": 0.0,
+      "mean_latency_ms": 64244.95
+    },
+    "B2_pramaan_pass1_gate": {
+      "total_docs": 36,
+      "trusted_docs": 6,
+      "coverage_pct": 16.7,
+      "critical_silent_errors": 0,
+      "critical_silent_error_rate_pct": 0.0,
+      "strict_all_field_silent_errors": 2,
+      "strict_all_field_silent_error_rate_pct": 5.6,
+      "selective_precision_pct": 100.0,
+      "smudge_quarantine_recall_pct": 100.0,
+      "corrupted_source_detection_pct": 100.0,
+      "pass2_trigger_rate_pct": 0.0,
+      "mean_latency_ms": 64244.95
+    },
+    "B3_pramaan_full": {
+      "total_docs": 36,
+      "trusted_docs": 8,
+      "coverage_pct": 22.2,
+      "critical_silent_errors": 0,
+      "critical_silent_error_rate_pct": 0.0,
+      "strict_all_field_silent_errors": 2,
+      "strict_all_field_silent_error_rate_pct": 5.6,
+      "selective_precision_pct": 100.0,
+      "smudge_quarantine_recall_pct": 100.0,
+      "corrupted_source_detection_pct": 100.0,
+      "pass2_trigger_rate_pct": 83.3,
+      "mean_latency_ms": 33903.62
+    }
+  },
+  "per_tier_b3": {
+    "clean": {
+      "total": 6,
+      "b0_err": 5,
+      "b3_err": 0,
+      "verified": 1,
+      "auto_repaired": 2,
+      "quarantined": 3
+    },
+    "skewed": {
+      "total": 6,
+      "b0_err": 4,
+      "b3_err": 0,
+      "verified": 2,
+      "auto_repaired": 0,
+      "quarantined": 4
+    },
+    "blurred_low_dpi": {
+      "total": 6,
+      "b0_err": 4,
+      "b3_err": 0,
+      "verified": 0,
+      "auto_repaired": 0,
+      "quarantined": 6
+    },
+    "smudged_total": {
+      "total": 6,
+      "b0_err": 4,
+      "b3_err": 0,
+      "verified": 0,
+      "auto_repaired": 0,
+      "quarantined": 6
+    },
+    "dense_table": {
+      "total": 6,
+      "b0_err": 3,
+      "b3_err": 0,
+      "verified": 2,
+      "auto_repaired": 1,
+      "quarantined": 3
+    },
+    "corrupted_source": {
+      "total": 6,
+      "b0_err": 6,
+      "b3_err": 0,
+      "verified": 0,
+      "auto_repaired": 0,
+      "quarantined": 6
+    }
+  },
+  "failure_and_quarantine_cases": [
+    {
+      "doc_id": "INV-004",
+      "tier": "clean",
+      "layout": "classic_tally",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-005",
+      "tier": "clean",
+      "layout": "modern_two_col",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "line_item_1_amount",
+        "subtotal"
+      ]
+    },
+    {
+      "doc_id": "INV-006",
+      "tier": "clean",
+      "layout": "compact_pos",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-007",
+      "tier": "skewed",
+      "layout": "classic_tally",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-010",
+      "tier": "skewed",
+      "layout": "classic_tally",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-011",
+      "tier": "skewed",
+      "layout": "modern_two_col",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "buyer_gstin",
+        "vendor_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-012",
+      "tier": "skewed",
+      "layout": "compact_pos",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-013",
+      "tier": "blurred_low_dpi",
+      "layout": "classic_tally",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin",
+        "subtotal",
+        "cgst",
+        "sgst",
+        "igst",
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-014",
+      "tier": "blurred_low_dpi",
+      "layout": "modern_two_col",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin",
+        "subtotal",
+        "cgst",
+        "sgst",
+        "igst",
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-015",
+      "tier": "blurred_low_dpi",
+      "layout": "compact_pos",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin",
+        "subtotal",
+        "cgst",
+        "sgst",
+        "igst",
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-016",
+      "tier": "blurred_low_dpi",
+      "layout": "classic_tally",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin",
+        "subtotal",
+        "cgst",
+        "sgst",
+        "igst",
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-017",
+      "tier": "blurred_low_dpi",
+      "layout": "modern_two_col",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin",
+        "subtotal",
+        "cgst",
+        "sgst",
+        "igst",
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-018",
+      "tier": "blurred_low_dpi",
+      "layout": "compact_pos",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin",
+        "subtotal",
+        "cgst",
+        "sgst",
+        "igst",
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-019",
+      "tier": "smudged_total",
+      "layout": "classic_tally",
+      "type": "POSSIBLE_SOURCE_ERROR",
+      "quarantined_fields": [
+        "grand_total",
+        "vendor_gstin",
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-020",
+      "tier": "smudged_total",
+      "layout": "modern_two_col",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-021",
+      "tier": "smudged_total",
+      "layout": "compact_pos",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-022",
+      "tier": "smudged_total",
+      "layout": "classic_tally",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin",
+        "supply_type"
+      ]
+    },
+    {
+      "doc_id": "INV-023",
+      "tier": "smudged_total",
+      "layout": "modern_two_col",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-024",
+      "tier": "smudged_total",
+      "layout": "compact_pos",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-025",
+      "tier": "dense_table",
+      "layout": "classic_tally",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-026",
+      "tier": "dense_table",
+      "layout": "modern_two_col",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-029",
+      "tier": "dense_table",
+      "layout": "modern_two_col",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin"
+      ]
+    },
+    {
+      "doc_id": "INV-031",
+      "tier": "corrupted_source",
+      "layout": "classic_tally",
+      "type": "POSSIBLE_SOURCE_ERROR",
+      "quarantined_fields": [
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-032",
+      "tier": "corrupted_source",
+      "layout": "modern_two_col",
+      "type": "POSSIBLE_SOURCE_ERROR",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin",
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-033",
+      "tier": "corrupted_source",
+      "layout": "compact_pos",
+      "type": "QUARANTINED_FOR_REVIEW",
+      "quarantined_fields": [
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-034",
+      "tier": "corrupted_source",
+      "layout": "classic_tally",
+      "type": "POSSIBLE_SOURCE_ERROR",
+      "quarantined_fields": [
+        "vendor_gstin",
+        "buyer_gstin",
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-035",
+      "tier": "corrupted_source",
+      "layout": "modern_two_col",
+      "type": "POSSIBLE_SOURCE_ERROR",
+      "quarantined_fields": [
+        "grand_total"
+      ]
+    },
+    {
+      "doc_id": "INV-036",
+      "tier": "corrupted_source",
+      "layout": "compact_pos",
+      "type": "POSSIBLE_SOURCE_ERROR",
+      "quarantined_fields": [
+        "grand_total"
+      ]
+    }
+  ],
+  "field_answers": {
+    "invoice_no": {
+      "n": 36,
+      "accepted": 33,
+      "errors": [
+        "INV-013",
+        "INV-016",
+        "INV-018",
+        "INV-020"
+      ],
+      "accepted_accuracy": 0.8787878787878788
+    },
+    "invoice_date": {
+      "n": 36,
+      "accepted": 31,
+      "errors": [
+        "INV-018"
+      ],
+      "accepted_accuracy": 0.967741935483871
+    },
+    "vendor_gstin": {
+      "n": 36,
+      "accepted": 10,
+      "errors": [],
+      "accepted_accuracy": 1.0
+    },
+    "buyer_gstin": {
+      "n": 36,
+      "accepted": 15,
+      "errors": [
+        "INV-031"
+      ],
+      "accepted_accuracy": 0.9333333333333333
+    },
+    "subtotal": {
+      "n": 36,
+      "accepted": 20,
+      "errors": [],
+      "accepted_accuracy": 1.0
+    },
+    "grand_total": {
+      "n": 36,
+      "accepted": 20,
+      "errors": [],
+      "accepted_accuracy": 1.0
+    }
+  }
+}

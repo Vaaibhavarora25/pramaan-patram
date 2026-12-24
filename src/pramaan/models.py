@@ -15,7 +15,7 @@ Tier = Literal[
     "corrupted_source",
     "unseen",
 ]
-Layout = Literal["classic_tally", "modern_two_col", "compact_pos"]
+Layout = Literal["classic_tally", "modern_two_col", "compact_pos", "buyer_first"]
 Profile = Literal["auto", "indian_gst", "generic_receipt"]
 ResolvedProfile = Literal["indian_gst", "generic_receipt"]
 Verdict = Literal["VERIFIED", "AUTO-REPAIRED", "QUARANTINED", "HUMAN-VERIFIED"]
@@ -94,6 +94,8 @@ class VerificationRecord(BaseModel):
     verdict: Verdict
     possible_source_error: bool = False
     exposure_blocked_inr: float = 0.0
+    total_supported: bool = False
+    field_decisions: dict[str, str] = Field(default_factory=dict)
     pass1_parse_status: str = "OK"
     pass1_invoice: ExtractedInvoice | None = None
     final_invoice: ExtractedInvoice | None = None

@@ -233,6 +233,23 @@ def render_invoice(
         draw.text((700, 204), f"Date:       {inv.invoice_date}", fill=ink, font=f_body_b)
         draw.text((700, 248), f"Supply:     {inv.supply_type}-STATE ({int(float(inv.tax_rate_pct or 18))}%)", fill=muted, font=f_sm)
         tbl_top = 340
+    elif layout == "buyer_first":
+        draw.rectangle([72, 54, 1128, 137], fill=(25, 62, 75))
+        draw.text((94, 77), "TAX INVOICE", font=f_sub, fill="white")
+        draw.text((394, 77), f"Number: {inv.invoice_no}", font=f_sub, fill="white")
+        draw.text((816, 77), f"Date: {inv.invoice_date}", font=f_sub, fill="white")
+        draw.text((76, 169), "BILL TO / BUYER", font=f_sub, fill=ink)
+        draw.text((598, 169), "ISSUED BY / SELLER", font=f_sub, fill=ink)
+        draw.text((76, 215), f"{inv.supply_type}-STATE  |  GST {inv.tax_rate_pct}%", font=f_body, fill=ink)
+        draw.text((598, 215), str(inv.vendor_name), font=f_sub, fill=ink)
+        for left, key in [(76, "buyer_gstin"), (598, "vendor_gstin")]:
+            draw.text((left, 263), "GSTIN", font=f_body, fill=ink)
+            pos = (left + 93, 263)
+            value = str(getattr(inv, key))
+            draw.text(pos, value, font=f_body_b, fill=ink)
+            bboxes[key] = list(draw.textbbox(pos, value, font=f_body_b, stroke_width=5))
+        draw.line([559, 162, 559, 312], fill=rule, width=2)
+        tbl_top = 350
     elif layout == "modern_two_col":
         draw.rectangle([0, 0, w, 18], fill=accent)
         draw.text((72, 62), "TAX INVOICE", fill=accent, font=f_title)
@@ -307,6 +324,8 @@ def render_invoice(
     tot_y = max(y + 52, 920)
     bx1 = 565 if layout != "compact_pos" else 480
     bx2 = w - 72 if layout != "compact_pos" else w - 168
+    if layout == "buyer_first":
+        bx1, bx2 = 72, 680
     vx = bx2 - 250
     draw.rectangle([bx1, tot_y, bx2, tot_y + 278], fill=(244, 239, 228) if layout != "modern_two_col" else (248, 250, 252), outline=rule, width=2)
 
@@ -351,6 +370,7 @@ def generate_dataset(
     out_dir: str | Path,
     per_tier: int = 8,
     seed: int = 42,
+    layouts: tuple[Layout, ...] = LAYOUTS,
 ) -> list[DocumentManifestEntry]:
     out_path = Path(out_dir)
     img_dir = out_path / "images"
@@ -362,12 +382,14 @@ def generate_dataset(
     for tier in TIERS:
         for j in range(per_tier):
             doc_id = f"INV-{idx:03d}"
-            layout = LAYOUTS[(idx - 1) % len(LAYOUTS)]
+            layout = layouts[(idx - 1) % len(layouts)]
             inv = generate_invoice_data(rng, idx=idx, tier=tier)
+            if layout == "buyer_first":
+                inv.invoice_no = f"TX/{rng.randint(10000,99999)}/26"
             occluded: str | None = None
             if tier == "smudged_total":
                 occluded = "grand_total" if j % 2 == 0 else "vendor_gstin"
-            img, bboxes = render_invoice(inv, tier=tier, layout=layout, rng=rng, occluded_field=occluded)
+            img, bboxes = render_invoice(inv, tier=tier, layout=layout, rng=random.Random(f"{seed}-{doc_id}"), occluded_field=occluded)
             rel_img = f"images/{doc_id}.png"
             img.save(out_path / rel_img, format="PNG")
             entries.append(
@@ -391,7 +413,7 @@ def generate_dataset(
         "seed": seed,
         "count": len(entries),
         "per_tier": per_tier,
-        "layouts": list(LAYOUTS),
+        "layouts": list(layouts),
         "synthetic_only": True,
         "documents": [e.model_dump() for e in entries],
     }

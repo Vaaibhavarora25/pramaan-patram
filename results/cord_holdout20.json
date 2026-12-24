@@ -1,0 +1,164 @@
+[
+  {
+    "index": 96,
+    "expected": "41000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 80,
+    "expected": "25000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 49,
+    "expected": "23000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 83,
+    "expected": "23000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 26,
+    "expected": "138000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 87,
+    "expected": "40150",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 33,
+    "expected": "148127",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 8,
+    "expected": "50000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 47,
+    "expected": "63000.00",
+    "prediction": 63000.0,
+    "accepted": true,
+    "correct": true,
+    "checks": []
+  },
+  {
+    "index": 59,
+    "expected": "680500",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 63,
+    "expected": "57000",
+    "prediction": 57000.0,
+    "accepted": false,
+    "correct": true,
+    "checks": [
+      "receipt_total_balance"
+    ]
+  },
+  {
+    "index": 74,
+    "expected": "330264",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 44,
+    "expected": "30000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 98,
+    "expected": "250690",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 52,
+    "expected": "40000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 85,
+    "expected": "197450",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 12,
+    "expected": "120000",
+    "prediction": 120000.0,
+    "accepted": true,
+    "correct": true,
+    "checks": []
+  },
+  {
+    "index": 36,
+    "expected": "40000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 23,
+    "expected": "63000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  },
+  {
+    "index": 40,
+    "expected": "68000",
+    "prediction": null,
+    "accepted": false,
+    "correct": false,
+    "checks": []
+  }
+]
