@@ -3,433 +3,1010 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pramaan — Zero-Silent-Errors Ledger for Patram 1.5</title>
-  <meta name="description" content="Interactive verification inspector for authentic bharatgenai/Patram1.5-7B GPU benchmarks (Holdout 36, Dev 48, Unseen Buyer-First 24, Real CORD-v2 20).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23141514'/%3E%3Cpath d='M4 3h6a2 2 0 010 4H6v6H4V3z' fill='%23d9a043'/%3E%3C/svg%3E">
+  <title>PRAMAAN · Patram 1.5-7B Audit Desk</title>
+  <meta name="description" content="Forensic invoice verification workbench for authentic bharatgenai/Patram1.5-7B Kaggle GPU runs.">
   <style>
     :root {
-      --bg: #fcfaf5;
-      --paper: #ffffff;
-      --warm: #f4efe3;
-      --ink: #183539;
-      --body: #23211d;
-      --muted: #585247;
-      --line: #d8d1c2;
-      --green: #176049;
-      --green-bg: #dff0e8;
-      --blue: #1e4280;
-      --blue-bg: #e3ecf9;
-      --rust: #9f3526;
-      --rust-bg: #fae2de;
-      --amber: #8a5612;
-      --amber-bg: #f9efd9;
+      --bar: #141514;
+      --bar-fg: #e8e4da;
+      --bar-dim: #9a968b;
+      --table: #1c1e1d;
+      --rail: #f3efe6;
+      --rail-active: #e5decb;
+      --ledger: #fbf9f3;
+      --rule: #cbc3b2;
+      --rule-soft: #e2dbcb;
+      --ink: #141514;
+      --muted: #625d52;
+      --ok: #165a40;
+      --fix: #1b3c73;
+      --hold: #9e2a1f;
+      --warn: #8a520c;
+      --mono: "IBM Plex Mono", "JetBrains Mono", Consolas, "Courier New", ui-monospace, monospace;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
     }
+
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--body); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
-    a { color: var(--green); text-underline-offset: 3px; }
-    .wrap { width: min(1240px, 95%); margin: 0 auto; padding: 20px 0 56px; }
-    header.top {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
-      border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 20px;
-    }
-    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8c4a27; margin-bottom: 4px; }
-    h1 { font: 700 clamp(30px, 4.2vw, 44px)/1.05 Georgia, "Times New Roman", serif; color: var(--ink); margin: 0 0 6px; letter-spacing: -0.02em; }
-    .subtitle { margin: 0; color: var(--muted); max-width: 720px; font-size: 15px; }
-    .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-link {
-      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-      padding: 8px 13px; border-radius: 7px; font-weight: 600; font-size: 13px;
-      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
-    }
-    .btn-link.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .btn-link:hover { border-color: var(--ink); }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
-    .kpi { background: var(--warm); border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; }
-    .kpi .k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .kpi .v { font: 800 24px/1.2 -apple-system, "Segoe UI", sans-serif; color: var(--green); font-variant-numeric: tabular-nums; margin-top: 3px; }
-    .kpi .n { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    section.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-    h2 { font: 700 20px/1.2 Georgia, serif; color: var(--ink); margin: 0; }
-    h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 16px 0 8px; }
-
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    button.tab, button.preset {
-      cursor: pointer; font: 600 12.5px/1.2 inherit; padding: 7px 11px; border-radius: 7px;
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink); transition: all 0.12s;
-    }
-    button.tab:hover, button.preset:hover { border-color: var(--ink); }
-    button.tab.active, button.preset.active { background: var(--ink); border-color: var(--ink); color: #fff; }
-    select#docSelect {
-      font: 600 13px inherit; padding: 7px 10px; border-radius: 7px;
-      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--ledger);
+      color: var(--ink);
+      font: 13px/1.45 var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
 
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid #e6e0d2; text-align: left; vertical-align: top; }
-    th { background: var(--warm); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); }
-    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-    tr.hi td { background: #eef6f2; font-weight: 600; }
-    code.mono { font-family: Consolas, "Courier New", monospace; font-size: 12px; background: #f3eee2; padding: 1px 5px; border-radius: 4px; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
-    .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+    /* ── Slim 42px Masthead ───────────────────────────────── */
+    .masthead {
+      height: 42px;
+      background: var(--bar);
+      color: var(--bar-fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid #000;
+      font: 600 11px/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      gap: 12px;
     }
-    .b-verified { background: var(--green-bg); color: var(--green); border: 1px solid #9fd0ba; }
-    .b-repaired { background: var(--blue-bg); color: var(--blue); border: 1px solid #a9c3ea; }
-    .b-quarantined { background: var(--rust-bg); color: var(--rust); border: 1px solid #e7b0a8; }
-    .b-review { background: var(--amber-bg); color: var(--amber); border: 1px solid #e5c98f; }
-    .b-source { background: #f3dfd8; color: #7e2418; border: 1px solid #d99f93; }
+    .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .brand strong { font-weight: 800; color: #ffffff; letter-spacing: 0.14em; }
+    .brand .sep { color: #545652; }
+    .brand .sub { color: var(--bar-dim); font-weight: 500; }
 
-    .inspector { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 18px; align-items: start; margin-top: 14px; }
-    .img-box {
-      border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 690px;
-      background: #e8e4da; position: relative;
+    .mode-nav { display: flex; align-items: stretch; height: 100%; gap: 2px; }
+    .mode-btn {
+      height: 100%;
+      padding: 0 14px;
+      font: 600 11px/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bar-dim);
+      border-bottom: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
     }
-    .img-box img { display: block; width: 100%; height: auto; cursor: zoom-in; }
-    .img-box img.zoomed { width: 190%; max-width: none; cursor: zoom-out; }
-    .img-caption { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 6px 2px 0; }
+    .mode-btn:hover { color: #fff; }
+    .mode-btn.active { color: #fff; border-bottom-color: #d9a043; }
 
-    .verdict-card {
-      background: var(--warm); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    .ext-links { display: flex; gap: 14px; white-space: nowrap; }
+    .ext-links a {
+      text-decoration: none;
+      color: var(--bar-dim);
+      font-weight: 600;
     }
-    .verdict-meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-    .exposure-box { text-align: right; }
-    .exposure-box .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
-    .exposure-box .amt { font-size: 18px; font-weight: 800; color: var(--rust); font-variant-numeric: tabular-nums; }
-    .exposure-box .amt.zero { color: var(--green); }
+    .ext-links a:hover { color: #fff; }
 
-    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .cmp { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
-    .cmp .title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 4px; }
-    .cmp .val { font: 700 15px Consolas, monospace; color: var(--ink); }
-
-    .step-item {
-      border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 6px;
-      padding: 8px 11px; margin-bottom: 7px; background: #f8fbff; font-size: 13px;
+    /* ── Inspector: 3-Column Full-Viewport Workbench ─────── */
+    .workbench {
+      display: grid;
+      grid-template-columns: 244px minmax(360px, 1fr) 440px;
+      height: calc(100vh - 42px);
+      overflow: hidden;
     }
-    .step-item.rejected { border-left-color: var(--rust); background: #fff7f6; }
-    .inv-pass { color: var(--green); font-weight: 700; }
-    .inv-fail { color: var(--rust); font-weight: 700; }
+    .workbench.hidden, .bench-view.hidden { display: none; }
 
-    details.drawer { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--bg); }
-    details.drawer summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--ink); }
-
-    .note-box {
-      margin-top: 12px; background: #f2f5f7; border-left: 3.5px solid var(--ink);
-      padding: 9px 12px; font-size: 12.8px; border-radius: 0 6px 6px 0; color: var(--ink);
+    /* Col 1: Left Ledger Register */
+    .register {
+      background: var(--rail);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
-    footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .inspector { grid-template-columns: 1fr; }
-      .compare-grid { grid-template-columns: 1fr; }
-      .img-box { max-height: 440px; }
+    .filter-strip {
+      display: grid;
+      grid-template-columns: 1.05fr 0.85fr 0.78fr 1.22fr;
+      border-bottom: 1px solid var(--rule);
+      background: #ece6d9;
+      flex-shrink: 0;
+    }
+    .filter-btn {
+      padding: 8px 2px;
+      font: 700 9.5px/1.1 var(--mono);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-right: 1px solid var(--rule-soft);
+      border-bottom: 2px solid transparent;
+      text-align: center;
+    }
+    .filter-btn:last-child { border-right: 0; }
+    .filter-btn:hover { color: var(--ink); }
+    .filter-btn.active { color: var(--ink); background: var(--rail); border-bottom-color: var(--ink); }
+
+    .reg-head {
+      display: grid;
+      grid-template-columns: 64px 1fr 42px;
+      padding: 5px 10px 5px 13px;
+      font: 700 9.5px/1 var(--mono);
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .reg-list { overflow-y: auto; flex: 1; min-height: 0; }
+    .reg-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 64px 1fr 42px;
+      align-items: center;
+      padding: 7px 10px 7px 10px;
+      border-left: 3px solid transparent;
+      border-bottom: 1px solid var(--rule-soft);
+      text-align: left;
+      font: 500 11px/1.2 var(--mono);
+    }
+    .reg-row:hover { background: #ebe5d6; }
+    .reg-row.active {
+      background: var(--rail-active);
+      border-left-color: var(--ink);
+      font-weight: 700;
+    }
+    .reg-row .id { color: var(--ink); }
+    .reg-row .tier { color: var(--muted); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .reg-row .tag { text-align: right; font-weight: 800; font-size: 10px; letter-spacing: 0.05em; }
+    .tag-ok { color: var(--ok); }
+    .tag-fix { color: var(--fix); }
+    .tag-hold { color: var(--hold); }
+    .tag-src { color: #7c1f16; }
+
+    .reg-foot {
+      padding: 7px 12px;
+      border-top: 1px solid var(--rule);
+      font: 500 10px/1.3 var(--mono);
+      color: var(--muted);
+      background: #ece6d9;
+      flex-shrink: 0;
+    }
+
+    /* Col 2: Dark Forensic Light-Table */
+    .light-table {
+      background: var(--table);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      position: relative;
+    }
+    .table-bar {
+      height: 33px;
+      padding: 0 14px;
+      border-bottom: 1px solid #2f3230;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 500 10.5px/1 var(--mono);
+      letter-spacing: 0.06em;
+      color: #b4b0a5;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      gap: 10px;
+    }
+    .table-bar .doc-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .zoom-btn {
+      font: 700 10px/1 var(--mono);
+      letter-spacing: 0.06em;
+      color: #e8e4da;
+      border: 1px solid #4a4e4b;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+    .zoom-btn:hover { border-color: #d9a043; color: #fff; }
+    .canvas-scroll {
+      flex: 1;
+      overflow: auto;
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 0;
+    }
+    .canvas-scroll img {
+      display: block;
+      width: min(100%, 640px);
+      height: auto;
+      background: #fff;
+      border: 1px solid #000;
+      cursor: zoom-in;
+    }
+    .canvas-scroll img.zoomed {
+      width: 1120px;
+      max-width: none;
+      cursor: zoom-out;
+    }
+
+    /* Col 3: Right CA Audit Ledger */
+    .ledger {
+      background: var(--ledger);
+      border-left: 1px solid var(--rule);
+      overflow-y: auto;
+      min-height: 0;
+      padding: 16px 18px 28px;
+    }
+    .stamp-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 13px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .stamps { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+    .rubber-stamp {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 2px solid currentColor;
+      font: 800 12px/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transform: rotate(-1.2deg);
+      transform-origin: left center;
+    }
+    .stamp-ok { color: var(--ok); background: rgba(22, 90, 64, 0.05); }
+    .stamp-fix { color: var(--fix); background: rgba(27, 60, 115, 0.06); }
+    .stamp-hold { color: var(--hold); background: rgba(158, 42, 31, 0.05); }
+    .sub-stamp {
+      font: 700 9.5px/1.2 var(--mono);
+      letter-spacing: 0.08em;
+      color: #7c1f16;
+      text-transform: uppercase;
+      border-bottom: 1px solid #b55d52;
+      padding-bottom: 1px;
+    }
+    .exposure { text-align: right; }
+    .exposure .lbl {
+      font: 700 9.5px/1 var(--mono);
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .exposure .num {
+      font: 800 19px/1.25 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--hold);
+      margin-top: 2px;
+    }
+    .exposure .num.zero { color: var(--ok); }
+
+    .compare-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    .cmp-cell {
+      padding: 10px 0;
+    }
+    .cmp-cell:first-child { padding-right: 12px; border-right: 1px solid var(--rule-soft); }
+    .cmp-cell:last-child { padding-left: 12px; }
+    .cmp-lbl {
+      font: 700 9.5px/1 var(--mono);
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .cmp-val {
+      font: 700 15px/1.2 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .cmp-val.strike {
+      color: var(--hold);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+    .cmp-sub { font: 500 10px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--ink);
+      font: 700 10px/1 var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .sec-action {
+      font: 600 10px/1 var(--mono);
+      letter-spacing: 0.05em;
+      color: var(--fix);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-transform: none;
+    }
+
+    .diff-box {
+      border: 1px solid var(--rule);
+      background: #f6f2e8;
+      margin-bottom: 8px;
+      font: 500 11px/1.45 var(--mono);
+    }
+    .diff-hdr {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: #eae3d3;
+      border-bottom: 1px solid var(--rule);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .diff-line { padding: 2px 8px; white-space: pre-wrap; word-break: break-word; }
+    .diff-del { background: #f8e3df; color: #7e2219; }
+    .diff-add { background: #e1efe6; color: #144d37; }
+    .diff-note { padding: 4px 8px; font-family: var(--sans); font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--rule-soft); }
+    .diff-empty { font: 500 11px/1.4 var(--mono); color: var(--muted); padding: 4px 0; }
+
+    table.ledger-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    table.ledger-tbl th {
+      font: 700 9.5px/1.2 var(--mono);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: left;
+      padding: 5px 4px 5px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    table.ledger-tbl td {
+      padding: 5.5px 4px 5.5px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      vertical-align: top;
+      word-break: break-word;
+    }
+    table.ledger-tbl td.mono { font-family: var(--mono); font-size: 11px; font-variant-numeric: tabular-nums; }
+    table.ledger-tbl td.gate { font: 800 10px/1.2 var(--mono); letter-spacing: 0.06em; text-align: right; white-space: nowrap; padding-right: 0; }
+    table.ledger-tbl th.gate { text-align: right; padding-right: 0; }
+    .g-accept { color: var(--ok); }
+    .g-review { color: var(--warn); }
+    .g-abstain { color: var(--hold); }
+    .truth-col { display: none; color: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+    .show-truth .truth-col { display: table-cell; }
+    .mismatch { color: var(--hold); font-weight: 700; }
+
+    .inv-log {
+      font: 500 10.5px/1.45 var(--mono);
+      border-top: 1px solid var(--rule-soft);
+    }
+    .inv-line {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 6px;
+      padding: 4.5px 0;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .inv-line .st { font-weight: 800; }
+    .inv-line .st.pass { color: var(--ok); }
+    .inv-line .st.fail { color: var(--hold); }
+    .inv-line .nm { font-weight: 700; color: var(--ink); }
+    .inv-line .msg { color: var(--muted); font-family: var(--sans); font-size: 11px; display: block; margin-top: 1px; }
+
+    /* ── Benchmarks View (Tufte / Swiss Hairline Grid) ──── */
+    .bench-view {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    .bench-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .bench-title-row h1 {
+      font: 700 28px/1.1 var(--serif);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .bench-title-row p {
+      font: 500 11px/1.4 var(--mono);
+      color: var(--muted);
+      margin: 4px 0 0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .bench-summary {
+      font: 400 13.5px/1.55 var(--serif);
+      max-width: 780px;
+      margin: 0 0 22px;
+      color: #272520;
+    }
+
+    table.swiss {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 24px;
+      font-size: 12.5px;
+    }
+    table.swiss th {
+      font: 700 10px/1.2 var(--mono);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 8px 10px 8px 0;
+      border-bottom: 1px solid var(--ink);
+      text-align: left;
+    }
+    table.swiss td {
+      padding: 8px 10px 8px 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    table.swiss th.num, table.swiss td.num {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      padding-right: 0;
+      padding-left: 12px;
+      white-space: nowrap;
+    }
+    table.swiss tbody tr.active-row { background: #efeae0; }
+    table.swiss tbody tr.pickable { cursor: pointer; }
+    table.swiss tbody tr.pickable:hover { background: #f3eee3; }
+    table.swiss tbody tr:last-child td { border-bottom: 0; }
+    table.swiss tbody tr.hi td { background: #e8f0eb; font-weight: 700; }
+
+    .run-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--rule);
+      margin: 22px 0 14px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .run-tab {
+      padding: 8px 14px;
+      font: 700 10.5px/1 var(--mono);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+    }
+    .run-tab:hover { color: var(--ink); }
+    .run-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+    .two-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      margin-top: 10px;
+    }
+    .footnote-bar {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font: 500 11.5px/1.55 var(--sans);
+      color: var(--muted);
+    }
+    .disclosure {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--hold);
+      background: #f5efe6;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1040px) {
+      .workbench {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: visible;
+      }
+      .register { max-height: 220px; border-right: 0; border-bottom: 1px solid var(--rule); }
+      .light-table { border-bottom: 1px solid var(--rule); }
+      .canvas-scroll { max-height: 520px; }
+      .ledger { border-left: 0; }
+      .two-grid { grid-template-columns: 1fr; }
+      .brand .sub, .brand .sep { display: none; }
     }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div>
-      <div class="eyebrow">Patram Innovision Hackathon · BharatGen Track 3 · Zero Silent Errors</div>
-      <h1>Pramaan</h1>
-      <p class="subtitle">Deterministic GST &amp; arithmetic verification, dual-read evidence gating, and manifest-free Pass-2 regional zoom over <strong>bharatgenai/Patram1.5-7B</strong>. Zero external OCR, zero mock metrics.</p>
+  <header class="masthead">
+    <div class="brand">
+      <strong>PRAMAAN</strong>
+      <span class="sep">/</span>
+      <span class="sub">PATRAM 1.5-7B AUDIT DESK</span>
     </div>
-    <div class="top-links">
-      <a class="btn-link primary" href="Pramaan_Technical_Report.pdf" target="_blank" rel="noopener">2-Page PDF Report</a>
-      <a class="btn-link" href="https://github.com/Vaaibhavarora25/pramaan-patram" target="_blank" rel="noopener">GitHub Repo</a>
+    <nav class="mode-nav" aria-label="View switch">
+      <button class="mode-btn active" id="navInspector" type="button">INSPECTOR (36)</button>
+      <button class="mode-btn" id="navBenchmarks" type="button">BENCHMARKS (4 RUNS)</button>
+    </nav>
+    <div class="ext-links">
+      <a href="Pramaan_Technical_Report.pdf" target="_blank" rel="noopener">PDF REPORT ↗</a>
+      <a href="https://github.com/Vaaibhavarora25/pramaan-patram" target="_blank" rel="noopener">GITHUB ↗</a>
     </div>
   </header>
 
-  <div class="kpi-grid">
-    <div class="kpi">
-      <div class="k">Holdout 36 Silent Errors</div>
-      <div class="v">72.2% → 0.0%</div>
-      <div class="n">B0 naive Patram 1.5 vs B3 Pramaan Full</div>
-    </div>
-    <div class="kpi">
-      <div class="k">Selective Precision</div>
-      <div class="v">100.0%</div>
-      <div class="n">8/8 Holdout · 7/7 Dev · 2/2 CORD-v2 exact</div>
-    </div>
-    <div class="kpi">
-      <div class="k">Degraded / Corrupt Recall</div>
-      <div class="v">100%</div>
-      <div class="n">0/16 escapes on unseen buyer_first layout</div>
-    </div>
-    <div class="kpi">
-      <div class="k">Accepted Amount Fields</div>
-      <div class="v">100.0%</div>
-      <div class="n">20/20 subtotals &amp; totals on Holdout 36</div>
-    </div>
-  </div>
-
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Authentic Patram 1.5-7B Benchmarks (Kaggle 2×T4)</h2>
-      <div class="tabs" id="benchTabs">
-        <button class="tab active" data-bench="holdout36">Holdout 36 (Unseen Seed)</button>
-        <button class="tab" data-bench="dev48">Dev 48 (Seed 42)</button>
-        <button class="tab" data-bench="layout24">Layout Transfer 24 (buyer_first)</button>
-        <button class="tab" data-bench="cord20">Real CORD-v2 (20 Receipts)</button>
+  <main class="workbench" id="inspectorView">
+    <aside class="register" aria-label="Invoice register">
+      <div class="filter-strip" id="filterStrip">
+        <button class="filter-btn active" data-filter="ALL" type="button">ALL</button>
+        <button class="filter-btn" data-filter="AUTO-REPAIRED" type="button">FIX</button>
+        <button class="filter-btn" data-filter="VERIFIED" type="button">OK</button>
+        <button class="filter-btn" data-filter="QUARANTINED" type="button">HOLD</button>
       </div>
-    </div>
-    <div id="benchContent">Loading verified Kaggle benchmark outputs…</div>
-  </section>
+      <div class="reg-head"><span>DOC</span><span>TIER</span><span style="text-align:right">GATE</span></div>
+      <div class="reg-list" id="regList"></div>
+      <div class="reg-foot" id="regFoot">↑ / ↓ keys navigate · Kaggle v4 holdout</div>
+    </aside>
 
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Interactive Verification Inspector — 36 Real Holdout Invoices</h2>
-      <select id="docSelect" aria-label="Select invoice"></select>
-    </div>
-    <div class="tabs" id="presetBar">
-      <button class="preset" data-id="INV-001">Verified Clean (INV-001)</button>
-      <button class="preset" data-id="INV-002">Auto-Repaired (INV-002)</button>
-      <button class="preset" data-id="INV-028">Dense Auto-Repair (INV-028)</button>
-      <button class="preset" data-id="INV-019">Smudged Total (INV-019)</button>
-      <button class="preset" data-id="INV-031">Corrupted Source (INV-031)</button>
-      <button class="preset" data-id="INV-018">Header Catch (INV-018)</button>
-    </div>
+    <section class="light-table" aria-label="Scanned invoice preview">
+      <div class="table-bar">
+        <span class="doc-meta" id="canvasMeta">LOADING…</span>
+        <button class="zoom-btn" id="zoomBtn" type="button">ZOOM 1.8×</button>
+      </div>
+      <div class="canvas-scroll">
+        <img id="docImg" alt="Synthetic GST invoice scan" tabindex="0">
+      </div>
+    </section>
 
-    <div class="inspector" id="inspector">
+    <section class="ledger" id="ledgerPane" aria-label="Audit ledger"></section>
+  </main>
+
+  <main class="bench-view hidden" id="benchView">
+    <div class="bench-title-row">
       <div>
-        <div class="img-box"><img id="docImg" alt="Synthetic GST invoice" tabindex="0"></div>
-        <div class="img-caption"><span id="imgMeta"></span><span>Click image to toggle 1.9× zoom</span></div>
+        <h1>Authentic Patram 1.5-7B Evaluation Ledger</h1>
+        <p>Kaggle 2×T4 GPU · Zero external OCR · Zero simulated fixtures</p>
       </div>
-      <div id="docDetail"></div>
+      <div style="font:600 10.5px/1.4 var(--mono);color:var(--muted);text-align:right;">
+        MODEL: bharatgenai/Patram1.5-7B<br>
+        TRACK 3: ZERO SILENT ERRORS
+      </div>
     </div>
-  </section>
 
-  <footer>
-    <span>Built by Vaaibhav Arora · MIT License · All displayed runs use real <code class="mono">bharatgenai/Patram1.5-7B</code> outputs (CI preview fixtures excluded).</span>
-    <span><a href="Pramaan_Technical_Report.pdf" target="_blank" rel="noopener">Technical Report (PDF)</a> · <a href="https://github.com/Vaaibhavarora25/pramaan-patram" target="_blank" rel="noopener">Source Code</a></span>
-  </footer>
-</div>
+    <p class="bench-summary">
+      Four separate evaluations run on real <code>Patram1.5-7B</code> inference. Synthetic GST invoices and public
+      <code>naver-clova-ix/cord-v2</code> receipts are never mixed into a combined accuracy claim. Select any row below to
+      inspect its full four-step ablation, per-tier outcomes, and field-level precision.
+    </p>
 
-<script>
-const AB_LABELS = [
-  ["B0_naive_patram", "B0 · Naive Patram 1.5"],
-  ["B1_prompt_only_abstain", "B1 · Prompt-Only Abstain"],
-  ["B2_pramaan_pass1_gate", "B2 · Pass-1 Gate Only"],
-  ["B3_pramaan_full", "B3 · Pramaan Full (Pass-2 Zoom)"]
-];
+    <table class="swiss" id="masterSuiteTable"></table>
 
-const TIER_LABELS = {
-  clean: "Clean",
-  skewed: "Skewed (±4°–6°)",
-  blurred_low_dpi: "Blurred / Low DPI",
-  smudged_total: "Smudged Total",
-  dense_table: "Dense Line Table",
-  corrupted_source: "Corrupted Source Math"
-};
+    <div class="run-tabs" id="runTabs">
+      <button class="run-tab active" data-run="holdout36" type="button">Holdout 36 (Kaggle v4)</button>
+      <button class="run-tab" data-run="dev48" type="button">Dev 48 (Seed 42)</button>
+      <button class="run-tab" data-run="layout24" type="button">Layout Transfer 24 (buyer_first)</button>
+      <button class="run-tab" data-run="cord20" type="button">Real CORD-v2 (20 Receipts)</button>
+    </div>
 
-const FIELD_LABELS = {
-  invoice_no: "Invoice No.",
-  invoice_date: "Invoice Date",
-  vendor_gstin: "Vendor GSTIN",
-  buyer_gstin: "Buyer GSTIN",
-  subtotal: "Subtotal",
-  grand_total: "Grand Total"
-};
+    <div id="runDetail"></div>
 
-const esc = (v) => String(v ?? "—").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const fmtInr = (v) => (v === null || v === undefined || Number.isNaN(Number(v))) ? "—" : "₹" + Number(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    <div class="disclosure">
+      <strong>Honest failure disclosure:</strong> On the unseen <code>buyer_first</code> layout (Kaggle v5, 24 docs), all
+      16 degraded/adversarial invoices were safely caught (<code>0/16</code> escapes), but two document-level GSTIN escapes
+      occurred on <code>clean</code> (<code>INV-004</code>, <code>vendor_gstin</code>) and <code>skewed</code>
+      (<code>INV-006</code>, <code>buyer_gstin</code>). On <code>INV-004</code>, field-level gating refused to mark
+      <code>vendor_gstin</code> as <code>ACCEPT</code> (leaving <code>field_answers["vendor_gstin"]</code> at <code>9/9</code>).
+      <code>invoice_no</code> dropped to <code>52.4%</code> accepted accuracy on unseen layouts. Aggressive abstention
+      routes 28/36 Holdout invoices and 18/20 real receipts to review — tuned for accounting safety, not blind STP.
+    </div>
 
-function verdictBadge(v, sourceErr) {
-  if (v === "VERIFIED") return `<span class="badge b-verified">VERIFIED</span>`;
-  if (v === "AUTO-REPAIRED") return `<span class="badge b-repaired">AUTO-REPAIRED</span>`;
-  return `<span class="badge b-quarantined">QUARANTINED</span>${sourceErr ? ' <span class="badge b-source">POSSIBLE SOURCE ERROR</span>' : ""}`;
-}
+    <div class="footnote-bar">
+      Reproduce Dev 48 locally with zero GPU: <code>python eval/run_eval.py --backend replay --cache results/patram15_dev48_cache.json --out results/eval_report.json</code>
+      &nbsp;·&nbsp; Built by Vaaibhav Arora &nbsp;·&nbsp; MIT License
+    </div>
+  </main>
 
-function decisionBadge(d) {
-  if (d === "ACCEPT") return `<span class="badge b-verified">ACCEPT</span>`;
-  if (d === "ABSTAIN") return `<span class="badge b-quarantined">ABSTAIN</span>`;
-  return `<span class="badge b-review">${esc(d || "REVIEW")}</span>`;
-}
+  <script>
+    const AB_LABELS = [
+      ["B0_naive_patram", "B0 · Naive Patram 1.5"],
+      ["B1_prompt_only_abstain", "B1 · Prompt-Only Abstain"],
+      ["B2_pramaan_pass1_gate", "B2 · Pass-1 Gate Only"],
+      ["B3_pramaan_full", "B3 · Pramaan Full (Pass-2)"]
+    ];
+    const SHORT_TIER = {
+      clean: "clean",
+      skewed: "skewed",
+      blurred_low_dpi: "blur/low",
+      smudged_total: "smudged",
+      dense_table: "dense",
+      corrupted_source: "corrupt"
+    };
+    const LONG_TIER = {
+      clean: "Clean",
+      skewed: "Skewed (±4°–6°)",
+      blurred_low_dpi: "Blurred / Low DPI",
+      smudged_total: "Smudged Total",
+      dense_table: "Dense Line Table",
+      corrupted_source: "Corrupted Source Math"
+    };
+    const FIELDS = [
+      ["invoice_no", "Invoice No."],
+      ["invoice_date", "Invoice Date"],
+      ["vendor_gstin", "Vendor GSTIN"],
+      ["buyer_gstin", "Buyer GSTIN"],
+      ["subtotal", "Subtotal"],
+      ["grand_total", "Grand Total"]
+    ];
 
-let BUNDLE = null;
+    const esc = (v) => String(v ?? "—").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const fmtInr = (v) => {
+      if (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) return "—";
+      return "₹" + Number(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+    const normEq = (a, b) => {
+      const sa = String(a ?? "").trim().toUpperCase().replace(/\s+/g, "");
+      const sb = String(b ?? "").trim().toUpperCase().replace(/\s+/g, "");
+      if (sa === sb) return true;
+      const na = Number(a), nb = Number(b);
+      return Number.isFinite(na) && Number.isFinite(nb) && Math.abs(na - nb) <= 0.05;
+    };
 
-function renderBenchmark(key) {
-  const host = document.getElementById("benchContent");
-  if (key === "cord20") {
-    const rows = BUNDLE.benchmarks.cord20;
-    const acc = rows.filter(r => r.accepted);
-    const ok = acc.filter(r => r.correct);
-    host.innerHTML = `
-      <div class="note-box" style="margin-top:0;margin-bottom:12px;">
-        <strong>Real-world generalization (<code>naver-clova-ix/cord-v2</code>, 20 unseen camera receipts, Kaggle v4):</strong>
-        Accepted <strong>${acc.length}/20</strong> totals — <strong>${ok.length}/${acc.length} exact (0 silent errors)</strong>; <strong>${20 - acc.length}/20</strong> routed to review via <code class="mono">generic_receipt</code> profile.
-      </div>
-      <table>
-        <thead><tr><th>Receipt #</th><th>Expected Total</th><th>Patram Prediction</th><th>Status</th><th>Match</th></tr></thead>
-        <tbody>
-          ${rows.map(r => `
-            <tr class="${r.accepted ? "hi" : ""}">
-              <td><code class="mono">receipt-${r.index}</code></td>
-              <td class="num">${esc(r.expected)}</td>
-              <td class="num">${esc(r.prediction)}</td>
-              <td>${r.accepted ? '<span class="badge b-verified">ACCEPTED</span>' : '<span class="badge b-review">REVIEW</span>'}</td>
-              <td>${r.correct ? '<span class="inv-pass">Exact</span>' : '<span class="inv-fail">Mismatch</span>'}</td>
-            </tr>`).join("")}
-        </tbody>
-      </table>`;
-    return;
-  }
+    let BUNDLE = null;
+    let activeFilter = "ALL";
+    let activeDocId = "INV-002";
+    let showTruth = false;
+    let activeRun = "holdout36";
 
-  const data = BUNDLE.benchmarks[key];
-  const ab = data.ablations;
-  const tiers = data.per_tier_b3 || {};
-  const notes = {
-    holdout36: "Unseen seed 230127, 36 synthetic GST invoices across 3 layouts (Kaggle 2×T4 v4). B0 produced 26 critical silent errors; B3 reduced that to 0/36 with 3 auto-repairs.",
-    dev48: "Seed 42, 48 synthetic GST invoices across 3 layouts (replayed deterministically from cached Patram 1.5-7B GPU reads). Critical silent errors drop 75.0% → 0.0%.",
-    layout24: "Unseen buyer_first layout (buyer on left, totals relocated; Kaggle 2×T4 v5, seed 902317). 0/16 escapes across all degraded tiers; 2 GSTIN escapes on clean/skewed (INV-004, INV-006)."
-  };
+    function filteredRecords() {
+      if (!BUNDLE) return [];
+      if (activeFilter === "ALL") return BUNDLE.records;
+      return BUNDLE.records.filter((r) => r.verdict === activeFilter);
+    }
 
-  host.innerHTML = `
-    <div class="note-box" style="margin-top:0;margin-bottom:12px;">${esc(notes[key])}</div>
-    <table>
-      <thead>
-        <tr><th>System</th><th class="num">Crit. Err%</th><th class="num">Strict Err%</th><th class="num">Precision%</th><th class="num">Coverage%</th><th class="num">Smudge Rec</th><th class="num">Corrupt Det</th></tr>
-      </thead>
-      <tbody>
-        ${AB_LABELS.filter(([k]) => ab[k]).map(([k, lbl]) => {
-          const m = ab[k];
-          return `<tr class="${k === "B3_pramaan_full" ? "hi" : ""}">
-            <td>${esc(lbl)}</td>
-            <td class="num"><strong>${m.critical_silent_error_rate_pct.toFixed(1)}%</strong></td>
-            <td class="num">${m.strict_all_field_silent_error_rate_pct.toFixed(1)}%</td>
-            <td class="num">${m.selective_precision_pct.toFixed(1)}%</td>
-            <td class="num">${m.trusted_docs}/${m.total_docs} (${m.coverage_pct.toFixed(1)}%)</td>
-            <td class="num">${m.smudge_quarantine_recall_pct.toFixed(0)}%</td>
-            <td class="num">${m.corrupted_source_detection_pct.toFixed(0)}%</td>
-          </tr>`;
-        }).join("")}
-      </tbody>
-    </table>
-    <h3>Per-Tier B3 Outcomes</h3>
-    <table>
-      <thead><tr><th>Tier</th><th class="num">Docs</th><th class="num">B0 Errors</th><th class="num">B3 Errors</th><th class="num">Verified</th><th class="num">Auto-Repaired</th><th class="num">Quarantined</th></tr></thead>
-      <tbody>
-        ${Object.entries(tiers).map(([t, s]) => `
+    function setView(view) {
+      const isBench = view === "benchmarks";
+      document.getElementById("inspectorView").classList.toggle("hidden", isBench);
+      document.getElementById("benchView").classList.toggle("hidden", !isBench);
+      document.getElementById("navInspector").classList.toggle("active", !isBench);
+      document.getElementById("navBenchmarks").classList.toggle("active", isBench);
+      if (isBench) renderBenchmarks();
+    }
+
+    function renderFilterCounts() {
+      const counts = { ALL: BUNDLE.records.length, "AUTO-REPAIRED": 0, VERIFIED: 0, QUARANTINED: 0 };
+      BUNDLE.records.forEach((r) => { counts[r.verdict] = (counts[r.verdict] || 0) + 1; });
+      const labels = { ALL: "ALL", "AUTO-REPAIRED": "FIX", VERIFIED: "OK", QUARANTINED: "HOLD" };
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        const f = b.dataset.filter;
+        b.textContent = `${labels[f]} ${counts[f]}`;
+        b.classList.toggle("active", f === activeFilter);
+      });
+    }
+
+    function renderRegister() {
+      const list = document.getElementById("regList");
+      const rows = filteredRecords();
+      list.innerHTML = rows.map((r) => {
+        let tag = "HOLD", cls = "tag-hold";
+        if (r.verdict === "VERIFIED") { tag = "OK"; cls = "tag-ok"; }
+        else if (r.verdict === "AUTO-REPAIRED") { tag = "FIX"; cls = "tag-fix"; }
+        else if (r.possible_source_error) { tag = "SRC!"; cls = "tag-src"; }
+        return `<button class="reg-row${r.doc_id === activeDocId ? " active" : ""}" data-id="${esc(r.doc_id)}" type="button">
+          <span class="id">${esc(r.doc_id)}</span>
+          <span class="tier">${esc(SHORT_TIER[r.tier] || r.tier)}</span>
+          <span class="tag ${cls}">${tag}</span>
+        </button>`;
+      }).join("");
+      list.querySelectorAll(".reg-row").forEach((btn) => {
+        btn.addEventListener("click", () => selectDoc(btn.dataset.id));
+      });
+    }
+
+    function selectDoc(docId) {
+      const r = BUNDLE.records.find((x) => x.doc_id === docId) || filteredRecords()[0] || BUNDLE.records[0];
+      if (!r) return;
+      activeDocId = r.doc_id;
+      renderRegister();
+
+      const img = document.getElementById("docImg");
+      img.src = r.image;
+      img.classList.remove("zoomed");
+      document.getElementById("zoomBtn").textContent = "ZOOM 1.8×";
+      document.getElementById("canvasMeta").textContent =
+        `${r.doc_id} · ${LONG_TIER[r.tier] || r.tier} · ${r.layout}${r.source_corrupted ? " · CORRUPTED SOURCE" : ""}`;
+
+      const stampCls = r.verdict === "VERIFIED" ? "stamp-ok" : (r.verdict === "AUTO-REPAIRED" ? "stamp-fix" : "stamp-hold");
+      const exp = Number(r.exposure_blocked_inr || 0);
+      const b0Total = r.b0_invoice ? r.b0_invoice.grand_total : null;
+      const gtTotal = r.ground_truth ? r.ground_truth.grand_total : null;
+      const b0Wrong = r.source_corrupted || (b0Total !== null && !normEq(b0Total, gtTotal));
+      const fTotal = r.final_invoice ? r.final_invoice.grand_total : null;
+
+      const diffHtml = (r.repair_steps && r.repair_steps.length)
+        ? r.repair_steps.map((s) => `
+          <div class="diff-box">
+            <div class="diff-hdr">
+              <span>${esc(s.field)} · ${esc(s.region)}</span>
+              <span style="color:${s.accepted ? "var(--ok)" : "var(--hold)"}">${s.accepted ? "ACCEPTED" : "REJECTED"}</span>
+            </div>
+            <div class="diff-line diff-del">- ${esc(s.pass1_value)}</div>
+            <div class="diff-line diff-add">+ ${esc(s.pass2_value)}</div>
+            <div class="diff-note">${esc(s.reason)}</div>
+          </div>`).join("")
+        : `<div class="diff-empty">${r.regions_queried.length ? "Queried: " + esc(r.regions_queried.join(", ")) + " — no field edits accepted." : "Pass-1 fast path — no regional re-read triggered."}</div>`;
+
+      const fieldRows = FIELDS.map(([k, lbl]) => {
+        const val = r.final_invoice ? r.final_invoice[k] : null;
+        const gt = r.ground_truth ? r.ground_truth[k] : null;
+        const dec = (r.field_decisions || {})[k] || "REVIEW";
+        const gCls = dec === "ACCEPT" ? "g-accept" : (dec === "ABSTAIN" ? "g-abstain" : "g-review");
+        const mismatch = !normEq(val, gt);
+        return `<tr>
+          <td>${esc(lbl)}</td>
+          <td class="mono${showTruth && mismatch ? " mismatch" : ""}">${esc(val)}</td>
+          <td class="truth-col">${esc(gt)}</td>
+          <td class="gate ${gCls}">${esc(dec)}</td>
+        </tr>`;
+      }).join("");
+
+      const invs = r.final_invariants || [];
+      const invHtml = invs.map((c) => `
+        <div class="inv-line">
+          <span class="st ${c.passed ? "pass" : "fail"}">${c.passed ? "PASS" : "FAIL"}</span>
+          <div><span class="nm">${esc(c.name)}</span><span class="msg">${esc(c.message || "")}</span></div>
+        </div>`).join("");
+
+      const ledger = document.getElementById("ledgerPane");
+      ledger.innerHTML = `
+        <div class="stamp-row">
+          <div class="stamps">
+            <span class="rubber-stamp ${stampCls}">${esc(r.verdict)}</span>
+            ${r.possible_source_error ? '<span class="sub-stamp">POSSIBLE SOURCE ERROR</span>' : ""}
+          </div>
+          <div class="exposure">
+            <div class="lbl">₹ Exposure Blocked</div>
+            <div class="num${exp > 0 ? "" : " zero"}">${fmtInr(exp)}</div>
+          </div>
+        </div>
+
+        <div class="compare-strip">
+          <div class="cmp-cell">
+            <div class="cmp-lbl">B0 Naive Patram 1.5</div>
+            <div class="cmp-val${b0Wrong ? " strike" : ""}">${fmtInr(b0Total)}</div>
+            <div class="cmp-sub">${b0Wrong ? (r.source_corrupted ? "corrupt doc passed" : "silent mismatch vs truth") : "matched ground truth"}</div>
+          </div>
+          <div class="cmp-cell">
+            <div class="cmp-lbl">B3 Pramaan Output</div>
+            <div class="cmp-val">${r.verdict === "QUARANTINED" ? "WITHHELD" : fmtInr(fTotal)}</div>
+            <div class="cmp-sub">total_supported: ${r.total_supported ? "true" : "false"} · q: ${r.quarantined_fields.length}</div>
+          </div>
+        </div>
+
+        <div class="sec-head"><span>Pass-2 Repair Diff</span><span>${r.repair_steps ? r.repair_steps.length : 0} step(s)</span></div>
+        ${diffHtml}
+
+        <div class="sec-head">
+          <span>Field Evidence Ledger</span>
+          <button class="sec-action" id="truthToggle" type="button">${showTruth ? "Hide ground truth" : "Show ground truth"}</button>
+        </div>
+        <table class="ledger-tbl${showTruth ? " show-truth" : ""}">
+          <thead><tr><th>Field</th><th>Pramaan</th><th class="truth-col">Truth</th><th class="gate">Gate</th></tr></thead>
+          <tbody>${fieldRows}</tbody>
+        </table>
+
+        <div class="sec-head"><span>Deterministic Invariants</span><span>${invs.filter(c => c.passed).length}/${invs.length} pass</span></div>
+        <div class="inv-log">${invHtml}</div>
+      `;
+
+      document.getElementById("truthToggle").addEventListener("click", () => {
+        showTruth = !showTruth;
+        selectDoc(activeDocId);
+      });
+    }
+
+    function renderBenchmarks() {
+      const bm = BUNDLE.benchmarks;
+      const cordAcc = bm.cord20.filter((r) => r.accepted);
+      const cordOk = cordAcc.filter((r) => r.correct);
+      const masterRows = [
+        { key: "holdout36", label: "Holdout 36 · Unseen seed 230127 (3 layouts, Kaggle v4)", b0: bm.holdout36.ablations.B0_naive_patram, b3: bm.holdout36.ablations.B3_pramaan_full },
+        { key: "dev48", label: "Dev 48 · Seed 42 (3 layouts, replay verified)", b0: bm.dev48.ablations.B0_naive_patram, b3: bm.dev48.ablations.B3_pramaan_full },
+        { key: "layout24", label: "Layout Transfer 24 · Unseen buyer_first (Kaggle v5)", b0: bm.layout24.ablations.B0_naive_patram, b3: bm.layout24.ablations.B3_pramaan_full }
+      ];
+
+      document.getElementById("masterSuiteTable").innerHTML = `
+        <thead>
           <tr>
-            <td>${esc(TIER_LABELS[t] || t)}</td>
-            <td class="num">${s.total}</td>
-            <td class="num">${s.b0_err}</td>
-            <td class="num"><strong>${s.b3_err}</strong></td>
-            <td class="num">${s.verified}</td>
-            <td class="num">${s.auto_repaired}</td>
-            <td class="num">${s.quarantined}</td>
-          </tr>`).join("")}
-      </tbody>
-    </table>`;
-}
+            <th>Evaluation Suite</th>
+            <th class="num">B0 Err%</th>
+            <th class="num">B3 Err%</th>
+            <th class="num">Accepted (Cov)</th>
+            <th class="num">Precision</th>
+            <th class="num">Smudge / Corrupt</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${masterRows.map((m) => `
+            <tr class="pickable${activeRun === m.key ? " active-row" : ""}" data-run="${m.key}">
+              <td>${esc(m.label)}</td>
+              <td class="num">${m.b0.critical_silent_error_rate_pct.toFixed(1)}%</td>
+              <td class="num" style="color:${m.b3.critical_silent_errors === 0 ? "var(--ok)" : "var(--hold)"};font-weight:800;">${m.b3.critical_silent_error_rate_pct.toFixed(1)}%${m.key === "layout24" ? "*" : ""}</td>
+              <td class="num">${m.b3.trusted_docs}/${m.b3.total_docs} (${m.b3.coverage_pct.toFixed(1)}%)</td>
+              <td class="num">${m.b3.selective_precision_pct.toFixed(1)}%</td>
+              <td class="num">${m.b3.smudge_quarantine_recall_pct.toFixed(0)}% / ${m.b3.corrupted_source_detection_pct.toFixed(0)}%</td>
+            </tr>`).join("")}
+          <tr class="pickable${activeRun === "cord20" ? " active-row" : ""}" data-run="cord20">
+            <td>Real CORD-v2 · 20 unseen camera receipts (totals only, v4)</td>
+            <td class="num">—</td>
+            <td class="num" style="color:var(--ok);font-weight:800;">${((cordAcc.length - cordOk.length) * 100 / 20).toFixed(1)}%</td>
+            <td class="num">${cordAcc.length}/20 (${(cordAcc.length * 100 / 20).toFixed(1)}%)</td>
+            <td class="num">${cordAcc.length ? (cordOk.length * 100 / cordAcc.length).toFixed(1) : 0}%</td>
+            <td class="num">generic_receipt</td>
+          </tr>
+        </tbody>
+      `;
 
-function renderRecord(docId) {
-  const r = BUNDLE.records.find(x => x.doc_id === docId) || BUNDLE.records[0];
-  document.getElementById("docSelect").value = r.doc_id;
-  document.querySelectorAll(".preset").forEach(b => b.classList.toggle("active", b.dataset.id === r.doc_id));
+      document.querySelectorAll("#masterSuiteTable tr.pickable").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          activeRun = tr.dataset.run;
+          renderBenchmarks();
+        });
+      });
+      document.querySelectorAll(".run-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.run === activeRun);
+      });
 
-  const img = document.getElementById("docImg");
-  img.src = r.image;
-  img.classList.remove("zoomed");
-  document.getElementById("imgMeta").textContent = `${r.doc_id} · ${TIER_LABELS[r.tier] || r.tier} · layout: ${r.layout}${r.source_corrupted ? " · CORRUPTED SOURCE" : ""}`;
+      const host = document.getElementById("runDetail");
+      if (activeRun === "cord20") {
+        host.innerHTML = `
+          <table class="swiss">
+            <thead><tr><th>Receipt ID</th><th class="num">Label Total</th><th class="num">Patram Prediction</th><th class="num">Gate</th><th class="num">Match</th></tr></thead>
+            <tbody>
+              ${bm.cord20.map((r) => `
+                <tr class="${r.accepted ? "hi" : ""}">
+                  <td style="font-family:var(--mono)">receipt-${esc(r.index)}</td>
+                  <td class="num">${esc(r.expected)}</td>
+                  <td class="num">${esc(r.prediction)}</td>
+                  <td class="num" style="color:${r.accepted ? "var(--ok)" : "var(--warn)"};font-weight:700">${r.accepted ? "ACCEPT" : "REVIEW"}</td>
+                  <td class="num" style="color:${r.correct ? "var(--ok)" : "var(--hold)"}">${r.correct ? "EXACT" : "DIFF"}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>`;
+        return;
+      }
 
-  const b0Total = r.b0_invoice ? r.b0_invoice.grand_total : null;
-  const fTotal = r.final_invoice ? r.final_invoice.grand_total : null;
-  const expBlocked = Number(r.exposure_blocked_inr || 0);
+      const d = bm[activeRun];
+      const ab = d.ablations;
+      const tiers = d.per_tier_b3 || {};
+      const fields = d.field_answers || null;
 
-  const stepsHtml = r.repair_steps && r.repair_steps.length
-    ? r.repair_steps.map(s => `
-      <div class="step-item ${s.accepted ? "" : "rejected"}">
-        <strong>${esc(s.field)}</strong> (<code class="mono">${esc(s.region)}</code>):
-        <code class="mono">${esc(s.pass1_value)}</code> → <code class="mono">${esc(s.pass2_value)}</code>
-        — <strong>${s.accepted ? "ACCEPTED" : "REJECTED"}</strong><br>
-        <span style="color:var(--muted)">${esc(s.reason)}</span>
-      </div>`).join("")
-    : `<div style="font-size:12.8px;color:var(--muted)">No Pass-2 field edits required (${r.regions_queried.length ? "queried: " + esc(r.regions_queried.join(", ")) : "Pass-1 fast path"}).</div>`;
+      host.innerHTML = `
+        <table class="swiss">
+          <thead>
+            <tr>
+              <th>Ablation Step</th>
+              <th class="num">Crit. Err%</th>
+              <th class="num">Strict Err%</th>
+              <th class="num">Precision</th>
+              <th class="num">Coverage</th>
+              <th class="num">Smudge Rec</th>
+              <th class="num">Corrupt Det</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${AB_LABELS.filter(([k]) => ab[k]).map(([k, lbl]) => {
+              const m = ab[k];
+              return `<tr class="${k === "B3_pramaan_full" ? "hi" : ""}">
+                <td>${esc(lbl)}</td>
+                <td class="num">${m.critical_silent_error_rate_pct.toFixed(1)}%</td>
+                <td class="num">${m.strict_all_field_silent_error_rate_pct.toFixed(1)}%</td>
+                <td class="num">${m.selective_precision_pct.toFixed(1)}%</td>
+                <td class="num">${m.trusted_docs}/${m.total_docs} (${m.coverage_pct.toFixed(1)}%)</td>
+                <td class="num">${m.smudge_quarantine_recall_pct.toFixed(0)}%</td>
+                <td class="num">${m.corrupted_source_detection_pct.toFixed(0)}%</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
 
-  const fieldRows = Object.keys(FIELD_LABELS).map(k => {
-    const val = r.final_invoice ? r.final_invoice[k] : "—";
-    const dec = (r.field_decisions || {})[k] || "REVIEW";
-    const gt = r.ground_truth ? r.ground_truth[k] : "—";
-    return `<tr>
-      <td>${FIELD_LABELS[k]}</td>
-      <td><code class="mono">${esc(val)}</code></td>
-      <td>${decisionBadge(dec)}</td>
-      <td style="color:var(--muted)"><code class="mono">${esc(gt)}</code></td>
-    </tr>`;
-  }).join("");
+        <div class="two-grid">
+          <div>
+            <div class="sec-head" style="margin-top:4px"><span>Per-Tier B3 Outcomes</span></div>
+            <table class="swiss" style="margin-bottom:0">
+              <thead><tr><th>Tier</th><th class="num">N</th><th class="num">B0 Err</th><th class="num">B3 Err</th><th class="num">Ver</th><th class="num">Fix</th><th class="num">Hold</th></tr></thead>
+              <tbody>
+                ${Object.entries(tiers).map(([t, s]) => `
+                  <tr>
+                    <td>${esc(LONG_TIER[t] || t)}</td>
+                    <td class="num">${s.total}</td>
+                    <td class="num">${s.b0_err}</td>
+                    <td class="num" style="font-weight:800;color:${s.b3_err === 0 ? "var(--ok)" : "var(--hold)"}">${s.b3_err}</td>
+                    <td class="num">${s.verified}</td>
+                    <td class="num">${s.auto_repaired}</td>
+                    <td class="num">${s.quarantined}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sec-head" style="margin-top:4px"><span>Field Accepted Accuracy</span></div>
+            ${fields ? `
+              <table class="swiss" style="margin-bottom:0">
+                <thead><tr><th>Field</th><th class="num">Accepted</th><th class="num">Exact%</th></tr></thead>
+                <tbody>
+                  ${FIELDS.filter(([k]) => fields[k]).map(([k, lbl]) => {
+                    const f = fields[k];
+                    const pct = f.accepted_accuracy === null ? "—" : (f.accepted_accuracy * 100).toFixed(1) + "%";
+                    return `<tr>
+                      <td>${esc(lbl)}</td>
+                      <td class="num">${f.accepted}/${f.n}</td>
+                      <td class="num" style="font-weight:700;color:${f.accepted_accuracy === 1 ? "var(--ok)" : "var(--ink)"}">${pct}</td>
+                    </tr>`;
+                  }).join("")}
+                </tbody>
+              </table>`
+            : `<p style="font:500 11.5px/1.5 var(--mono);color:var(--muted);">Per-field breakdown is recorded on Holdout 36 and Layout Transfer 24.</p>`}
+          </div>
+        </div>
+      `;
+    }
 
-  const invRows = (r.final_invariants || []).map(c => `
-    <tr>
-      <td><span class="${c.passed ? "inv-pass" : "inv-fail"}">${c.passed ? "PASS" : "FAIL"}</span></td>
-      <td><code class="mono">${esc(c.name)}</code></td>
-      <td>${esc(c.message || "")}</td>
-    </tr>`).join("");
+    document.getElementById("navInspector").addEventListener("click", () => setView("inspector"));
+    document.getElementById("navBenchmarks").addEventListener("click", () => setView("benchmarks"));
+    document.querySelectorAll(".run-tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        activeRun = t.dataset.run;
+        renderBenchmarks();
+      });
+    });
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeFilter = b.dataset.filter;
+        renderFilterCounts();
+        const rows = filteredRecords();
+        if (rows.length && !rows.some((r) => r.doc_id === activeDocId)) activeDocId = rows[0].doc_id;
+        selectDoc(activeDocId);
+      });
+    });
 
-  document.getElementById("docDetail").innerHTML = `
-    <div class="verdict-card">
-      <div>
-        <div>${verdictBadge(r.verdict, r.possible_source_error)}</div>
-        <div class="verdict-meta">Quarantined fields: <strong>${r.quarantined_fields.length ? esc(r.quarantined_fields.join(", ")) : "none"}</strong> · Total supported: <strong>${r.total_supported ? "Yes" : "No"}</strong></div>
-      </div>
-      <div class="exposure-box">
-        <div class="lbl">₹ Exposure Blocked</div>
-        <div class="amt ${expBlocked > 0 ? "" : "zero"}">${fmtInr(expBlocked)}</div>
-      </div>
-    </div>
+    function toggleZoom() {
+      const img = document.getElementById("docImg");
+      const z = img.classList.toggle("zoomed");
+      document.getElementById("zoomBtn").textContent = z ? "ZOOM 1×" : "ZOOM 1.8×";
+    }
+    document.getElementById("zoomBtn").addEventListener("click", toggleZoom);
+    document.getElementById("docImg").addEventListener("click", toggleZoom);
 
-    <div class="compare-grid">
-      <div class="cmp">
-        <div class="title">B0 · Naive Patram 1.5 Grand Total</div>
-        <div class="val">${fmtInr(b0Total)}</div>
-      </div>
-      <div class="cmp">
-        <div class="title">B3 · Pramaan Final Grand Total</div>
-        <div class="val">${r.verdict === "QUARANTINED" ? "BLOCKED (" + fmtInr(fTotal) + ")" : fmtInr(fTotal)}</div>
-      </div>
-    </div>
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("inspectorView").classList.contains("hidden")) return;
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const rows = filteredRecords();
+      if (!rows.length) return;
+      e.preventDefault();
+      const idx = rows.findIndex((r) => r.doc_id === activeDocId);
+      const next = e.key === "ArrowDown" ? Math.min(rows.length - 1, idx + 1) : Math.max(0, idx - 1);
+      selectDoc(rows[next].doc_id);
+      const activeEl = document.querySelector(".reg-row.active");
+      if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+    });
 
-    <h3>Pass-2 Repair &amp; Evidence Trace</h3>
-    ${stepsHtml}
-
-    <h3>Per-Field Evidence Decisions</h3>
-    <table>
-      <thead><tr><th>Field</th><th>Pramaan Value</th><th>Decision</th><th>Ground Truth</th></tr></thead>
-      <tbody>${fieldRows}</tbody>
-    </table>
-
-    <details class="drawer">
-      <summary>Deterministic Invariant Checklist (${(r.final_invariants || []).length} checks)</summary>
-      <table style="margin-top:8px;">
-        <thead><tr><th>State</th><th>Check</th><th>Detail</th></tr></thead>
-        <tbody>${invRows}</tbody>
-      </table>
-    </details>`;
-}
-
-fetch("data/demo_bundle.json")
-  .then(r => r.json())
-  .then(data => {
-    BUNDLE = data;
-    const sel = document.getElementById("docSelect");
-    sel.innerHTML = data.records.map(r =>
-      `<option value="${esc(r.doc_id)}">${esc(r.doc_id)} — ${esc(r.verdict)} (${esc(r.tier)})</option>`
-    ).join("");
-    sel.addEventListener("change", () => renderRecord(sel.value));
-    document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => renderRecord(b.dataset.id)));
-    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
-      renderBenchmark(t.dataset.bench);
-    }));
-    document.getElementById("docImg").addEventListener("click", e => e.target.classList.toggle("zoomed"));
-    renderBenchmark("holdout36");
-    renderRecord("INV-002");
-  });
-</script>
+    fetch("data/demo_bundle.json")
+      .then((r) => r.json())
+      .then((data) => {
+        BUNDLE = data;
+        renderFilterCounts();
+        const params = new URLSearchParams(window.location.search);
+        const startDoc = params.get("doc") || "INV-002";
+        selectDoc(startDoc);
+        if (params.get("view") === "benchmarks") setView("benchmarks");
+      });
+  </script>
 </body>
 </html>
