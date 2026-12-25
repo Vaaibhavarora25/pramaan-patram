@@ -72,7 +72,7 @@ def find_chrome_executable() -> str | None:
 
 
 def _svg_architecture() -> str:
-    return """<svg viewBox="0 0 708 108" width="100%" role="img" aria-label="Pramaan verification architecture">
+    return """<svg viewBox="0 0 708 118" width="100%" role="img" aria-label="Pramaan verification architecture">
   <defs>
     <marker id="arr" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
       <polygon points="0 0, 6.5 3.25, 0 6.5" fill="#4f483d"/>
@@ -81,44 +81,45 @@ def _svg_architecture() -> str:
       <polygon points="0 0, 6.5 3.25, 0 6.5" fill="#9f3526"/>
     </marker>
   </defs>
-  <rect x="4" y="16" width="108" height="58" rx="6" fill="#f7f3ea" stroke="#183539" stroke-width="1.25"/>
-  <text x="58" y="36" text-anchor="middle" font-size="9.2" font-weight="700" fill="#183539">Pass 1 · OCR 3.0</text>
-  <text x="58" y="49" text-anchor="middle" font-size="7.9" fill="#4f483d">bharatgenai/</text>
-  <text x="58" y="60" text-anchor="middle" font-size="7.9" fill="#4f483d">Patram1.5-7B</text>
+  <rect x="4" y="14" width="112" height="58" rx="4" fill="#f7f3ea" stroke="#183539" stroke-width="1.2"/>
+  <text x="60" y="34" text-anchor="middle" font-size="9.0" font-weight="700" fill="#183539">Pass 1 · OCR 3.0</text>
+  <text x="60" y="47" text-anchor="middle" font-size="7.8" fill="#4f483d">bharatgenai/</text>
+  <text x="60" y="58" text-anchor="middle" font-size="7.8" fill="#4f483d">Patram1.5-7B</text>
 
-  <line x1="112" y1="45" x2="134" y2="45" stroke="#4f483d" stroke-width="1.25" marker-end="url(#arr)"/>
+  <line x1="116" y1="43" x2="142" y2="43" stroke="#4f483d" stroke-width="1.2" marker-end="url(#arr)"/>
 
-  <rect x="136" y="16" width="128" height="58" rx="6" fill="#f7f3ea" stroke="#183539" stroke-width="1.25"/>
-  <text x="200" y="35" text-anchor="middle" font-size="9.1" font-weight="700" fill="#183539">Invariant Verifier</text>
-  <text x="200" y="48" text-anchor="middle" font-size="7.7" fill="#4f483d">Mod-36 GSTIN · State↔Tax</text>
-  <text x="200" y="59" text-anchor="middle" font-size="7.7" fill="#4f483d">Line / GST / Round-off Math</text>
+  <rect x="144" y="14" width="136" height="58" rx="4" fill="#f7f3ea" stroke="#183539" stroke-width="1.2"/>
+  <text x="212" y="33" text-anchor="middle" font-size="9.0" font-weight="700" fill="#183539">Invariant Verifier</text>
+  <text x="212" y="46" text-anchor="middle" font-size="7.6" fill="#4f483d">Mod-36 GSTIN · State↔Tax</text>
+  <text x="212" y="57" text-anchor="middle" font-size="7.6" fill="#4f483d">Line / GST / Round-off Math</text>
 
-  <line x1="264" y1="45" x2="286" y2="45" stroke="#4f483d" stroke-width="1.25" marker-end="url(#arr)"/>
+  <!-- Pass-2 Zoom Loop from Invariant Verifier back to Invariant Verifier -->
+  <path d="M 238 72 L 238 92 L 252 92" fill="none" stroke="#9f3526" stroke-width="1.15" marker-end="url(#arrWarn)"/>
+  <rect x="254" y="79" width="122" height="27" rx="3" fill="#fdf5ee" stroke="#9f3526" stroke-width="1.1"/>
+  <text x="315" y="91" text-anchor="middle" font-size="7.7" font-weight="700" fill="#7c2d12">Pass 2 Zoom (2.0–2.5×)</text>
+  <text x="315" y="101" text-anchor="middle" font-size="6.9" fill="#5c564a">header / table / totals bands</text>
+  <path d="M 254 100 L 182 100 L 182 74" fill="none" stroke="#4f483d" stroke-width="1.15" marker-end="url(#arr)"/>
+  <text x="212" y="112" text-anchor="middle" font-size="6.9" fill="#9f3526">Fail / UNCLEAR → re-check zoomed fields (no oracle boxes)</text>
 
-  <rect x="288" y="16" width="122" height="58" rx="6" fill="#eef4f2" stroke="#176049" stroke-width="1.25"/>
-  <text x="349" y="35" text-anchor="middle" font-size="9.0" font-weight="700" fill="#144537">Evidence Gate</text>
-  <text x="349" y="48" text-anchor="middle" font-size="7.6" fill="#37574c">Dual-read party &amp; total</text>
-  <text x="349" y="59" text-anchor="middle" font-size="7.6" fill="#37574c">Masked / placeholder filter</text>
+  <line x1="280" y1="43" x2="322" y2="43" stroke="#176049" stroke-width="1.2" marker-end="url(#arr)"/>
+  <text x="301" y="37" text-anchor="middle" font-size="6.6" fill="#14532d">check</text>
 
-  <path d="M 200 74 L 200 94 L 349 94 L 349 76" fill="none" stroke="#9f3526" stroke-width="1.2" marker-end="url(#arrWarn)"/>
-  <text x="275" y="104" text-anchor="middle" font-size="7.3" font-weight="600" fill="#9f3526">Fail / UNCLEAR → manifest-free 2–2.5× band crop</text>
+  <rect x="324" y="14" width="144" height="58" rx="4" fill="#eef4f2" stroke="#176049" stroke-width="1.2"/>
+  <text x="396" y="33" text-anchor="middle" font-size="9.0" font-weight="700" fill="#144537">Dual-Read Evidence Gate</text>
+  <text x="396" y="46" text-anchor="middle" font-size="7.5" fill="#37574c">2nd full-page prompt cross-check</text>
+  <text x="396" y="57" text-anchor="middle" font-size="7.5" fill="#37574c">Swaps · XXXX/0000 placeholder block</text>
 
-  <rect x="424" y="48" width="90" height="30" rx="5" fill="#fdf5ee" stroke="#9f3526" stroke-width="1.1"/>
-  <text x="469" y="61" text-anchor="middle" font-size="8.0" font-weight="700" fill="#7c2d12">Pass 2 Zoom</text>
-  <text x="469" y="71" text-anchor="middle" font-size="7.0" fill="#5c564a">header/table/totals</text>
+  <line x1="468" y1="43" x2="508" y2="43" stroke="#176049" stroke-width="1.2" marker-end="url(#arr)"/>
+  <text x="488" y="37" text-anchor="middle" font-size="6.6" fill="#14532d">gate</text>
 
-  <line x1="410" y1="31" x2="526" y2="31" stroke="#176049" stroke-width="1.2" marker-end="url(#arr)"/>
-  <line x1="410" y1="63" x2="422" y2="63" stroke="#9f3526" stroke-width="1.1" marker-end="url(#arrWarn)"/>
-  <line x1="514" y1="63" x2="526" y2="63" stroke="#4f483d" stroke-width="1.1" marker-end="url(#arr)"/>
-
-  <rect x="528" y="9" width="176" height="86" rx="6" fill="#f1f6f3" stroke="#176049" stroke-width="1.25"/>
-  <text x="616" y="25" text-anchor="middle" font-size="9.0" font-weight="700" fill="#143c2c">Tri-State Audit Gate</text>
-  <rect x="539" y="31" width="154" height="16" rx="3" fill="#d8efe3"/>
-  <text x="616" y="42" text-anchor="middle" font-size="7.6" font-weight="700" fill="#14532d">VERIFIED · Emit Ledger + Proof</text>
-  <rect x="539" y="51" width="154" height="16" rx="3" fill="#e0ecfa"/>
-  <text x="616" y="62" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e3a8a">AUTO-REPAIRED · Logged Diff</text>
-  <rect x="539" y="71" width="154" height="16" rx="3" fill="#f9dedb"/>
-  <text x="616" y="82" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7f1d1d">QUARANTINED · Human Review</text>
+  <rect x="510" y="9" width="194" height="86" rx="4" fill="#f1f6f3" stroke="#176049" stroke-width="1.2"/>
+  <text x="607" y="25" text-anchor="middle" font-size="9.0" font-weight="700" fill="#143c2c">Tri-State Audit Gate</text>
+  <rect x="521" y="31" width="172" height="16" rx="2" fill="#d8efe3"/>
+  <text x="607" y="42" text-anchor="middle" font-size="7.6" font-weight="700" fill="#14532d">VERIFIED · Emit Ledger + Proof</text>
+  <rect x="521" y="51" width="172" height="16" rx="2" fill="#e0ecfa"/>
+  <text x="607" y="62" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e3a8a">AUTO-REPAIRED · Logged Diff</text>
+  <rect x="521" y="71" width="172" height="16" rx="2" fill="#f9dedb"/>
+  <text x="607" y="82" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7f1d1d">QUARANTINED · Human Review</text>
 </svg>"""
 
 
@@ -202,7 +203,7 @@ def render_html(
     dev_b0, dev_b3 = dev_ab.get("B0_naive_patram", {}), dev_ab.get("B3_pramaan_full", {})
 
     primary = holdout if holdout else dev_metrics
-    primary_label = "Holdout 36 Unseen Seed (Kaggle v4)" if holdout else "Dev 48 Synthetic"
+    primary_label = "Unseen Seed, Kaggle v4" if holdout else "Dev 48 Synthetic"
     p_ab = primary.get("ablations", {})
     p_b0, p_b3 = p_ab.get("B0_naive_patram", {}), p_ab.get("B3_pramaan_full", {})
     p_tier = primary.get("per_tier_b3", {})
@@ -311,7 +312,7 @@ def render_html(
 <meta charset="utf-8"/>
 <title>Pramaan — Technical Report (Patram Innovision Track 3)</title>
 <style>
-  @page {{ size: A4; margin: 8.5mm 10.5mm 8.5mm 10.5mm; }}
+  @page {{ size: A4; margin: 7.5mm 10.5mm 7.5mm 10.5mm; }}
   * {{ box-sizing: border-box; }}
   body {{
     font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
@@ -339,8 +340,8 @@ def render_html(
     border-bottom: 1px solid #d5cebf; padding-bottom: 1.5px; margin: 8px 0 4px 0;
   }}
   p {{ margin: 0 0 4px 0; }}
-  .kpi-row {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 8px 0 9px 0; }}
-  .kpi {{ background: #f4efe3; border: 1px solid #d8d1c2; border-radius: 6px; padding: 6.5px 8.5px; }}
+  .kpi-row {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 6px 0 7px 0; }}
+  .kpi {{ background: #f4efe3; border: 1px solid #d8d1c2; border-radius: 6px; padding: 5.5px 8px; }}
   .kpi .label {{ font-size: 6.5pt; text-transform: uppercase; letter-spacing: 0.45px; color: #645c4f; font-weight: 700; }}
   .kpi .value {{ font-size: 14pt; font-weight: 800; color: #183539; line-height: 1.18; margin-top: 1px; font-variant-numeric: tabular-nums; }}
   .kpi .value.good {{ color: #176049; }}
@@ -390,8 +391,8 @@ def render_html(
   </header>
 
   <p>
-    <strong>Problem:</strong> Document VLMs turn smudges, skew, and OCR misreads into <em>silent numerical errors</em> — invoices that look confident enough to post wrong GSTINs or rupee totals straight into accounting ledgers.
-    <strong>Pramaan</strong> wraps <code>bharatgenai/Patram1.5-7B</code> with deterministic Indian GST and arithmetic invariants, a dual-read <code>evidence.py</code> consistency gate, and manifest-free Pass-2 regional zoom crops. Any field that cannot be verified is <code>QUARANTINED</code> with crop evidence instead of emitted silently.
+    <strong>Problem:</strong> Document VLMs turn smudges, skew, and OCR misreads into <em>silent wrong numbers</em>: invoices that look clean enough to post incorrect GSTINs or rupee totals straight into accounting ledgers.
+    <strong>Pramaan</strong> wraps <code>bharatgenai/Patram1.5-7B</code> with deterministic Indian GST and arithmetic checks, manifest-free Pass-2 zoom crops, and a dual-read <code>evidence.py</code> gate. Anything it cannot verify is <code>QUARANTINED</code> with crop evidence instead of emitted silently.
   </p>
 
   <div class="kpi-row">
@@ -418,15 +419,15 @@ def render_html(
   </div>
 
   <h2>1. Architecture (Zero External OCR · Manifest-Free Inference)</h2>
-  <div class="card">{_svg_architecture()}</div>
+  <div class="card" style="padding:4px 7px;margin-bottom:5px;">{_svg_architecture().replace('width="100%"', 'width="100%" style="max-height:98px;display:block;margin:0 auto;"')}</div>
   <ul>
     <li><strong>Deterministic Verifier (<code>verifier.py</code>):</strong> For <code>indian_gst</code>, enforces Mod-36 GSTIN checksums, state-code ↔ INTRA/INTER tax consistency, HSN syntax, line math (<code>qty × rate == amount</code>), discount, round-off, and grand-total balance. Automatically switches to <code>generic_receipt</code> for non-GST camera receipts (<code>CORD-v2</code>).</li>
     <li><strong>Dual-Read Evidence Gate (<code>evidence.py</code>):</strong> Cross-checks party GSTINs and amounts against an independent full-page prompt read, blocks duplicate vendor/buyer GSTIN swaps, rejects masked/all-zero placeholders (<code>XXXX</code>, <code>0000</code>), and exposes per-field decisions (<code>ACCEPT</code> / <code>REVIEW</code> / <code>ABSTAIN</code>) separately from document approval.</li>
-    <li><strong>Manifest-Free Pass-2 Zoom (<code>regions.py</code>):</strong> Only failing fields trigger 2.0–2.5× autocontrast crops of normalized vertical bands (<code>header</code>, <code>table</code>, <code>totals</code>) — zero oracle bounding-box leakage from ground truth.</li>
-    <li><strong>Zero-PII Safe Data:</strong> Synthetic bilingual GST invoices only (plus public <code>naver-clova-ix/cord-v2</code> test receipts); no real Aadhaar, PAN, bank, or personal records.</li>
+    <li><strong>Manifest-Free Pass-2 Zoom (<code>regions.py</code>):</strong> Only failing fields trigger 2.0–2.5× autocontrast crops of normalized vertical bands (<code>header</code>, <code>table</code>, <code>totals</code>, <code>totals_tight</code>), with zero ground-truth bounding boxes.</li>
+    <li><strong>Zero-PII Data:</strong> Synthetic bilingual GST invoices and public <code>naver-clova-ix/cord-v2</code> test receipts only. No real Aadhaar, PAN, bank, or personal records appear anywhere.</li>
   </ul>
 
-  <h2>2. Multi-Benchmark Results — Authentic <code>bharatgenai/Patram1.5-7B</code> (Kaggle 2×T4)</h2>
+  <h2>2. Multi-Benchmark Results on Real <code>bharatgenai/Patram1.5-7B</code> (Kaggle 2×T4)</h2>
   <table>
     <thead>
       <tr>
@@ -440,9 +441,9 @@ def render_html(
     </thead>
     <tbody>{suite_html}</tbody>
   </table>
-  <p class="footnote">*On the unseen <code>buyer_first</code> layout (Kaggle v5, 24 docs), 0/16 degraded/adversarial invoices escaped; the 2 document-level escapes occurred on <code>clean</code> (<code>INV-004</code>, <code>vendor_gstin</code>) and <code>skewed</code> (<code>INV-006</code>, <code>buyer_gstin</code>). Every benchmark above used real <code>Patram1.5-7B</code> inference — zero CI fixture numbers.</p>
+  <p class="footnote">*On the unseen <code>buyer_first</code> layout (Kaggle v5, 24 docs), 0/16 degraded or adversarial invoices escaped; the 2 document-level escapes occurred on <code>clean</code> (<code>INV-004</code>, <code>vendor_gstin</code>) and <code>skewed</code> (<code>INV-006</code>, <code>buyer_gstin</code>). Every run above used real <code>Patram1.5-7B</code> GPU inference (zero CI fixture numbers).</p>
 
-  <h2>3. Four-Step Ablation on Unseen Holdout ({html.escape(primary_label)})</h2>
+  <h2>3. Four-Step Ablation on Holdout 36 ({html.escape(primary_label)})</h2>
   <div class="card">{_svg_ablation_chart(p_ab, primary_label)}</div>
   <table>
     <thead>
@@ -469,7 +470,7 @@ def render_html(
   <header>
     <div>
       <div class="eyebrow">Pramaan · Per-Tier Evidence, Failure Analysis &amp; Reproducibility</div>
-      <h1 style="font-size:14.5pt;">Where Pramaan Protects — and Where It Still Abstains</h1>
+      <h1 style="font-size:14.5pt;">Where Pramaan Protects, and Where It Still Abstains</h1>
     </div>
     <div class="meta-right">
       {draft_badge}<br/>
@@ -517,26 +518,26 @@ def render_html(
       <h2 style="margin-top:0;">6. Why Dual-Read + Zoom Beats Prompting Alone</h2>
       <ul>
         <li><strong>Prompting alone (B1) barely moves error rate:</strong> on Holdout 36, asking Patram 1.5 to output <code>"UNCLEAR"</code> stayed at <strong>72.2%</strong> critical silent errors (Dev 48: 75.0% → 66.7%).</li>
-        <li><strong>Corrupted-source detection jumps 0% → 100%:</strong> when Pass 1 and zoomed Pass 2 agree on mathematically contradictory printed totals, Pramaan flags <code>POSSIBLE_SOURCE_ERROR</code> instead of looping or guessing.</li>
-        <li><strong>Pass-2 zoom recovers real throughput:</strong> B2 Pass-1 gating drops Holdout coverage to 16.7%; Pass-2 band zoom lifts it to <strong>22.2%</strong> (Dev 48: 6.2% → 14.6%; Buyer-First: 20.8% → 25.0%) while keeping precision intact.</li>
-        <li><strong>Zero false-agreement masked IDs:</strong> <code>plausible_number()</code> blocks agreed placeholders like <code>XXXX</code> or all-zero IDs that tricked single-prompt consistency checks.</li>
+        <li><strong>Corrupted-source detection jumps 0% → 100%:</strong> when Pass 1 and zoomed Pass 2 agree on contradictory printed totals, Pramaan flags <code>POSSIBLE_SOURCE_ERROR</code> instead of looping or guessing.</li>
+        <li><strong>Pass-2 zoom recovers usable throughput:</strong> B2 Pass-1 gating drops Holdout coverage to 16.7%; Pass-2 band zoom lifts it to <strong>22.2%</strong> (Dev 48: 6.2% → 14.6%; Buyer-First: 20.8% → 25.0%) with precision intact.</li>
+        <li><strong>Masked placeholders blocked:</strong> <code>plausible_number()</code> rejects agreed placeholders like <code>XXXX</code> or all-zero IDs that fooled single-prompt checks.</li>
       </ul>
     </div>
     <div class="card">
       <h2 style="margin-top:0;">7. Honest Limitations &amp; Coverage Trade-Off</h2>
       <ul>
-        <li><strong>Aggressive abstention trades throughput for safety:</strong> 28/36 Holdout invoices and 18/20 real <code>CORD-v2</code> receipts were routed to review — ideal for financial posting where a wrong ₹ total costs far more than a review click, not yet high-STP automation.</li>
-        <li><strong>Unseen layout transfer (Kaggle v5):</strong> 2 GSTIN escapes occurred on <code>clean</code> (<code>INV-004</code>) and <code>skewed</code> (<code>INV-006</code>). Notably, <code>INV-004</code> failed document-level <code>vendor_gstin</code> check while remaining unaccepted in <code>field_answers</code> (<code>accepted=9, errors=[]</code>) — proving field-level gating is strictly tighter.</li>
-        <li><strong>Header &amp; vendor strings:</strong> free-text vendor names and non-checksum invoice numbers (<code>52.4%</code> accepted accuracy on unseen <code>buyer_first</code>) cannot be validated by arithmetic alone.</li>
-        <li><strong>Static band assumption:</strong> 90°/180° rotated mobile photos require orientation normalization before vertical band cropping.</li>
+        <li><strong>Strict abstention trades throughput for safety:</strong> 28/36 Holdout invoices and 18/20 real <code>CORD-v2</code> receipts go to review. That suits accounting workflows where a wrong rupee total costs far more than a review click, not blind automation.</li>
+        <li><strong>Unseen layout transfer (Kaggle v5):</strong> 2 GSTIN escapes occurred on <code>clean</code> (<code>INV-004</code>) and <code>skewed</code> (<code>INV-006</code>). On <code>INV-004</code>, field-level gating refused to mark <code>vendor_gstin</code> as <code>ACCEPT</code> (<code>accepted=9, errors=[]</code>), showing field gating is tighter than document approval.</li>
+        <li><strong>Header strings:</strong> free-text vendor names and non-checksum invoice numbers (<code>52.4%</code> accepted accuracy on unseen <code>buyer_first</code>) cannot be verified by math alone.</li>
+        <li><strong>Rotation:</strong> mobile photos rotated 90° or 180° need orientation normalization before vertical band cropping.</li>
       </ul>
     </div>
   </div>
 
   <h2>8. Live Interactive Demo &amp; Operator Workbench</h2>
   <p>
-    Judges can inspect all <strong>36 real <code>Patram1.5-7B</code> Holdout invoices</strong> with zero login at
-    <strong>https://vaaibhavarora25.github.io/pramaan-patram/</strong> — featuring click-to-zoom invoice renders, side-by-side B0 vs. B3 verdicts, Pass-1 → Pass-2 repair traces, invariant checklists, and per-field evidence decisions. The repo also includes the local FastAPI workbench (<code>src/pramaan/app.py</code>) supporting unseen PNG/JPG uploads and re-verified human overrides.
+    Inspect all <strong>36 real <code>Patram1.5-7B</code> Holdout invoices</strong> with zero login at
+    <strong>https://vaaibhavarora25.github.io/pramaan-patram/</strong>. Features include 1-click signature case jumps, a manifest-free Pass-2 crop band overlay (<code>BANDS</code>), click-to-zoom scans, side-by-side B0 vs. B3 verdicts, live client-side <code>OPERATOR FIX</code> re-verification (rejects bad Mod-36 typos live), and downloadable <code>pramaan.audit.v2</code> JSON proofs. The local FastAPI app (<code>src/pramaan/app.py</code>) loads the Dev 48 replay cache automatically for upload testing.
   </p>
 
   <h2>9. One-Command Local Reproduction (Zero GPU Needed for Replay)</h2>
@@ -544,8 +545,10 @@ def render_html(
 python -m pip install -e ".[dev]" &amp;&amp; python -m pytest -q
 python scripts/generate_dataset.py --out data/synthetic --per-tier 8 --seed 42
 python eval/run_eval.py --backend replay --cache results/patram15_dev48_cache.json --out results/eval_report.json
-python scripts/build_report.py --report results/eval_report.json --holdout results/eval_report_holdout36.json \
-  --cord-holdout results/cord_holdout20.json --layout-transfer results/eval_report_layout_transfer24_v5.json</pre>
+python scripts/build_report.py --report results/eval_report.json \
+  --holdout results/eval_report_holdout36.json \
+  --cord-holdout results/cord_holdout20.json \
+  --layout-transfer results/eval_report_layout_transfer24_v5.json</pre>
 
   <div class="callout">
     <strong>Next Iteration Roadmap:</strong> (1) Add 90°/180°/270° orientation classification before cropping; (2) Train a lightweight header-region verifier or second VLM cross-check specifically targeting <code>invoice_no</code> and GSTIN character confusions (<code>O/0</code>, <code>I/1</code>, <code>B/8</code>) to lift trusted coverage from ~22–25% toward 60%+ without sacrificing 0% critical silent errors; (3) Extend invariant packs to purchase orders and multi-page GST e-way bills.

@@ -24,7 +24,11 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "synthetic"
 UPLOAD_DIR = ROOT / "results" / "uploads"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
-REAL_CACHE_PATH = ROOT / "results" / "patram15_real_cache.json"
+REAL_CACHE_PATH = (
+    ROOT / "results" / "patram15_dev48_cache.json"
+    if (ROOT / "results" / "patram15_dev48_cache.json").exists()
+    else ROOT / "results" / "patram15_real_cache.json"
+)
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 

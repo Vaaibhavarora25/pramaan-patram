@@ -349,6 +349,63 @@
       margin-top: 2px;
     }
     .exposure .num.zero { color: var(--ok); }
+    .stamp-ok.stamp-human { color: #1b3c73; background: rgba(27, 60, 115, 0.06); }
+    .ledger-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .mini-btn {
+      font: 700 9.5px/1 var(--mono);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      background: #fff;
+      padding: 5px 8px;
+    }
+    .mini-btn:hover { background: var(--ink); color: #fff; }
+    .mini-btn.secondary { border-color: var(--rule); color: var(--muted); }
+    .mini-btn.secondary:hover { border-color: var(--ink); color: var(--ink); background: #fff; }
+    .mini-btn.primary { background: var(--ink); color: #fff; }
+    .mini-btn.primary:hover { background: #2d302e; }
+    .override-drawer {
+      margin: 10px 0 4px;
+      border: 1px solid var(--ink);
+      background: #f6f2e8;
+      padding: 10px 11px;
+    }
+    .override-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin: 6px 0 9px;
+    }
+    .override-field label {
+      display: block;
+      font: 700 9.5px/1.2 var(--mono);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .override-field input {
+      width: 100%;
+      font: 600 11.5px/1.3 var(--mono);
+      padding: 5px 7px;
+      border: 1px solid var(--rule);
+      background: #fff;
+      color: var(--ink);
+    }
+    .override-field input:focus { outline: none; border-color: var(--ink); }
+    .override-msg {
+      margin-top: 7px;
+      font: 600 11px/1.35 var(--mono);
+      color: var(--hold);
+    }
+    .override-msg.ok { color: var(--ok); }
 
     .compare-strip {
       display: grid;
@@ -667,8 +724,8 @@
 
     <p class="bench-summary">
       Four separate evaluations run on real <code>Patram1.5-7B</code> inference. Synthetic GST invoices and public
-      <code>naver-clova-ix/cord-v2</code> receipts are never mixed into a combined accuracy claim. Select any row below to
-      inspect its full four-step ablation, per-tier outcomes, and field-level precision.
+      <code>naver-clova-ix/cord-v2</code> receipts are never mixed into one combined accuracy score. Click any row
+      below to inspect its four-step ablation, per-tier breakdown, and field-level precision.
     </p>
 
     <table class="swiss" id="masterSuiteTable"></table>
@@ -684,12 +741,12 @@
 
     <div class="disclosure">
       <strong>Honest failure disclosure:</strong> On the unseen <code>buyer_first</code> layout (Kaggle v5, 24 docs), all
-      16 degraded/adversarial invoices were safely caught (<code>0/16</code> escapes), but two document-level GSTIN escapes
+      16 degraded and adversarial invoices were caught (<code>0/16</code> escapes), while two document-level GSTIN escapes
       occurred on <code>clean</code> (<code>INV-004</code>, <code>vendor_gstin</code>) and <code>skewed</code>
       (<code>INV-006</code>, <code>buyer_gstin</code>). On <code>INV-004</code>, field-level gating refused to mark
-      <code>vendor_gstin</code> as <code>ACCEPT</code> (leaving <code>field_answers["vendor_gstin"]</code> at <code>9/9</code>).
-      <code>invoice_no</code> dropped to <code>52.4%</code> accepted accuracy on unseen layouts. Aggressive abstention
-      routes 28/36 Holdout invoices and 18/20 real receipts to review — tuned for accounting safety, not blind STP.
+      <code>vendor_gstin</code> as <code>ACCEPT</code>, leaving <code>field_answers["vendor_gstin"]</code> at <code>9/9</code>.
+      <code>invoice_no</code> fell to <code>52.4%</code> accepted accuracy on unseen layouts. Tight gating routes 28/36
+      Holdout invoices and 18/20 real receipts to review: built for accounting safety rather than blind automation.
     </div>
 
     <div class="footnote-bar">
@@ -755,7 +812,166 @@
     let activeDocId = "INV-002";
     let showTruth = false;
     let showBands = false;
+    let showOverride = false;
+    let overrideDrafts = {};
+    let overrideResults = {};
     let activeRun = "holdout36";
+
+    const GSTIN_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const VALID_STATE_CODES = new Set([
+      "01","02","03","04","05","06","07","08","09","10",
+      "11","12","13","14","15","16","17","18","19","20",
+      "21","22","23","24","26","27","29","30","31","32",
+      "33","34","35","36","37","38"
+    ]);
+    const GSTIN_RE = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
+    const UNCLEAR_TOKENS = new Set(["UNCLEAR", "ABSTAIN", "UNREADABLE", "N/A", "NA", "NONE", "NULL", "?", ""]);
+    const EDITABLE_FIELDS = ["vendor_gstin", "buyer_gstin", "subtotal", "cgst", "sgst", "igst", "grand_total", "supply_type"];
+
+    function computeGstinCheckDigit(first14) {
+      let factor = 2, total = 0;
+      for (let i = 0; i < 14; i++) {
+        const cp = GSTIN_CHARS.indexOf(first14[i]);
+        if (cp < 0) return "";
+        const addend = factor * cp;
+        factor = factor === 2 ? 1 : 2;
+        total += Math.floor(addend / 36) + (addend % 36);
+      }
+      return GSTIN_CHARS[(36 - (total % 36)) % 36];
+    }
+
+    function isUnclear(val) {
+      if (val === null || val === undefined) return true;
+      const s = String(val).trim().toUpperCase();
+      return UNCLEAR_TOKENS.has(s) || s.includes("<ILLEGIBLE");
+    }
+
+    function toNum(val) {
+      if (isUnclear(val) || typeof val === "boolean") return null;
+      const cleaned = String(val).replace(/,|INR|₹|\$/gi, "").trim();
+      if (!cleaned) return null;
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function isValidGstin(val) {
+      if (isUnclear(val)) return [false, "GSTIN is missing or marked UNCLEAR."];
+      const s = String(val).trim().toUpperCase().replace(/\s+/g, "");
+      if (!GSTIN_RE.test(s)) return [false, `GSTIN '${s}' failed 15-character structure regex.`];
+      if (!VALID_STATE_CODES.has(s.slice(0, 2))) return [false, `State code '${s.slice(0, 2)}' is not a valid GST state code.`];
+      const exp = computeGstinCheckDigit(s.slice(0, 14));
+      if (s[14] !== exp) return [false, `Mod-36 check digit mismatch: expected '${exp}', got '${s[14]}'.`];
+      return [true, `Valid GSTIN (state=${s.slice(0, 2)}, check=${exp}).`];
+    }
+
+    function checkClientInvariants(inv) {
+      const results = [];
+      const [vOk, vMsg] = isValidGstin(inv.vendor_gstin);
+      results.push({ name: "vendor_gstin_mod36", passed: vOk, failing_fields: vOk ? [] : ["vendor_gstin"], message: vMsg });
+      const [bOk, bMsg] = isValidGstin(inv.buyer_gstin);
+      results.push({ name: "buyer_gstin_mod36", passed: bOk, failing_fields: bOk ? [] : ["buyer_gstin"], message: bMsg });
+
+      const vNorm = String(inv.vendor_gstin || "").toUpperCase().replace(/\s+/g, "");
+      const bNorm = String(inv.buyer_gstin || "").toUpperCase().replace(/\s+/g, "");
+      if (vOk && bOk && vNorm === bNorm) {
+        results.push({ name: "same_party_review", passed: false, failing_fields: ["vendor_gstin", "buyer_gstin"], message: "Same GSTIN for both parties. Confirm buyer and seller separately." });
+      }
+
+      const supply = String(inv.supply_type || "").toUpperCase().trim().replace(/[-_]STATE$/, "");
+      if (vOk && bOk && (supply === "INTRA" || supply === "INTER")) {
+        const expSup = vNorm.slice(0, 2) === bNorm.slice(0, 2) ? "INTRA" : "INTER";
+        const ok = supply === expSup;
+        results.push({ name: "state_code_supply_type", passed: ok, failing_fields: ok ? [] : ["supply_type", "vendor_gstin", "buyer_gstin"], message: ok ? `State codes match ${supply}-STATE supply.` : `State codes imply ${expSup}-STATE, got ${supply}.` });
+      }
+
+      const items = Array.isArray(inv.line_items) ? inv.line_items : [];
+      let rowSum = 0;
+      const badRows = [];
+      if (!items.length) badRows.push("line_items");
+      items.forEach((it, idx) => {
+        const q = toNum(it.qty), r = toNum(it.rate), a = toNum(it.amount);
+        if (q === null || r === null || a === null || Math.abs(Math.round(q * r * 100) / 100 - a) > 0.02) {
+          badRows.push(`line_item_${idx}_amount`);
+        } else {
+          rowSum = Math.round((rowSum + a) * 100) / 100;
+        }
+      });
+      const lineOk = badRows.length === 0;
+      results.push({ name: "line_item_arithmetic", passed: lineOk, failing_fields: badRows, message: lineOk ? "All line-item rows balance to the paisa." : `Row mismatch in ${badRows.join(", ")}.` });
+
+      const sub = toNum(inv.subtotal);
+      const subOk = sub !== null && lineOk && Math.abs(rowSum - sub) <= 0.02;
+      results.push({ name: "subtotal_sum", passed: subOk, failing_fields: subOk ? [] : ["subtotal"], message: subOk ? `Subtotal ${sub.toFixed(2)} matches line-item sum.` : `Subtotal mismatch (sum=${rowSum.toFixed(2)}, got=${inv.subtotal}).` });
+
+      const disc = toNum(inv.discount) || 0;
+      const rate = toNum(inv.tax_rate_pct);
+      const cgst = toNum(inv.cgst), sgst = toNum(inv.sgst), igst = toNum(inv.igst);
+      let taxOk = false, taxMsg = "One or more tax fields are missing or UNCLEAR.";
+      if (sub !== null && rate !== null && cgst !== null && sgst !== null && igst !== null) {
+        const taxable = Math.max(0, sub - disc);
+        const effSup = supply || (cgst > 0 || sgst > 0 ? "INTRA" : "INTER");
+        if (effSup === "INTRA") {
+          const half = Math.round(taxable * (rate / 200) * 100) / 100;
+          taxOk = Math.abs(cgst - half) <= 0.05 && Math.abs(sgst - half) <= 0.05 && Math.abs(igst) <= 0.02;
+          taxMsg = taxOk ? "Tax components match INTRA slab." : `Expected CGST=${half.toFixed(2)}, SGST=${half.toFixed(2)}, IGST=0.00.`;
+        } else {
+          const expTax = Math.round(taxable * (rate / 100) * 100) / 100;
+          taxOk = Math.abs(cgst) <= 0.02 && Math.abs(sgst) <= 0.02 && Math.abs(igst - expTax) <= 0.05;
+          taxMsg = taxOk ? "Tax components match INTER slab." : `Expected CGST=0.00, SGST=0.00, IGST=${expTax.toFixed(2)}.`;
+        }
+      }
+      results.push({ name: "tax_slab_split", passed: taxOk, failing_fields: taxOk ? [] : ["cgst", "sgst", "igst"], message: taxMsg });
+
+      const gt = toNum(inv.grand_total);
+      const roff = toNum(inv.round_off) || 0;
+      const svc = toNum(inv.service_charge) || 0;
+      let gtOk = false, gtMsg = "Grand total missing or UNCLEAR.";
+      if (sub !== null && cgst !== null && sgst !== null && igst !== null && gt !== null) {
+        const expGt = Math.round((sub - disc + svc + cgst + sgst + igst + roff) * 100) / 100;
+        gtOk = Math.abs(expGt - gt) <= 0.05;
+        gtMsg = gtOk ? `Grand total ${gt.toFixed(2)} balances.` : `Expected ${expGt.toFixed(2)}, got ${gt.toFixed(2)}.`;
+      }
+      results.push({ name: "grand_total_balance", passed: gtOk, failing_fields: gtOk ? [] : ["grand_total"], message: gtMsg });
+      return results;
+    }
+
+    function effectiveRecord(r) {
+      return overrideResults[r.doc_id] || r;
+    }
+
+    function getEditableFields(r) {
+      const q = (r.quarantined_fields || []).filter((f) => EDITABLE_FIELDS.includes(f));
+      if (q.length) return q;
+      return ["vendor_gstin", "buyer_gstin", "grand_total"];
+    }
+
+    function downloadAuditJson(r) {
+      const eff = effectiveRecord(r);
+      const payload = {
+        schema: "pramaan.audit.v2",
+        doc_id: eff.doc_id,
+        tier: eff.tier,
+        layout: eff.layout,
+        verdict: eff.verdict,
+        possible_source_error: !!eff.possible_source_error,
+        exposure_blocked_inr: Number(eff.exposure_blocked_inr || 0),
+        regions_queried: eff.regions_queried || [],
+        repair_steps: eff.repair_steps || [],
+        final_invariants: eff.final_invariants || [],
+        quarantined_fields: eff.quarantined_fields || [],
+        total_supported: !!eff.total_supported,
+        field_decisions: eff.field_decisions || {},
+        final_invoice: eff.final_invoice || null,
+        human_override_applied: !!overrideResults[r.doc_id]
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${eff.doc_id}_audit.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
 
     function renderBands(r) {
       const overlay = document.getElementById("bandOverlay");
@@ -845,27 +1061,54 @@
     }
 
     function selectDoc(docId) {
-      const r = BUNDLE.records.find((x) => x.doc_id === docId) || filteredRecords()[0] || BUNDLE.records[0];
-      if (!r) return;
+      const baseRec = BUNDLE.records.find((x) => x.doc_id === docId) || filteredRecords()[0] || BUNDLE.records[0];
+      if (!baseRec) return;
+      const r = effectiveRecord(baseRec);
       activeDocId = r.doc_id;
       renderRegister();
 
       const img = document.getElementById("docImg");
       const frame = document.getElementById("canvasFrame");
-      img.src = r.image;
+      img.src = baseRec.image;
       frame.classList.remove("zoomed");
       document.getElementById("zoomBtn").textContent = "ZOOM 1.8×";
       document.getElementById("canvasMeta").textContent =
         `${r.doc_id} · ${LONG_TIER[r.tier] || r.tier} · ${r.layout}${r.source_corrupted ? " · CORRUPTED SOURCE" : ""}`;
-      renderBands(r);
+      renderBands(baseRec);
       updateProofJumpState();
 
-      const stampCls = r.verdict === "VERIFIED" ? "stamp-ok" : (r.verdict === "AUTO-REPAIRED" ? "stamp-fix" : "stamp-hold");
+      const isHuman = r.verdict === "HUMAN-VERIFIED";
+      const stampCls = r.verdict === "VERIFIED" ? "stamp-ok" : (r.verdict === "AUTO-REPAIRED" ? "stamp-fix" : (isHuman ? "stamp-ok stamp-human" : "stamp-hold"));
       const exp = Number(r.exposure_blocked_inr || 0);
-      const b0Total = r.b0_invoice ? r.b0_invoice.grand_total : null;
-      const gtTotal = r.ground_truth ? r.ground_truth.grand_total : null;
-      const b0Wrong = r.source_corrupted || (b0Total !== null && !normEq(b0Total, gtTotal));
+      const b0Total = baseRec.b0_invoice ? baseRec.b0_invoice.grand_total : null;
+      const gtTotal = baseRec.ground_truth ? baseRec.ground_truth.grand_total : null;
+      const b0Wrong = baseRec.source_corrupted || (b0Total !== null && !normEq(b0Total, gtTotal));
       const fTotal = r.final_invoice ? r.final_invoice.grand_total : null;
+
+      const editable = getEditableFields(baseRec);
+      const draft = overrideDrafts[baseRec.doc_id] || {};
+      const canShowOverrideBtn = baseRec.verdict === "QUARANTINED";
+      const overrideMsg = r._overrideMsg || "";
+      const overrideOk = r.verdict === "HUMAN-VERIFIED";
+
+      const overrideDrawerHtml = (canShowOverrideBtn && showOverride) ? `
+        <div class="override-drawer" id="overrideDrawer">
+          <div class="sec-head" style="margin:0 0 4px"><span>Client-Side Deterministic Re-Verify</span><span>No server needed</span></div>
+          <div style="font-size:11px;color:var(--muted)">Edit quarantined fields and re-run Mod-36 GSTIN, state-code, tax-slab, and total checks live.</div>
+          <div class="override-grid">
+            ${editable.map((f) => {
+              const curVal = draft[f] !== undefined ? draft[f] : (r.final_invoice ? (r.final_invoice[f] ?? "") : "");
+              return `<div class="override-field"><label for="ov-${esc(f)}">${esc(f)}</label><input id="ov-${esc(f)}" data-ov-field="${esc(f)}" type="text" value="${esc(curVal)}"></div>`;
+            }).join("")}
+          </div>
+          <div class="ledger-actions" style="margin-top:0">
+            <button class="mini-btn primary" id="ovVerifyBtn" type="button">Re-verify ledger</button>
+            <button class="mini-btn secondary" id="ovBadBtn" type="button">Try bad checksum</button>
+            <button class="mini-btn secondary" id="ovTruthBtn" type="button">Load verified value</button>
+            <button class="mini-btn secondary" id="ovResetBtn" type="button">Reset</button>
+          </div>
+          ${overrideMsg ? `<div class="override-msg${overrideOk ? " ok" : ""}">${esc(overrideMsg)}</div>` : ""}
+        </div>` : "";
 
       const diffHtml = (r.repair_steps && r.repair_steps.length)
         ? r.repair_steps.map((s) => `
@@ -907,12 +1150,17 @@
           <div class="stamps">
             <span class="rubber-stamp ${stampCls}">${esc(r.verdict)}</span>
             ${r.possible_source_error ? '<span class="sub-stamp">POSSIBLE SOURCE ERROR</span>' : ""}
+            <div class="ledger-actions">
+              ${canShowOverrideBtn ? `<button class="mini-btn" id="overrideToggleBtn" type="button">${showOverride ? "Hide fix" : "Operator fix"}</button>` : ""}
+              <button class="mini-btn secondary" id="exportAuditBtn" type="button">Audit JSON ↓</button>
+            </div>
           </div>
           <div class="exposure">
             <div class="lbl">₹ Exposure Blocked</div>
             <div class="num${exp > 0 ? "" : " zero"}">${fmtInr(exp)}</div>
           </div>
         </div>
+        ${overrideDrawerHtml}
 
         <div class="compare-strip">
           <div class="cmp-cell">
@@ -947,6 +1195,75 @@
         showTruth = !showTruth;
         selectDoc(activeDocId);
       });
+      document.getElementById("exportAuditBtn").addEventListener("click", () => downloadAuditJson(baseRec));
+      const ovToggle = document.getElementById("overrideToggleBtn");
+      if (ovToggle) {
+        ovToggle.addEventListener("click", () => {
+          showOverride = !showOverride;
+          selectDoc(activeDocId);
+        });
+      }
+      if (canShowOverrideBtn && showOverride) {
+        document.querySelectorAll("[data-ov-field]").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            if (!overrideDrafts[baseRec.doc_id]) overrideDrafts[baseRec.doc_id] = {};
+            overrideDrafts[baseRec.doc_id][inp.dataset.ovField] = inp.value;
+          });
+        });
+        document.getElementById("ovBadBtn").addEventListener("click", () => {
+          const nextDraft = {};
+          editable.forEach((f) => {
+            nextDraft[f] = f.includes("gstin") ? "27ABCDE1234F1Z0" : "999999.00";
+          });
+          overrideDrafts[baseRec.doc_id] = nextDraft;
+          selectDoc(activeDocId);
+        });
+        document.getElementById("ovTruthBtn").addEventListener("click", () => {
+          const nextDraft = {};
+          editable.forEach((f) => {
+            const gtVal = baseRec.ground_truth ? baseRec.ground_truth[f] : "";
+            nextDraft[f] = gtVal !== null && gtVal !== undefined ? String(gtVal) : "";
+          });
+          overrideDrafts[baseRec.doc_id] = nextDraft;
+          selectDoc(activeDocId);
+        });
+        document.getElementById("ovResetBtn").addEventListener("click", () => {
+          delete overrideDrafts[baseRec.doc_id];
+          delete overrideResults[baseRec.doc_id];
+          renderFilterCounts();
+          selectDoc(activeDocId);
+        });
+        document.getElementById("ovVerifyBtn").addEventListener("click", () => {
+          const merged = JSON.parse(JSON.stringify(baseRec.final_invoice || {}));
+          const curDraft = overrideDrafts[baseRec.doc_id] || {};
+          editable.forEach((f) => {
+            const rawVal = curDraft[f] !== undefined ? curDraft[f].trim() : "";
+            if (!rawVal) return;
+            if (["subtotal", "cgst", "sgst", "igst", "grand_total"].includes(f)) {
+              const n = toNum(rawVal);
+              merged[f] = n !== null ? n : rawVal;
+            } else {
+              merged[f] = rawVal.toUpperCase();
+            }
+          });
+          const checks = checkClientInvariants(merged);
+          const failed = checks.filter((c) => !c.passed);
+          const quarantined = Array.from(new Set(failed.flatMap((c) => c.failing_fields)));
+          overrideResults[baseRec.doc_id] = {
+            ...baseRec,
+            final_invoice: merged,
+            final_invariants: checks,
+            quarantined_fields: quarantined,
+            verdict: failed.length === 0 ? "HUMAN-VERIFIED" : "QUARANTINED",
+            exposure_blocked_inr: failed.length === 0 ? 0 : baseRec.exposure_blocked_inr,
+            _overrideMsg: failed.length === 0
+              ? "All deterministic checks passed. Upgraded to HUMAN-VERIFIED (session only)."
+              : `Blocked: ${failed[0].name} — ${failed[0].message}`
+          };
+          renderFilterCounts();
+          selectDoc(activeDocId);
+        });
+      }
     }
 
     function renderBenchmarks() {
