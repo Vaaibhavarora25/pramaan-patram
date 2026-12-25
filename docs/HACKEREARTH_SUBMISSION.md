@@ -20,4 +20,13 @@ Pramaan wraps `bharatgenai/Patram1.5-7B` with deterministic Indian GST and arith
 - **Layout Transfer 24 (unseen `buyer_first` layout):** Critical silent errors dropped **70.8% → 8.3%** (`0/16` escapes on degraded/adversarial tiers; 2 GSTIN escapes honestly documented).
 - **Real `CORD-v2` (20 unseen camera receipts):** `2/2` accepted totals exact (`0` silent errors, `18` quarantined under `generic_receipt`).
 
-All synthetic datasets contain zero PII, code is MIT-licensed, and the live zero-login GitHub Pages demo lets judges inspect every real Holdout 36 invoice, invariant check, and repair trace.
+All synthetic datasets contain zero PII, code is MIT-licensed, and the live zero-login GitHub Pages demo lets judges inspect every real Holdout 36 invoice, manifest-free Pass-2 crop band overlay, invariant check, and repair trace.
+
+## Pre-Submission Checklist
+
+- [ ] `git push` latest `main` commit so GitHub Pages updates with Signature Proof Jumps & Pass-2 `BANDS` overlay
+- [ ] Verify https://vaaibhavarora25.github.io/pramaan-patram/ loads in incognito (`INSPECTOR (36)`, `BANDS` toggle, `BENCHMARKS (4 RUNS)`, `PDF REPORT ↗`)
+- [ ] Verify GitHub repository is public and displays MIT `LICENSE`
+- [ ] Record ≤2m 30s demo video following `docs/DEMO_SCRIPT.md`, upload as unlisted/public YouTube video, paste URL
+- [ ] Upload `docs/Pramaan_Technical_Report.pdf` (2-page A4 verified report) on HackerEarth
+- [ ] Submit on HackerEarth well before **Mon, Dec 28, 2026 (11:59 PM IST)**

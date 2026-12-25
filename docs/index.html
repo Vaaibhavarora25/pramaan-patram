@@ -168,6 +168,36 @@
       background: #ece6d9;
       flex-shrink: 0;
     }
+    .proof-jumps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 7px 8px;
+      border-top: 1px solid var(--rule);
+      background: #ece6d9;
+      flex-shrink: 0;
+    }
+    .proof-btn {
+      font: 700 9.5px/1.15 var(--mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--ledger);
+      border: 1px solid var(--rule);
+      padding: 5px 4px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .proof-btn:hover { border-color: var(--ink); background: #fff; }
+    .proof-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .proof-label {
+      grid-column: 1 / -1;
+      font: 700 9px/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 1px 2px 2px;
+    }
 
     /* Col 2: Dark Forensic Light-Table */
     .light-table {
@@ -193,6 +223,7 @@
       gap: 10px;
     }
     .table-bar .doc-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .table-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .zoom-btn {
       font: 700 10px/1 var(--mono);
       letter-spacing: 0.06em;
@@ -202,6 +233,7 @@
       white-space: nowrap;
     }
     .zoom-btn:hover { border-color: #d9a043; color: #fff; }
+    .zoom-btn.active { border-color: #d9a043; color: #141514; background: #d9a043; }
     .canvas-scroll {
       flex: 1;
       overflow: auto;
@@ -211,19 +243,59 @@
       justify-content: center;
       min-height: 0;
     }
-    .canvas-scroll img {
-      display: block;
+    .canvas-frame {
+      position: relative;
+      display: inline-block;
       width: min(100%, 640px);
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .canvas-frame.zoomed {
+      width: 1120px;
+      max-width: none;
+    }
+    .canvas-frame img {
+      display: block;
+      width: 100%;
       height: auto;
       background: #fff;
       border: 1px solid #000;
       cursor: zoom-in;
     }
-    .canvas-scroll img.zoomed {
-      width: 1120px;
-      max-width: none;
+    .canvas-frame.zoomed img {
       cursor: zoom-out;
     }
+    .band-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+    }
+    .band-overlay.visible { display: block; }
+    .band-box {
+      position: absolute;
+      border: 2px dashed #d9a043;
+      background: rgba(217, 160, 67, 0.10);
+      box-sizing: border-box;
+    }
+    .band-box.band-header { border-color: #1b3c73; background: rgba(27, 60, 115, 0.10); }
+    .band-box.band-table { border-color: #8a520c; background: rgba(138, 82, 12, 0.10); }
+    .band-box.band-totals, .band-box.band-totals_tight { border-color: #9e2a1f; background: rgba(158, 42, 31, 0.11); }
+    .band-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font: 700 9.5px/1.1 var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #141514;
+      padding: 3px 6px;
+      white-space: nowrap;
+    }
+    .band-box.band-header .band-tag { background: #1b3c73; }
+    .band-box.band-table .band-tag { background: #8a520c; }
+    .band-box.band-totals .band-tag, .band-box.band-totals_tight .band-tag { background: #9e2a1f; }
 
     /* Col 3: Right CA Audit Ledger */
     .ledger {
@@ -552,16 +624,29 @@
       </div>
       <div class="reg-head"><span>DOC</span><span>TIER</span><span style="text-align:right">GATE</span></div>
       <div class="reg-list" id="regList"></div>
+      <div class="proof-jumps" id="proofJumps" aria-label="Signature proof cases">
+        <span class="proof-label">Signature Proof Jumps</span>
+        <button class="proof-btn" data-jump="INV-002" type="button">INV-002 REPAIR</button>
+        <button class="proof-btn" data-jump="INV-019" type="button">INV-019 SMUDGE</button>
+        <button class="proof-btn" data-jump="INV-031" type="button">INV-031 CORRUPT</button>
+        <button class="proof-btn" data-jump="INV-001" type="button">INV-001 OK</button>
+      </div>
       <div class="reg-foot" id="regFoot">↑ / ↓ keys navigate · Kaggle v4 holdout</div>
     </aside>
 
     <section class="light-table" aria-label="Scanned invoice preview">
       <div class="table-bar">
         <span class="doc-meta" id="canvasMeta">LOADING…</span>
-        <button class="zoom-btn" id="zoomBtn" type="button">ZOOM 1.8×</button>
+        <div class="table-actions">
+          <button class="zoom-btn" id="bandsBtn" type="button" title="Toggle manifest-free Pass-2 crop bands">BANDS</button>
+          <button class="zoom-btn" id="zoomBtn" type="button">ZOOM 1.8×</button>
+        </div>
       </div>
       <div class="canvas-scroll">
-        <img id="docImg" alt="Synthetic GST invoice scan" tabindex="0">
+        <div class="canvas-frame" id="canvasFrame">
+          <img id="docImg" alt="Synthetic GST invoice scan" tabindex="0">
+          <div class="band-overlay" id="bandOverlay" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
 
@@ -658,11 +743,61 @@
       return Number.isFinite(na) && Number.isFinite(nb) && Math.abs(na - nb) <= 0.05;
     };
 
+    const REGION_BANDS = {
+      header: { x1: 0.00, y1: 0.00, x2: 1.00, y2: 0.42, scale: "2.0×" },
+      table: { x1: 0.00, y1: 0.24, x2: 1.00, y2: 0.78, scale: "2.0×" },
+      totals: { x1: 0.00, y1: 0.48, x2: 1.00, y2: 1.00, scale: "2.2×" },
+      totals_tight: { x1: 0.40, y1: 0.50, x2: 1.00, y2: 0.96, scale: "2.5×" }
+    };
+
     let BUNDLE = null;
     let activeFilter = "ALL";
     let activeDocId = "INV-002";
     let showTruth = false;
+    let showBands = false;
     let activeRun = "holdout36";
+
+    function renderBands(r) {
+      const overlay = document.getElementById("bandOverlay");
+      const btn = document.getElementById("bandsBtn");
+      const regions = Array.from(new Set([
+        ...(r.regions_queried || []),
+        ...((r.repair_steps || []).map((s) => s.region).filter((x) => REGION_BANDS[x]))
+      ])).filter((x) => REGION_BANDS[x]);
+
+      btn.classList.toggle("active", showBands && regions.length > 0);
+      btn.textContent = regions.length ? (showBands ? `BANDS ON (${regions.length})` : `BANDS (${regions.length})`) : "BANDS (0)";
+      btn.disabled = regions.length === 0;
+      btn.style.opacity = regions.length ? "1" : "0.45";
+
+      if (!showBands || !regions.length) {
+        overlay.classList.remove("visible");
+        overlay.innerHTML = "";
+        return;
+      }
+
+      const fieldsByRegion = {};
+      (r.repair_steps || []).forEach((s) => {
+        if (!fieldsByRegion[s.region]) fieldsByRegion[s.region] = [];
+        if (!fieldsByRegion[s.region].includes(s.field)) fieldsByRegion[s.region].push(s.field);
+      });
+
+      overlay.innerHTML = regions.map((name) => {
+        const b = REGION_BANDS[name];
+        const flds = (fieldsByRegion[name] || []).join(", ");
+        const style = `left:${(b.x1 * 100).toFixed(1)}%;top:${(b.y1 * 100).toFixed(1)}%;width:${((b.x2 - b.x1) * 100).toFixed(1)}%;height:${((b.y2 - b.y1) * 100).toFixed(1)}%;`;
+        return `<div class="band-box band-${esc(name)}" style="${style}">
+          <span class="band-tag">PASS-2 ${esc(name.replace("_", " "))} · ${b.scale}${flds ? " · " + esc(flds) : ""}</span>
+        </div>`;
+      }).join("");
+      overlay.classList.add("visible");
+    }
+
+    function updateProofJumpState() {
+      document.querySelectorAll(".proof-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.jump === activeDocId);
+      });
+    }
 
     function filteredRecords() {
       if (!BUNDLE) return [];
@@ -716,11 +851,14 @@
       renderRegister();
 
       const img = document.getElementById("docImg");
+      const frame = document.getElementById("canvasFrame");
       img.src = r.image;
-      img.classList.remove("zoomed");
+      frame.classList.remove("zoomed");
       document.getElementById("zoomBtn").textContent = "ZOOM 1.8×";
       document.getElementById("canvasMeta").textContent =
         `${r.doc_id} · ${LONG_TIER[r.tier] || r.tier} · ${r.layout}${r.source_corrupted ? " · CORRUPTED SOURCE" : ""}`;
+      renderBands(r);
+      updateProofJumpState();
 
       const stampCls = r.verdict === "VERIFIED" ? "stamp-ok" : (r.verdict === "AUTO-REPAIRED" ? "stamp-fix" : "stamp-hold");
       const exp = Number(r.exposure_blocked_inr || 0);
@@ -977,12 +1115,26 @@
     });
 
     function toggleZoom() {
-      const img = document.getElementById("docImg");
-      const z = img.classList.toggle("zoomed");
+      const frame = document.getElementById("canvasFrame");
+      const z = frame.classList.toggle("zoomed");
       document.getElementById("zoomBtn").textContent = z ? "ZOOM 1×" : "ZOOM 1.8×";
     }
     document.getElementById("zoomBtn").addEventListener("click", toggleZoom);
     document.getElementById("docImg").addEventListener("click", toggleZoom);
+    document.getElementById("bandsBtn").addEventListener("click", () => {
+      showBands = !showBands;
+      const r = BUNDLE && BUNDLE.records.find((x) => x.doc_id === activeDocId);
+      if (r) renderBands(r);
+    });
+    document.querySelectorAll(".proof-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = "ALL";
+        renderFilterCounts();
+        selectDoc(btn.dataset.jump);
+        const activeEl = document.querySelector(".reg-row.active");
+        if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+      });
+    });
 
     document.addEventListener("keydown", (e) => {
       if (document.getElementById("inspectorView").classList.contains("hidden")) return;

@@ -18,7 +18,7 @@
         "smudge_quarantine_recall_pct": 87.5,
         "corrupted_source_detection_pct": 0.0,
         "pass2_trigger_rate_pct": 0.0,
-        "mean_latency_ms": 0.34
+        "mean_latency_ms": 0.25
       },
       "B1_prompt_only_abstain": {
         "total_docs": 48,
@@ -32,7 +32,7 @@
         "smudge_quarantine_recall_pct": 75.0,
         "corrupted_source_detection_pct": 0.0,
         "pass2_trigger_rate_pct": 0.0,
-        "mean_latency_ms": 0.16
+        "mean_latency_ms": 0.09
       },
       "B2_pramaan_pass1_gate": {
         "total_docs": 48,
@@ -46,7 +46,7 @@
         "smudge_quarantine_recall_pct": 100.0,
         "corrupted_source_detection_pct": 100.0,
         "pass2_trigger_rate_pct": 0.0,
-        "mean_latency_ms": 0.14
+        "mean_latency_ms": 0.08
       },
       "B3_pramaan_full": {
         "total_docs": 48,
@@ -60,7 +60,7 @@
         "smudge_quarantine_recall_pct": 100.0,
         "corrupted_source_detection_pct": 100.0,
         "pass2_trigger_rate_pct": 93.8,
-        "mean_latency_ms": 68.96
+        "mean_latency_ms": 48.16
       }
     },
     "per_tier_b3": {
@@ -894,7 +894,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 48.86,
+      "latency_ms": 31.37,
       "human_notes": null
     },
     {
@@ -1185,7 +1185,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 47.31,
+      "latency_ms": 29.46,
       "human_notes": null
     },
     {
@@ -1496,7 +1496,7 @@
         "line_item_1_amount",
         "subtotal"
       ],
-      "latency_ms": 116.29,
+      "latency_ms": 104.81,
       "human_notes": null
     },
     {
@@ -1774,7 +1774,7 @@
         "totals_tight"
       ],
       "quarantined_fields": [],
-      "latency_ms": 120.93,
+      "latency_ms": 58.78,
       "human_notes": null
     },
     {
@@ -2061,7 +2061,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 79.89,
+      "latency_ms": 59.79,
       "human_notes": null
     },
     {
@@ -2313,7 +2313,7 @@
         "header"
       ],
       "quarantined_fields": [],
-      "latency_ms": 40.45,
+      "latency_ms": 35.67,
       "human_notes": null
     },
     {
@@ -2592,7 +2592,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 36.73,
+      "latency_ms": 29.12,
       "human_notes": null
     },
     {
@@ -2873,7 +2873,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 0.97,
+      "latency_ms": 0.44,
       "human_notes": null
     },
     {
@@ -3149,7 +3149,7 @@
         "buyer_gstin",
         "vendor_gstin"
       ],
-      "latency_ms": 51.91,
+      "latency_ms": 28.93,
       "human_notes": null
     },
     {
@@ -3401,7 +3401,7 @@
         "header"
       ],
       "quarantined_fields": [],
-      "latency_ms": 41.6,
+      "latency_ms": 29.62,
       "human_notes": null
     },
     {
@@ -3685,7 +3685,7 @@
         "buyer_gstin",
         "supply_type"
       ],
-      "latency_ms": 59.67,
+      "latency_ms": 32.21,
       "human_notes": null
     },
     {
@@ -3978,7 +3978,7 @@
       "quarantined_fields": [
         "grand_total"
       ],
-      "latency_ms": 54.19,
+      "latency_ms": 30.03,
       "human_notes": null
     },
     {
@@ -4266,7 +4266,7 @@
         "buyer_gstin",
         "vendor_gstin"
       ],
-      "latency_ms": 42.05,
+      "latency_ms": 28.98,
       "human_notes": null
     },
     {
@@ -4566,7 +4566,7 @@
         "table"
       ],
       "quarantined_fields": [],
-      "latency_ms": 105.56,
+      "latency_ms": 65.2,
       "human_notes": null
     },
     {
@@ -4873,7 +4873,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 74.42,
+      "latency_ms": 62.39,
       "human_notes": null
     },
     {
@@ -5166,7 +5166,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 40.49,
+      "latency_ms": 35.97,
       "human_notes": null
     },
     {
@@ -5621,7 +5621,7 @@
         "cgst",
         "sgst"
       ],
-      "latency_ms": 87.32,
+      "latency_ms": 75.6,
       "human_notes": null
     },
     {
@@ -6076,7 +6076,7 @@
         "cgst",
         "sgst"
       ],
-      "latency_ms": 77.46,
+      "latency_ms": 60.88,
       "human_notes": null
     },
     {
@@ -6531,7 +6531,7 @@
         "cgst",
         "sgst"
       ],
-      "latency_ms": 74.49,
+      "latency_ms": 59.39,
       "human_notes": null
     },
     {
@@ -6986,7 +6986,7 @@
         "cgst",
         "sgst"
       ],
-      "latency_ms": 85.91,
+      "latency_ms": 90.24,
       "human_notes": null
     },
     {
@@ -7425,7 +7425,7 @@
         "cgst",
         "sgst"
       ],
-      "latency_ms": 80.52,
+      "latency_ms": 80.41,
       "human_notes": null
     },
     {
@@ -7861,7 +7861,7 @@
         "cgst",
         "sgst"
       ],
-      "latency_ms": 65.86,
+      "latency_ms": 82.43,
       "human_notes": null
     },
     {
@@ -8249,7 +8249,7 @@
         "cgst",
         "sgst"
       ],
-      "latency_ms": 72.52,
+      "latency_ms": 98.62,
       "human_notes": null
     },
     {
@@ -8688,7 +8688,7 @@
         "cgst",
         "sgst"
       ],
-      "latency_ms": 72.45,
+      "latency_ms": 90.72,
       "human_notes": null
     },
     {
@@ -9042,7 +9042,7 @@
         "subtotal",
         "grand_total"
       ],
-      "latency_ms": 114.13,
+      "latency_ms": 124.85,
       "human_notes": null
     },
     {
@@ -9406,7 +9406,7 @@
         "igst",
         "grand_total"
       ],
-      "latency_ms": 73.44,
+      "latency_ms": 62.15,
       "human_notes": null
     },
     {
@@ -9761,7 +9761,7 @@
       "quarantined_fields": [
         "grand_total"
       ],
-      "latency_ms": 32.59,
+      "latency_ms": 34.54,
       "human_notes": null
     },
     {
@@ -10065,7 +10065,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 38.97,
+      "latency_ms": 29.36,
       "human_notes": null
     },
     {
@@ -10389,7 +10389,7 @@
         "grand_total",
         "vendor_gstin"
       ],
-      "latency_ms": 75.11,
+      "latency_ms": 58.86,
       "human_notes": null
     },
     {
@@ -10650,7 +10650,7 @@
       "quarantined_fields": [
         "vendor_gstin"
       ],
-      "latency_ms": 31.97,
+      "latency_ms": 29.89,
       "human_notes": null
     },
     {
@@ -10929,7 +10929,7 @@
       "quarantined_fields": [
         "grand_total"
       ],
-      "latency_ms": 40.8,
+      "latency_ms": 30.16,
       "human_notes": null
     },
     {
@@ -11190,7 +11190,7 @@
         "invoice_no",
         "invoice_date"
       ],
-      "latency_ms": 37.52,
+      "latency_ms": 29.05,
       "human_notes": null
     },
     {
@@ -11522,7 +11522,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 37.83,
+      "latency_ms": 29.24,
       "human_notes": null
     },
     {
@@ -11806,7 +11806,7 @@
       "repair_steps": [],
       "regions_queried": [],
       "quarantined_fields": [],
-      "latency_ms": 0.43,
+      "latency_ms": 0.41,
       "human_notes": null
     },
     {
@@ -12153,7 +12153,7 @@
         "line_item_3_amount",
         "subtotal"
       ],
-      "latency_ms": 49.51,
+      "latency_ms": 37.05,
       "human_notes": null
     },
     {
@@ -12488,7 +12488,7 @@
         "buyer_gstin",
         "vendor_gstin"
       ],
-      "latency_ms": 75.66,
+      "latency_ms": 66.42,
       "human_notes": null
     },
     {
@@ -12772,7 +12772,7 @@
       "repair_steps": [],
       "regions_queried": [],
       "quarantined_fields": [],
-      "latency_ms": 0.74,
+      "latency_ms": 0.44,
       "human_notes": null
     },
     {
@@ -13061,7 +13061,7 @@
       "quarantined_fields": [
         "vendor_gstin"
       ],
-      "latency_ms": 36.93,
+      "latency_ms": 29.11,
       "human_notes": null
     },
     {
@@ -13369,7 +13369,7 @@
         "header"
       ],
       "quarantined_fields": [],
-      "latency_ms": 35.27,
+      "latency_ms": 29.0,
       "human_notes": null
     },
     {
@@ -13689,7 +13689,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 38.6,
+      "latency_ms": 28.88,
       "human_notes": null
     },
     {
@@ -13982,7 +13982,7 @@
       "quarantined_fields": [
         "grand_total"
       ],
-      "latency_ms": 40.35,
+      "latency_ms": 36.06,
       "human_notes": null
     },
     {
@@ -14294,7 +14294,7 @@
         "subtotal",
         "grand_total"
       ],
-      "latency_ms": 37.12,
+      "latency_ms": 31.32,
       "human_notes": null
     },
     {
@@ -14574,7 +14574,7 @@
         "grand_total",
         "vendor_gstin"
       ],
-      "latency_ms": 98.38,
+      "latency_ms": 59.9,
       "human_notes": null
     },
     {
@@ -14869,7 +14869,7 @@
         "vendor_gstin",
         "grand_total"
       ],
-      "latency_ms": 231.18,
+      "latency_ms": 58.57,
       "human_notes": null
     },
     {
@@ -15244,7 +15244,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 187.14,
+      "latency_ms": 58.41,
       "human_notes": null
     },
     {
@@ -15523,7 +15523,7 @@
       "quarantined_fields": [
         "grand_total"
       ],
-      "latency_ms": 97.04,
+      "latency_ms": 30.12,
       "human_notes": null
     },
     {
@@ -15826,7 +15826,7 @@
         "vendor_gstin",
         "buyer_gstin"
       ],
-      "latency_ms": 164.88,
+      "latency_ms": 58.28,
       "human_notes": null
     },
     {
@@ -16136,7 +16136,7 @@
         "grand_total",
         "vendor_gstin"
       ],
-      "latency_ms": 156.57,
+      "latency_ms": 58.46,
       "human_notes": null
     }
   ]
