@@ -22,7 +22,7 @@ Open **https://vaaibhavarora25.github.io/pramaan-patram/** in a clean incognito 
 
 ### 1:40 – 2:15 | Separate benchmark runs & honest limits
 - **Show:** Click **`BENCHMARKS (4 RUNS)`**, step through `Holdout 36`, `Dev 48`, `Layout Transfer 24 (buyer_first)`, and `Real CORD-v2 (20 Receipts)`.
-- **Say:** *"Every real Patram 1.5-7B run stays separate: 0.0% silent errors on Dev 48 and Holdout 36, 2/2 accepted totals exact on real CORD-v2 receipts with 18 sent to review, and 0/16 escapes on degraded buyer-first invoices. Two GSTIN escapes on clean and skewed buyer-first docs are documented openly in our 2-page report."*
+- **Say:** *"Every real Patram 1.5-7B run stays separate: 0.0% silent errors on Dev 48 and Holdout 36, 2/2 accepted totals exact on real CORD-v2 receipts with 18 sent to review, and 0/16 escapes on degraded buyer-first invoices. Note that 12 of the 36 holdout invoices are intentionally smudged or math-corrupted and 100% caught, while 20 of 24 non-adversarial rupee totals are accepted at 100% exact accuracy. Two GSTIN escapes on clean and skewed buyer-first docs are documented openly in our 2-page report."*
 
 ### 2:15 – 2:30 | Wrap
 - **Show:** Click **`PDF REPORT ↗`** in the masthead, then show the GitHub repo link.

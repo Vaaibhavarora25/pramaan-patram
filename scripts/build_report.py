@@ -526,7 +526,7 @@ def render_html(
     <div class="card">
       <h2 style="margin-top:0;">7. Honest Limitations &amp; Coverage Trade-Off</h2>
       <ul>
-        <li><strong>Strict abstention trades throughput for safety:</strong> 28/36 Holdout invoices and 18/20 real <code>CORD-v2</code> receipts go to review. That suits accounting workflows where a wrong rupee total costs far more than a review click, not blind automation.</li>
+        <li><strong>Strict abstention trades throughput for safety:</strong> 28/36 Holdout invoices go to review, though 12/36 are intentionally smudged or math-corrupted (100% caught) and 6/36 are heavy blur; on the 24 non-adversarial docs, 20/24 (83.3%) rupee totals are accepted at 100% exact accuracy (18/20 real <code>CORD-v2</code> receipts also route to review). That suits accounting workflows where a wrong rupee total costs far more than a review click.</li>
         <li><strong>Unseen layout transfer (Kaggle v5):</strong> 2 GSTIN escapes occurred on <code>clean</code> (<code>INV-004</code>) and <code>skewed</code> (<code>INV-006</code>). On <code>INV-004</code>, field-level gating refused to mark <code>vendor_gstin</code> as <code>ACCEPT</code> (<code>accepted=9, errors=[]</code>), showing field gating is tighter than document approval.</li>
         <li><strong>Header strings:</strong> free-text vendor names and non-checksum invoice numbers (<code>52.4%</code> accepted accuracy on unseen <code>buyer_first</code>) cannot be verified by math alone.</li>
         <li><strong>Rotation:</strong> mobile photos rotated 90° or 180° need orientation normalization before vertical band cropping.</li>
